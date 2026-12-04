@@ -1,0 +1,12 @@
+# Axe : GREEN IT / ÉCOCONCEPTION (RGESN, 115 bonnes pratiques CNUMR)
+
+Vérifie chacun des points suivants, un par un, dans le fichier fourni :
+
+1. **Requêtes réseau inutiles ou répétées** : polling à intervalle court (`setInterval` sur un `fetch` toutes les secondes) pour une donnée qui change rarement ; même ressource demandée plusieurs fois ; appel réseau dans une boucle ; absence de cache ; rechargement complet au lieu d'un rafraîchissement ciblé.
+2. **Traitements coûteux** : requête base de données dans une boucle (N+1) ; `SELECT *` alors que peu de colonnes servent ; tri/filtre en mémoire de toute une table au lieu d'un `WHERE`/`LIMIT` ; absence de pagination ; boucles imbriquées sur de grandes collections ; recalcul à chaque appel d'une valeur constante ; calcul synchrone bloquant (`readFileSync` dans une route, boucle d'attente active) ; tâche planifiée trop fréquente.
+3. **Assets trop lourds** (balisage, CSS) : image affichée petite mais servie en très grande dimension ou en PNG plutôt qu'en WebP/AVIF ; pas de `width`/`height`/`loading="lazy"` sur les images hors écran ; vidéo en lecture automatique ; image de fond énorme en CSS.
+4. **Polices et scripts tiers superflus** : plusieurs familles de polices web ou de nombreuses graisses (`wght@100..900`) pour un usage minime ; polices en double format (ttf + woff2) ; bibliothèque d'icônes complète pour quelques icônes ; scripts tiers (analytics, widgets, cartes) chargés systématiquement ; bibliothèque entière (jQuery, lodash, moment) chargée pour deux ou trois fonctions natives en JavaScript moderne ; version non minifiée servie en production ; scripts bloquants dans `<head>` sans `defer`/`async`.
+5. **Code mort et superflu** : fichiers ou fonctions jamais utilisés, CSS inutilisée volumineuse, anciennes versions laissées dans le dépôt, `console.log` de débogage en boucle.
+6. **Côté serveur et configuration** : compression (gzip/brotli) désactivée, cache HTTP désactivé (`Cache-Control: no-store`, `etag: false`, `maxAge: 0`) sur des assets statiques, journaux trop verbeux, réponses API surdimensionnées (renvoyer toutes les colonnes / tous les enregistrements), image Docker lourde (`node:latest` au lieu de `-alpine`/`-slim`, `npm install` avec devDependencies en prod, pas de `.dockerignore`), CI qui reconstruit tout à chaque commit sans cache.
+
+Signale seulement ce qui est visible dans le code fourni et dont l'impact est concret. N'invente pas de poids de fichier : ne parle de poids que s'il est donné dans le contexte.
