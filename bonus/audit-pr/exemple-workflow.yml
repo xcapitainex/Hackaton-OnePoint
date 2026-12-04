@@ -1,0 +1,33 @@
+# Exemple, non activé : à copier dans .github/workflows/ du dépôt à surveiller.
+# Déclenché sur pull_request (jamais pull_request_target : le code d'une PR externe ne doit pas
+# s'exécuter avec les secrets du dépôt). Les PR venues d'un fork n'ont pas accès au secret : l'audit est sauté.
+# En production, épingler chaque action sur un SHA de commit plutôt qu'une étiquette.
+name: Audit de la pull request
+on:
+  pull_request:
+permissions:
+  contents: read
+  security-events: write   # téléversement du SARIF (annotations de revue)
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: xcapitainex/Hackaton-OnePoint
+          path: .auditeur
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Audit des lignes modifiées
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 .auditeur/bonus/audit-pr/auditer_pr.py . --base origin/${{ github.base_ref }} --sortie audit-pr --sans-cache
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: audit-pr/rapport.sarif
+          category: audit-pr

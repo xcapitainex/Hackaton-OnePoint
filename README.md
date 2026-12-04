@@ -153,6 +153,10 @@ L'estimation ne compte que la génération des tokens de sortie, comme EcoLogits
 - Faire un second passage ciblé, par Sonnet, sur les seuls fichiers serveur.
 - Mesurer chaque changement sur plusieurs runs plutôt qu'un seul, pour séparer le vrai progrès de la variabilité.
 
+## Bonus : auditer une pull request
+
+Un prototype applique l'agent à une pull request, pour ne juger que ce qu'elle introduit : seuls les fichiers modifiés sont lus, et seuls les constats posés sur une ligne modifiée sont gardés. Sur une PR de démonstration, il signale les défauts introduits, ignore les 10 défauts déjà présents dans le dépôt et ne signale pas la correction apportée, pour 0,07 $ et 36 secondes. Détails, démonstration rejouable et exemple de CI : [`bonus/audit-pr/`](bonus/audit-pr/README.md).
+
 ## Choix et alternatives écartées
 
 | Question | Choix retenu | Écarté | Pourquoi |
