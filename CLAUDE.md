@@ -8,6 +8,8 @@ Construire un **agent / workflow agentique** qui, lancé sur un dépôt de code,
 
 Détails : [`docs/01-sujet.md`](docs/01-sujet.md) · Grille du jury : [`docs/02-evaluation.md`](docs/02-evaluation.md) · Stack locale et référentiels : [`docs/03-prise-en-main-et-ressources.md`](docs/03-prise-en-main-et-ressources.md) · Pages sources : [`docs/site-source/`](docs/site-source/).
 
+**Travail à deux** : chaque personne (et son Claude) possède ses fichiers et sa branche. Lis [`docs/04-organisation.md`](docs/04-organisation.md) avant toute modification et ne touche pas aux fichiers de l'autre.
+
 ## Échéance et livrables
 
 - **Dernier commit poussé avant 17h00 (heure de Paris) le 4 décembre 2026** : c'est lui qui est évalué. Pas de démo.

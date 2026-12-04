@@ -4,7 +4,7 @@ Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026)
 
 > **Statut : base de travail pour l'équipe.** Le squelette tourne de bout en bout (rapport d'essai : [`rapports/audit-00-echauffement/rapport.md`](rapports/audit-00-echauffement/rapport.md)). Les rapports évalués (`audit-finale`, `audit-05-piscine`) restent à générer : voir [Feuille de route](#feuille-de-route-pour-léquipe).
 
-📚 Contexte du hackathon : [sujet](docs/01-sujet.md) · [grille du jury](docs/02-evaluation.md) (à lire en premier) · [stack locale et référentiels](docs/03-prise-en-main-et-ressources.md) · [`CLAUDE.md`](CLAUDE.md) (règles impératives).
+📚 Contexte du hackathon : [sujet](docs/01-sujet.md) · [grille du jury](docs/02-evaluation.md) (à lire en premier) · [stack locale et référentiels](docs/03-prise-en-main-et-ressources.md) · [organisation à deux](docs/04-organisation.md) · [`CLAUDE.md`](CLAUDE.md) (règles impératives).
 
 ## Démarrage rapide
 
