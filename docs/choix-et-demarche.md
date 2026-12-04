@@ -42,6 +42,8 @@ Rappel mesuré contre nos corrigés, sans aucun constat sur un piège identifié
 | `audit-05-piscine` | 10/14, plusieurs faux positifs | 9/10 (corrigé resserré aux défauts certains) |
 | `audit-00-echauffement` | 17/17 | 17/17 |
 
+**Essai non retenu : revue point par point imposée.** Le schéma de sortie obligeait la détection à donner un verdict sur chaque point de la checklist avant ses constats. Le run `--sans-cache` passe de 48/55 à 50/55 sur `audit-finale`, mais de 9/10 à 8/10 sur `audit-05-piscine`, avec 2 constats posés sur des pièges. Il coûte aussi 27 % de plus. Forcer la revue fait trouver plus, mais fait aussi signaler des défauts qui n'en sont pas : la version précédente est conservée.
+
 ## 3. Mesure : Haiku ou Sonnet pour la détection ?
 
 Mesure sur `audit-04-spa-react`, avec les mêmes prompts et le même code, `--sans-cache`. Seul le modèle de détection change :
