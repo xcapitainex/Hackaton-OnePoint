@@ -456,6 +456,12 @@ class Auditeur:
                 if d["ligne"] != c.ligne and f and f.texte:
                     c.ligne, c.ancrage = d["ligne"], "corrigé par le vérificateur"
                 gardes.append(c)
+            elif isinstance(d.get("doublon_de"), int) and 0 <= d["doublon_de"] < len(constats) \
+                    and abs(constats[d["doublon_de"]].ligne - c.ligne) > 2:
+                # « doublon » d'un constat posé sur une autre ligne : c'est une autre occurrence du même
+                # type de défaut (deux onglets, deux champs…), pas le même défaut. On la garde.
+                c.verification = f"occurrence distincte gardée (proposée comme doublon : {d['raison']})"
+                gardes.append(c)
             else:
                 res.ecartes.append({"fichier": c.fichier, "ligne": c.ligne, "axe": c.axe, "titre": c.titre,
                                     "raison": d["raison"], "doublon_de": d.get("doublon_de")})
@@ -540,6 +546,19 @@ class Auditeur:
         res.constats, res.fusions = fusionner_doublons(res.constats, res.fichiers, self.deps)
         if nb != len(res.constats):
             self.log(f"      doublons inter-fichiers fusionnés : {nb - len(res.constats)}")
+
+        # Un nom de fichier cité sans son dossier (« initialiser.js:7 ») est complété par son chemin
+        # depuis la racine quand il est unique dans l'inventaire : la citation reste exploitable.
+        par_nom: dict[str, list[str]] = {}
+        for x in res.fichiers:
+            par_nom.setdefault(x.chemin.rsplit("/", 1)[-1], []).append(x.chemin)
+
+        def completer(texte: str) -> str:
+            return re.sub(r"(?<![\w/.-])([\w.-]+\.[A-Za-z]{1,5}):(\d+)",
+                          lambda m: f"{par_nom[m.group(1)][0]}:{m.group(2)}" if len(par_nom.get(m.group(1), [])) == 1 else m.group(0),
+                          texte or "")
+        for c in res.constats:
+            c.probleme, c.correction = completer(c.probleme), completer(c.correction)
 
         for c in res.constats:  # jamais de secret en clair dans nos rapports
             for champ in ("extrait", "titre", "probleme", "correction", "verification"):

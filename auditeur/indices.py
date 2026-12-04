@@ -203,6 +203,8 @@ def masquer(texte: str) -> str:
 
     def _remplacer(m: re.Match) -> str:
         valeur = m.group(2)
+        if re.search(r"[{}()\[\]]", valeur):  # expression de code (JSX `key={…}`, appel), pas une valeur littérale
+            return m.group(0)
         if "masqué" in valeur or valeur.startswith(("process.env", "os.environ", "${", "<", "env(")) or valeur.lower() in {"true", "false", "null", "none", "undefined"}:
             return m.group(0)
         if not re.search(r"\d", valeur) and len(valeur) < 12 and valeur.isidentifier():
