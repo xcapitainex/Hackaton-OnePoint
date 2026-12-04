@@ -2,7 +2,17 @@
 
 Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026). Un workflow agentique qui, **lancé en une commande** sur n'importe quel dépôt, l'explore seul et génère un **rapport d'audit** sur trois axes : **accessibilité, sécurité, green IT**. Chaque constat est situé (`fichier:ligne`), classé par axe, avec une sévérité (critique / majeure / mineure) et une correction.
 
-> **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`).
+> **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`) et en SARIF (`rapport.sarif`).
+
+**Harness** : Claude Code en mode headless (`claude -p`) · **Modèles** : Haiku pour l'exploration et la détection, Sonnet pour la seule vérification · **Coût** : 0,33 $ et 3 minutes sur `audit-finale`.
+
+**Ce qui distingue cet agent**
+
+- **Le code calcule, le modèle juge.** Tri des fichiers, poids des images, vulnérabilités réelles (`npm audit`), secrets recopiés dans les bundles et numéros de ligne sont établis par Python. Exemple : le jeton d'administration recopié dans le bundle minifié d'`audit-04` est trouvé à la ligne exacte, alors qu'aucun modèle ne lit ce fichier.
+- **La précision d'abord.** Un vérificateur relit chaque constat dans le code et écarte les pièges (30 sont décrits dans les prompts). Sur nos corrigés, aucun constat publié ne tombe sur un piège.
+- **Un modèle léger, choisi par la mesure.** Haiku trouve autant que Sonnet pour 2,7 fois moins cher et, selon la méthode EcoLogits, de 12 à 20 fois moins d'énergie par token ([détail](#pourquoi-un-modèle-léger)).
+- **Des résultats contrôlés.** Chaque dépôt a aussi été audité par un modèle plus gros, en lecture exhaustive : l'agent retrouve de 82 à 100 % de ses défauts. Ce qu'il rate est analysé dans le [regard critique](#regard-critique).
+- **Un rapport exploitable par les outils.** En plus du Markdown et du JSON, chaque audit produit un fichier SARIF, le format standard de l'analyse statique, lu par GitHub code scanning et les éditeurs.
 
 Choix techniques, alternatives écartées et démarche de mise au point : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md). Installation et lancement : [en fin de page](#installation-et-lancement).
 
@@ -73,7 +83,8 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 | [`auditeur/indices.py`](auditeur/indices.py) | Détecteurs regex (pistes pour les agents, pas des constats) + **masquage des secrets** |
 | [`auditeur/pipeline.py`](auditeur/pipeline.py) | Orchestration des étapes 2 à 5, schémas JSON des sorties, choix des axes par fichier, fusion des doublons inter-fichiers |
 | [`auditeur/llm.py`](auditeur/llm.py) | Appel de `claude -p` (prompt système dédié, sortie JSON validée par schéma, cache, métriques) |
-| [`auditeur/rapport.py`](auditeur/rapport.py) | Rendu Markdown + JSON |
+| [`auditeur/rapport.py`](auditeur/rapport.py) | Rendu Markdown, JSON et SARIF |
+| [`auditeur/energie.py`](auditeur/energie.py) | Estimation de l'énergie et des émissions d'un audit (méthode EcoLogits), à partir de `rapport.json` |
 | [`prompts/`](prompts/) | **Tous les prompts, versionnés** : `commun.md` (format, barème de sévérité, pièges), une checklist par axe, `structure.md`, `cartographe.md`, `verificateur.md` |
 
 ## Les prompts
@@ -90,6 +101,47 @@ Tous les prompts sont dans [`prompts/`](prompts/), en Markdown, versionnés avec
 
 Les prompts ne contiennent que des règles générales, sans nom de fichier ni valeur propre à un dépôt. Leur mise au point est décrite dans [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
 
+## Pourquoi un modèle léger
+
+Un audit de code se découpe en centaines de petites décisions locales : ce champ a-t-il un label ? Cette requête est-elle paramétrée ? Pour ce travail, un petit modèle bien guidé suffit, et un gros modèle coûte beaucoup plus sans trouver davantage.
+
+- **Mesuré, pas supposé.** Sur `audit-04`, Haiku en détection relève 89 constats contre 83 pour Sonnet, avec 68 constats communs dont tous les défauts majeurs, pour 0,46 $ au lieu de 1,26 $ ([mesure complète](docs/choix-et-demarche.md#3-mesure--haiku-ou-sonnet-pour-la-détection-)).
+- **Le gros modèle seulement là où il compte.** Sonnet ne sert qu'à la vérification : il écrit peu, 6 776 tokens de sortie sur `audit-finale` contre 107 165 pour Haiku. C'est pourtant déjà l'étape qui consomme le plus d'énergie.
+- **L'énergie estimée.** Anthropic ne publie ni la taille de ses modèles ni leur consommation. On applique donc la méthode ouverte [EcoLogits](https://ecologits.ai) (GenAI Impact), avec ses propres estimations de paramètres, d'où des fourchettes. Par token de sortie, Sonnet consomme de 12 à 20 fois plus que Haiku. Calcul reproductible : `python3 -m auditeur.energie rapports/*/rapport.json`.
+
+| Dépôt | Énergie estimée | Émissions estimées (mix électrique des États-Unis) |
+|---|---|---|
+| `audit-finale` | 13,6 à 28,0 Wh | 5,2 à 10,8 g CO2e |
+| `audit-05-piscine` | 6,4 à 13,1 Wh | 2,4 à 5,1 g CO2e |
+| Les 6 dépôts | 86 à 171 Wh | 33 à 66 g CO2e |
+
+L'estimation ne compte que la génération des tokens de sortie, comme EcoLogits : ni les tokens d'entrée, ni la fabrication du matériel, ni le poste de travail. Elle donne un ordre de grandeur, pas une mesure.
+
+**Le prix de ce choix** : un petit modèle, lancé une seule fois sur chaque fichier, laisse passer des défauts qu'un modèle plus gros aurait vus. C'est l'objet de la section suivante.
+
+## Regard critique
+
+**Ce que l'agent rate.** Sur `audit-finale`, l'audit de référence relève 55 défauts et l'agent en retrouve 48. Les 7 manques sont surtout des défauts green IT côté serveur, qui demandent de croiser plusieurs fichiers :
+
+- un index absent dans le schéma de la base, alors que les requêtes filtrent sur ces colonnes dans un autre fichier ;
+- une carte initialisée sur toutes les pages, alors que la CSS masque son conteneur ;
+- une liste renvoyée sans `LIMIT`, filtrée en mémoire au lieu d'un `WHERE`, avec une colonne lue mais jamais affichée ;
+- un titre de page identique sur toutes les pages, défini une fois dans le gabarit commun.
+
+**Pourquoi.**
+
+- **Le découpage fichier × axe**, qui fait la précision de l'agent, l'empêche aussi de voir ce qui n'apparaît qu'en croisant deux fichiers. Seules les pistes du cartographe font ce lien, et elles ne couvrent pas tout.
+- **Le petit modèle**, lancé une seule fois, ne repasse pas sur chaque point de sa checklist. D'un run à l'autre, il trouve ou rate certains de ces défauts.
+- **La précision passe avant l'exhaustivité.** Le vérificateur écarte ce qu'il ne peut pas démontrer dans le code. Certains vrais défauts mineurs sont donc rejetés avec les faux positifs.
+
+**Ce qu'on a essayé.** Forcer une revue point par point de la checklist fait passer `audit-finale` de 48 à 50 défauts retrouvés, mais fait signaler 2 pièges sur `audit-05-piscine` et coûte 27 % de plus. On a gardé la version précise ([essai documenté](docs/choix-et-demarche.md#2-démarche--comment-les-prompts-ont-été-mis-au-point)). Le nombre de constats ne dit pas la qualité d'un audit : un constat de plus qui tombe sur un piège retire de la valeur au rapport.
+
+**Ce qu'on ferait ensuite.**
+
+- Donner au modèle les faits qui relient les fichiers, calculés par le code : requêtes SQL du dépôt fournies avec le schéma, sélecteurs CSS masqués fournis au JavaScript qui les utilise. Un premier essai a retrouvé l'index manquant sur les deux dépôts.
+- Faire un second passage ciblé, par Sonnet, sur les seuls fichiers serveur.
+- Mesurer chaque changement sur plusieurs runs plutôt qu'un seul, pour séparer le vrai progrès de la variabilité.
+
 ## Choix principaux
 
 Détail, alternatives écartées, démarche et mesures : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
@@ -98,7 +150,7 @@ Détail, alternatives écartées, démarche et mesures : [`docs/choix-et-demarch
 - **Petites tâches vérifiables** : un fichier × un axe × une checklist courte, en parallèle, plutôt qu'un « audite ce dépôt ».
 - **Le code d'abord, le modèle ensuite** : tri des fichiers, poids des images, `npm audit`, secrets recopiés dans les bundles et ancrage des lignes sont calculés par Python. Le modèle n'invente ni CVE ni numéro de ligne.
 - **Précision avant rappel** : les pièges sont listés dans les prompts, et un vérificateur relit chaque fichier pour écarter faux positifs et doublons.
-- **Modèle proportionné** : Haiku pour le volume, Sonnet seulement pour la vérification. Comparaison mesurée : Haiku trouve autant pour 2,7 fois moins cher.
+- **Modèle proportionné** : Haiku pour le volume, Sonnet seulement pour la vérification (voir [Pourquoi un modèle léger](#pourquoi-un-modèle-léger)).
 - **Aucun axe vide, aucun secret publié** : filet de sécurité sur les axes, et masquage de toute valeur secrète vue dans le dépôt audité.
 
 ## Lire un rapport
@@ -111,7 +163,9 @@ Chaque `rapport.md` contient :
 4. **Constats par axe** : extrait du code, problème, correction applicable, référence (RGAA/WCAG, OWASP, RGESN).
 5. **Méthode et sobriété**, puis **Limites** : modèles, appels, tokens, coût et durée de chaque étape, et ce que l'audit n'a pas pu voir.
 
-`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire. `rapport.md` n'est qu'une vue de `rapport.json` : il se régénère sans appel au modèle avec `python3 -m auditeur.rapport rapports/<dépôt>/rapport.json`, en gardant les mêmes constats, métriques et date.
+`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire. `rapport.md` n'est qu'une vue de `rapport.json` : il se régénère, avec le SARIF, sans appel au modèle : `python3 -m auditeur.rapport rapports/<dépôt>/rapport.json`, en gardant les mêmes constats, métriques et date.
+
+`rapport.sarif` reprend les constats au format [SARIF 2.1.0](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html), validé contre le schéma officiel. Chaque constat y a son emplacement, son niveau (critique = `error`, majeure = `warning`, mineure = `note`), sa correction et sa référence. Les constats de sécurité portent une `security-severity` que GitHub code scanning sait trier. Une fois téléversé sur le dépôt audité, chaque constat s'affiche en annotation sur la bonne ligne du code.
 
 ## Limites connues
 

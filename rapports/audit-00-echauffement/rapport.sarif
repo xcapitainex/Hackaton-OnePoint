@@ -1,0 +1,757 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "auditeur",
+          "informationUri": "https://github.com/xcapitainex/Hackaton-OnePoint",
+          "rules": [
+            {
+              "id": "accessibilite/critique",
+              "name": "Accessibilité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/majeure",
+              "name": "Accessibilité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/mineure",
+              "name": "Accessibilité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "securite/critique",
+              "name": "Sécurité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "securite/majeure",
+              "name": "Sécurité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "securite/mineure",
+              "name": "Sécurité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "4.0"
+              }
+            },
+            {
+              "id": "green-it/critique",
+              "name": "Green IT (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/majeure",
+              "name": "Green IT (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/mineure",
+              "name": "Green IT (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "SRCROOT": {
+          "description": {
+            "text": "Racine du dépôt audité audit-00-echauffement"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "accessibilite/critique",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Bouton de commande non accessible au clavier. Le bouton « Commander » est un div sans rôle, non focusable (pas de tabindex) et sans gestion des touches Entrée/Espace : il est inaccessible au clavier et aux lecteurs d'écran, alors que la commande est la fonction principale de cette section. Le panneau révélé (index.html:41) n'est annoncé par aucun état aria-expanded. Correction : <button type=\"button\" class=\"bouton\" onclick=\"ouvrirCommande()\" aria-expanded=\"false\" aria-controls=\"panneau-commande\">Commander</button>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "critique",
+            "correction": "<button type=\"button\" class=\"bouton\" onclick=\"ouvrirCommande()\" aria-expanded=\"false\" aria-controls=\"panneau-commande\">Commander</button>",
+            "reference": "RGAA 4 7.1 / WCAG 2.1.1 Clavier et 4.1.2 Nom, rôle, valeur",
+            "extrait": "<div class=\"bouton\" onclick=\"ouvrirCommande()\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Langue de la page non déclarée. L'élément <html> n'a pas d'attribut lang alors que le contenu est en français : les lecteurs d'écran ne savent pas quelle langue de synthèse utiliser ni comment prononcer le texte. Correction : <html lang=\"fr\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<html lang=\"fr\">",
+            "reference": "RGAA 4 8.3 / WCAG 3.1.1 Langue de la page",
+            "extrait": "<html>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Logo sans attribut alt. Le logo n'a aucun attribut alt, donc les lecteurs d'écran annoncent le nom du fichier ou un libellé générique. Le nom de la boulangerie est déjà donné par le h1 juste en dessous (index.html:14), le logo est donc décoratif et doit être marqué comme tel. Correction : <img src=\"img/logo.png\" class=\"logo\" alt=\"\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/logo.png\" class=\"logo\" alt=\"\">",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/logo.png\" class=\"logo\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Saut de niveau de titre (h1 vers h4). Le titre « Bienvenue » suit directement le h1 (index.html:14) en sautant les niveaux h2 et h3. Les utilisateurs de lecteurs d'écran naviguant par titres perdent la structure de la page, alors que les autres sections utilisent h2. Correction : <h2>Bienvenue</h2>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<h2>Bienvenue</h2>",
+            "reference": "RGAA 4 9.1 / WCAG 1.3.1 Information et relations",
+            "extrait": "<h4>Bienvenue</h4>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ e-mail de la newsletter sans étiquette. Le champ n'a ni <label> associé ni aria-label ni aria-labelledby : le placeholder disparaît à la saisie et n'est pas un nom accessible fiable, donc un utilisateur de lecteur d'écran ne sait pas ce que le champ attend. Correction : <input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\" aria-label=\"Votre adresse e-mail\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\" aria-label=\"Votre adresse e-mail\">",
+            "reference": "RGAA 4 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Slogan en gris clair à contraste insuffisant sur le fond crème. Le texte #c9bfb3 posé sur le fond #fffaf2 (body, style.css:5) affiche un contraste d'environ 1,7:1, très en dessous du seuil de 4,5:1 pour du texte courant. Le slogan, en italique, est difficile à lire pour les malvoyants et les personnes âgées. Correction : color: #8b4513;  /* contraste d'environ 6,8:1 sur #fffaf2 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: #8b4513;  /* contraste d'environ 6,8:1 sur #fffaf2 */",
+            "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #c9bfb3;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Indicateur de focus supprimé sur les champs et les boutons. La règle `input:focus, button:focus { outline: none; }` supprime le contour de focus sans le remplacer : un utilisateur au clavier ne voit plus quel champ de la newsletter ou quel bouton est actif. Correction : input:focus, button:focus { outline: 3px solid #8b4513; outline-offset: 2px; }"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "input:focus, button:focus { outline: 3px solid #8b4513; outline-offset: 2px; }",
+            "reference": "RGAA 4 10.7 / WCAG 2.4.7 Focus visible",
+            "extrait": "outline: none;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Mentions légales en gris très clair, illisibles sur fond crème. Le texte #d8d0c6 de .mentions, en 0,8rem, posé sur le fond #fffaf2 (body, style.css:5), n'atteint qu'un contraste d'environ 1,5:1. Le texte est quasiment invisible, et la taille réduite aggrave la gêne. Correction : color: #5c4a3a;  /* contraste d'environ 7,2:1 sur #fffaf2 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 78
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: #5c4a3a;  /* contraste d'environ 7,2:1 sur #fffaf2 */",
+            "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #d8d0c6;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Horaires absents sans JavaScript. La liste #liste-horaires est vidée puis remplie uniquement par afficherHoraires() : sans JavaScript, ou si le script ne s'exécute pas, les horaires d'ouverture n'apparaissent nulle part dans la page (les <li> doivent être présents dans index.html:34). Correction : Écrire les <li> des horaires directement dans index.html:34 (Mardi au samedi : 7h00 – 20h00, Dimanche : 7h00 – 13h30, Lundi : Fermé) et ne garder dans script.js que la régénération à partir de HORAIRES, ou supprimer le vidage et ne pas toucher au contenu statique."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "Écrire les <li> des horaires directement dans index.html:34 (Mardi au samedi : 7h00 – 20h00, Dimanche : 7h00 – 13h30, Lundi : Fermé) et ne garder dans script.js que la régénération à partir de HORAIRES, ou supprimer le vidage et ne pas toucher au contenu statique.",
+            "reference": "RGAA 4 13.1 / WCAG 1.3.1 Information et relations",
+            "extrait": "liste.textContent = \"\";"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Carte Google Maps sans nom accessible ni alternative textuelle. Le conteneur #carte reçoit une carte interactive sans rôle ni libellé : un lecteur d'écran l'annonce comme un simple bloc vide, et l'adresse n'est donnée que dans le pied de page (index.html:61). Correction : const conteneur = document.getElementById(\"carte\"); conteneur.setAttribute(\"role\", \"region\"); conteneur.setAttribute(\"aria-label\", \"Plan d'accès : Au Fournil des Lilas, Paris 19e\"); new google.maps.Map(conteneur, { center: { lat: 48.8771, lng: 2.3925 }, zoom: 16 });"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 46
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "const conteneur = document.getElementById(\"carte\"); conteneur.setAttribute(\"role\", \"region\"); conteneur.setAttribute(\"aria-label\", \"Plan d'accès : Au Fournil des Lilas, Paris 19e\"); new google.maps.Map(conteneur, { center: { lat: 48.8771, lng: 2.3925 }, zoom: 16 });",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "new google.maps.Map(document.getElementById(\"carte\"), {"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "XSS DOM : paramètre d'URL « prenom » injecté via innerHTML. Le paramètre prenom lu depuis l'URL (script.js:11) est concaténé sans échappement (script.js:14) puis inséré en HTML brut dans #message-accueil (index.html:25) ; une URL du type ?prenom=<img src=x onerror=...> exécute du JavaScript dans l'origine du site, et le lien peut être diffusé à des clients. Correction : document.getElementById(\"message-accueil\").textContent = \"Bonjour \" + prenom + \", ravi de vous revoir !\";"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "document.getElementById(\"message-accueil\").textContent = \"Bonjour \" + prenom + \", ravi de vous revoir !\";",
+            "reference": "OWASP A03:2021 Injection / CWE-79 : Cross-site Scripting (DOM-based)",
+            "extrait": "document.getElementById(\"message-accueil\").innerHTML ="
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "jQuery chargé depuis un CDN sans attribut integrity (SRI). Le script jQuery est chargé depuis code.jquery.com sans attribut integrity ni crossorigin : si le CDN ou le transport est compromis, un script arbitraire s'exécute dans le contexte de la page, avec accès au DOM et aux paramètres d'URL. Ce script étant tiers et versionné (jQuery 3.7.1), le hash SRI est connu et peut être ajouté. Correction : <script src=\"https://code.jquery.com/jquery-3.7.1.js\" integrity=\"<hash SRI sha384 publié par jQuery pour jquery-3.7.1.js>\" crossorigin=\"anonymous\"></script>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\" integrity=\"<hash SRI sha384 publié par jQuery pour jquery-3.7.1.js>\" crossorigin=\"anonymous\"></script>",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures / MDN Subresource Integrity",
+            "extrait": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Clé API Google Maps écrite en dur dans le dépôt. La clé est versionnée en clair dans script.js:1 et concaténée à l'URL du script Maps (script.js:41), donc visible de tout visiteur et de quiconque clone le dépôt. Elle peut être utilisée par un tiers pour consommer le quota et générer des frais sur le compte Google Cloud. Correction : Supprimer la clé du fichier, la révoquer dans la console Google Cloud, en générer une nouvelle restreinte par référent HTTP (domaine de production uniquement) et la charger depuis une configuration non versionnée, par exemple : const MAPS_API_KEY = wind…[masqué]; (défini par un fichier de configuration ignoré par Git)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Supprimer la clé du fichier, la révoquer dans la console Google Cloud, en générer une nouvelle restreinte par référent HTTP (domaine de production uniquement) et la charger depuis une configuration non versionnée, par exemple : const MAPS_API_KEY = wind…[masqué]; (défini par un fichier de configuration ignoré par Git).",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures / CWE-798 : identifiants en dur",
+            "extrait": "const MAPS_API_KEY = \""
+          }
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Photo de devanture de 3,8 Mo chargée en PNG sur la page d'accueil. L'image pèse 3,8 Mo pour 1600×1100 px et s'affiche sur toute la largeur de la page (style.css:32-35). Elle est téléchargée à chaque visite de l'unique page, en PNG, sans format moderne ni `srcset`, ce qui alourdit fortement le chargement, surtout sur mobile. Correction : Exporter la photo en WebP (ou AVIF) redimensionnée à la largeur réellement affichée, puis référencer `<img src=\"img/devanture.webp\" width=\"1600\" height=\"1100\" alt=\"La devanture de la boulangerie, rue des Lilas\">` (avec les dimensions réelles de l'export)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Exporter la photo en WebP (ou AVIF) redimensionnée à la largeur réellement affichée, puis référencer `<img src=\"img/devanture.webp\" width=\"1600\" height=\"1100\" alt=\"La devanture de la boulangerie, rue des Lilas\">` (avec les dimensions réelles de l'export).",
+            "reference": "RGESN 4.x / CNUMR BP : images (formats modernes, dimensionnement adapté à l'affichage)",
+            "extrait": "<img src=\"img/devanture.png\" alt=\"La devanture de la boulangerie"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/devanture.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "jQuery non minifiée et bloquante chargée dans le head pour trois appels. La bibliothèque entière, en version non minifiée (`jquery-3.7.1.js`), est téléchargée et exécutée avant le rendu, alors que script.js n'utilise que `.text()` (script.js:31), `.removeAttr()` (script.js:36) et `.on(\"submit\")` (script.js:52), trois fonctions natives du DOM. Correction : Supprimer cette ligne, remplacer `$(...).text(x)` par `el.textContent = x`, `.removeAttr(n)` par `el.removeAttribute(n)` et `.on(\"submit\", f)` par `form.addEventListener(\"submit\", f)`, puis charger script.js avec `<script src=\"script.js\" defer></script>`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Supprimer cette ligne, remplacer `$(...).text(x)` par `el.textContent = x`, `.removeAttr(n)` par `el.removeAttribute(n)` et `.on(\"submit\", f)` par `form.addEventListener(\"submit\", f)`, puis charger script.js avec `<script src=\"script.js\" defer></script>`.",
+            "reference": "RGESN 4.x / CNUMR BP : bibliothèques tierces (dépendance superflue, JavaScript natif) et performance de chargement",
+            "extrait": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Logo de 775 Ko servi en 600×600 px alors qu'il est affiché à 120 px. Le fichier logo.png pèse 775 Ko pour une image affichée à 120 px de côté (style.css:23-25) : plus de 95 % des octets sont inutiles à l'affichage. Le PNG n'a pas de version moderne ni de dimension adaptée. Correction : Remplacer le fichier par une version WebP de 240 px (2× la taille affichée) et écrire `<img src=\"img/logo.webp\" class=\"logo\" width=\"120\" height=\"120\" alt=\"\">` si le logo est purement décoratif, ou garder un `alt` explicite s'il porte le nom de la boulangerie."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Remplacer le fichier par une version WebP de 240 px (2× la taille affichée) et écrire `<img src=\"img/logo.webp\" class=\"logo\" width=\"120\" height=\"120\" alt=\"\">` si le logo est purement décoratif, ou garder un `alt` explicite s'il porte le nom de la boulangerie.",
+            "reference": "RGESN 4.x / CNUMR BP : images (dimensionnement et format adaptés)",
+            "extrait": "<img src=\"img/logo.png\" class=\"logo\">"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/logo.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "jQuery non minifiée chargée pour trois appels natifs. La bibliothèque jQuery 3.7.1 complète, en version non minifiée et bloquante dans le head (index.html:9), n'est utilisée que pour `.text()` (ligne 31), `.removeAttr()` (ligne 36) et `.on(\"submit\")` (ligne 52). Ces trois usages sont couverts nativement par le DOM, la bibliothèque alourdit donc chaque chargement de page pour un gain nul. Correction : Remplacer par `document.getElementById(\"statut-ouverture\").textContent = data.ouvert ? \"Ouvert en ce moment\" : \"Fermé en ce moment\";`, `document.getElementById(\"panneau-commande\").removeAttribute(\"hidden\");` et `document.getElementById(\"form-newsletter\").addEventListener(\"submit\", function (e) { ... });`, puis supprimer la balise `<script>` de jQuery à index.html:9."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Remplacer par `document.getElementById(\"statut-ouverture\").textContent = data.ouvert ? \"Ouvert en ce moment\" : \"Fermé en ce moment\";`, `document.getElementById(\"panneau-commande\").removeAttribute(\"hidden\");` et `document.getElementById(\"form-newsletter\").addEventListener(\"submit\", function (e) { ... });`, puis supprimer la balise `<script>` de jQuery à index.html:9.",
+            "reference": "RGESN 4.x / CNUMR BP « limiter le recours aux bibliothèques lourdes pour un usage minime »",
+            "extrait": "$(\"#statut-ouverture\").text(data.ouvert"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Relance de la lecture de horaires.json toutes les secondes. La minuterie relance fetch(\"horaires.json\") (script.js:28) chaque seconde, indéfiniment, alors que le statut d'ouverture ne change qu'aux heures d'ouverture et de fermeture. Chaque visiteur génère ainsi environ 3 600 requêtes par heure pour un fichier qui ne change pas, sans cache ni arrêt. Correction : Supprimer la ligne 59 et ne conserver que l'appel initial `rafraichirStatut();` (ligne 58) ; si un rafraîchissement périodique est voulu, le limiter par exemple à `setInterval(rafraichirStatut, 60 * 60 * 1000);` (une fois par heure) et ajouter `cache: \"no-cache\"` à l'appel fetch de la ligne 28."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "script.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 59
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Supprimer la ligne 59 et ne conserver que l'appel initial `rafraichirStatut();` (ligne 58) ; si un rafraîchissement périodique est voulu, le limiter par exemple à `setInterval(rafraichirStatut, 60 * 60 * 1000);` (une fois par heure) et ajouter `cache: \"no-cache\"` à l'appel fetch de la ligne 28.",
+            "reference": "RGESN 4.x / CNUMR BP « limiter les requêtes réseau inutiles » ; RGESN « réduire les appels serveur répétés »",
+            "extrait": "setInterval(rafraichirStatut, 1000);"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Trois familles de polices Google Fonts avec plages de graisses larges. La feuille charge trois familles (Playfair Display en plage variable 100–900, Lobster, Roboto en six graisses) pour un site vitrine, ce qui ajoute plusieurs requêtes et fichiers de police à chaque visite. Correction : Ne conserver que les familles et les graisses réellement utilisées dans style.css, par exemple `family=Roboto:wght@400;700` et `family=Playfair+Display:wght@700`, en supprimant les plages `100..900` et les graisses inutilisées."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ne conserver que les familles et les graisses réellement utilisées dans style.css, par exemple `family=Roboto:wght@400;700` et `family=Playfair+Display:wght@700`, en supprimant les plages `100..900` et les graisses inutilisées.",
+            "reference": "RGESN 4.x / CNUMR BP : polices web (limiter les familles et les graisses chargées)",
+            "extrait": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Playfair"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Troisième famille de police web pour un seul titre. Le site charge trois familles de polices web (Roboto, Lobster, Playfair Display) alors que Lobster ne sert qu'au titre h1 de l'en-tête. Chaque famille supplémentaire ajoute une requête et des fichiers de police téléchargés pour un usage minime. Correction : Retirer Lobster et appliquer Playfair Display au h1 : h1 { font-family: \"Playfair Display\", serif; } (ou ne charger que la graisse utilisée)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Retirer Lobster et appliquer Playfair Display au h1 : h1 { font-family: \"Playfair Display\", serif; } (ou ne charger que la graisse utilisée).",
+            "reference": "RGESN 4.x / CNUMR BP (polices web : limiter le nombre de familles et de graisses)",
+            "extrait": "font-family: \"Lobster\", cursive;"
+          }
+        }
+      ],
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/RoxaneGall/audit-00-echauffement",
+          "revisionId": "21e195e"
+        }
+      ]
+    }
+  ]
+}

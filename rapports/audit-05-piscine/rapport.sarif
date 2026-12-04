@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "auditeur",
+          "informationUri": "https://github.com/xcapitainex/Hackaton-OnePoint",
+          "rules": [
+            {
+              "id": "accessibilite/critique",
+              "name": "Accessibilité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/majeure",
+              "name": "Accessibilité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/mineure",
+              "name": "Accessibilité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "securite/critique",
+              "name": "Sécurité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "securite/majeure",
+              "name": "Sécurité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "securite/mineure",
+              "name": "Sécurité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "4.0"
+              }
+            },
+            {
+              "id": "green-it/critique",
+              "name": "Green IT (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/majeure",
+              "name": "Green IT (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/mineure",
+              "name": "Green IT (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "SRCROOT": {
+          "description": {
+            "text": "Racine du dépôt audité audit-05-piscine"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Indicateur de focus de contraste insuffisant sur fond blanc. La couleur d'indicateur #f2a900 contraste à environ 2,0:1 avec le fond blanc de body (variable --fond), donc sous le seuil de 3:1 exigé pour un indicateur de focus. Sur les boutons de créneaux, dessinés sur ce fond blanc, le focus clavier est peu visible. Correction : outline: 3px solid #9a6700; (contraste d'environ 4,9:1 sur blanc) et, pour l'en-tête bleu, ajouter : .entete :focus-visible { outline-color: #fff; } (contraste d'environ 8,7:1 sur --bleu)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "public/css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "outline: 3px solid #9a6700; (contraste d'environ 4,9:1 sur blanc) et, pour l'en-tête bleu, ajouter : .entete :focus-visible { outline-color: #fff; } (contraste d'environ 8,7:1 sur --bleu)",
+            "reference": "RGAA 10.7 / WCAG 2.2 1.4.11 Contraste non textuel, WCAG 2.4.7 Focus visible",
+            "extrait": "outline: 3px solid #f2a900;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Plan d'accès sans attribut alt. Le plan est une image porteuse d'information (localisation de la piscine) mais n'a aucun attribut alt : les lecteurs d'écran annoncent un nom de fichier ou rien, et l'utilisateur n'a pas d'équivalent textuel du plan hors de la phrase de la ligne 67, qui ne décrit ni le cheminement ni le repère visuel. Correction : <img src=\"img/plan.svg\" alt=\"Plan d'accès : piscine au 12 avenue des Tilleuls, arrêt de bus « Piscine » des lignes 21 et 64\" width=\"480\" height=\"300\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "public/index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 68
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/plan.svg\" alt=\"Plan d'accès : piscine au 12 avenue des Tilleuls, arrêt de bus « Piscine » des lignes 21 et 64\" width=\"480\" height=\"300\">",
+            "reference": "RGAA 4 1.1 / WCAG 2.2 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/plan.svg\" width=\"480\" height=\"300\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Message de résultat de réservation écrasé par le rafraîchissement automatique de l'affluence. Le message « Créneau réservé. » est écrit dans #texte-affluence, zone que chargerAffluence réécrit à chaque appel (public/js/app.js:11, et toutes les 60 secondes via public/js/app.js:58). Le résultat peut donc disparaître aussitôt, et un lecteur d'écran ne l'annonce pas de façon fiable. Correction : Écrire le résultat dans un élément de statut dédié, distinct de l'affluence, par exemple un `<p role=\"status\">` placé au-dessus de la liste, que chargerAffluence ne réécrit jamais : `statutReservation.textContent = reponse.ok ? \"Créneau réservé.\" : \"Ce créneau n'est plus disponible.\";`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "public/js/app.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "Écrire le résultat dans un élément de statut dédié, distinct de l'affluence, par exemple un `<p role=\"status\">` placé au-dessus de la liste, que chargerAffluence ne réécrit jamais : `statutReservation.textContent = reponse.ok ? \"Créneau réservé.\" : \"Ce créneau n'est plus disponible.\";`",
+            "reference": "RGAA 7.5 / WCAG 4.1.3 Messages d'état",
+            "extrait": "document.getElementById(\"texte-affluence\").textContent ="
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Middleware compression vulnérable à un déni de service (fuite mémoire). La version 1.7.5 de compression est touchée par GHSA-vc2v-76pw-4v95 (versions antérieures à 1.8.2) : une fermeture prématurée de la réponse provoque une fuite mémoire exploitable en déni de service. Le paquet est aussi tiré par on-headers, dont la version résolue est vulnérable. Correction : \"compression\": \"1.8.2\", puis npm install pour mettre à jour package-lock.json et relancer npm audit"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "\"compression\": \"1.8.2\", puis npm install pour mettre à jour package-lock.json et relancer npm audit",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components / GHSA-vc2v-76pw-4v95",
+            "extrait": "\"compression\": \"1.7.5\","
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Express résolu avec des dépendances transitives vulnérables et sans lockfile. express@4.21.2 installe, via body-parser, qs et path-to-regexp, des versions présentant des avis de sécurité connus (déni de service et ReDoS sur le traitement des requêtes). Comme le dépôt n'a pas de lockfile, chaque installation peut résoudre ces transitives différemment, et express est utilisé dans src/server.js:1, src/routes/auth.js:1 et src/routes/creneaux.js:1. Correction : Mettre à jour express vers la dernière version 4.x (npm install express@^4.21.2 --save puis npm audit fix) et committer le fichier package-lock.json pour figer les versions transitives."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Mettre à jour express vers la dernière version 4.x (npm install express@^4.21.2 --save puis npm audit fix) et committer le fichier package-lock.json pour figer les versions transitives.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+            "extrait": "\"express\": \""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Table reservations sans contrainte d'unicité ni clé étrangère. Rien en base n'empêche un même nageur de réserver deux fois le même créneau, ni de référencer un créneau ou un nageur inexistant, car creneau_id et nageur_id sont de simples INTEGER sans UNIQUE ni REFERENCES. Les contrôles éventuels dans la couche applicative ne suffisent pas à garantir l'intégrité des réservations. Correction : CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY, creneau_id INTEGER NOT NULL REFERENCES creneaux(id), nageur_id INTEGER NOT NULL REFERENCES nageurs(id), UNIQUE (creneau_id, nageur_id)); puis, pour une base existante : CREATE UNIQUE INDEX IF NOT EXISTS idx_reservations_unique ON reservations(creneau_id, nageur_id);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "scripts/initialiser.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY, creneau_id INTEGER NOT NULL REFERENCES creneaux(id), nageur_id INTEGER NOT NULL REFERENCES nageurs(id), UNIQUE (creneau_id, nageur_id)); puis, pour une base existante : CREATE UNIQUE INDEX IF NOT EXISTS idx_reservations_unique ON reservations(creneau_id, nageur_id);",
+            "reference": "OWASP A04:2021 Insecure Design (logique métier et intégrité des données)",
+            "extrait": "CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Un même nageur peut réserver plusieurs fois le même créneau. La transaction `reserver` décrémente places_restantes puis insère une réservation sans vérifier qu'une réservation existe déjà pour ce couple créneau/nageur. Un utilisateur authentifié peut donc répéter la requête POST /:id/reservation et consommer toutes les places d'un créneau à lui seul. Correction : Dans la transaction, avant l'UPDATE (ligne 27) : `if (db.prepare(\"SELECT 1 FROM reservations WHERE creneau_id = ? AND nageur_id = ?\").get(creneauId, nageurId)) return false;` et, côté schéma, une contrainte `UNIQUE(creneau_id, nageur_id)` sur la table reservations."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/creneaux.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Dans la transaction, avant l'UPDATE (ligne 27) : `if (db.prepare(\"SELECT 1 FROM reservations WHERE creneau_id = ? AND nageur_id = ?\").get(creneauId, nageurId)) return false;` et, côté schéma, une contrainte `UNIQUE(creneau_id, nageur_id)` sur la table reservations.",
+            "reference": "OWASP A04:2021 Insecure Design / Logique métier et intégrité des données",
+            "extrait": "db.prepare(\"INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)\")"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Énumération des comptes par temps de réponse à la connexion. Lorsque l'e-mail n'existe pas, `nageur &&` court-circuite `bcrypt.compare`, donc la réponse 401 arrive sans le coût du hachage. Le message est identique, mais un attaquant peut déduire l'existence d'un compte en mesurant le délai, limité seulement par le limiteur de 10 requêtes par 15 minutes (ligne 8). Correction : Comparer systématiquement avec un hachage factice quand le compte est absent : définir `const hachageFictif = bcrypt.hashSync(\"factice\", 10);` en tête de module, puis remplacer la ligne 18 par `const valide = (await bcrypt.compare(motDePasse, nageur ? nageur.mot_de_passe : hach…[masqué])) && Boolean(nageur);`"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/auth.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Comparer systématiquement avec un hachage factice quand le compte est absent : définir `const hachageFictif = bcrypt.hashSync(\"factice\", 10);` en tête de module, puis remplacer la ligne 18 par `const valide = (await bcrypt.compare(motDePasse, nageur ? nageur.mot_de_passe : hach…[masqué])) && Boolean(nageur);`",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP Authentication Cheat Sheet (messages et délais uniformes)",
+            "extrait": "nageur && (await bcrypt.compare(motDePasse, nageur.mot_de_passe))"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Jeton de session valable 30 jours sans possibilité de révocation. Le JWT émis à la ligne 20 reste valide 30 jours et ce fichier ne prévoit ni déconnexion ni liste de révocation : un jeton volé (il est conservé côté client en sessionStorage selon app.js) reste utilisable pendant un mois, même après un changement de mot de passe. Correction : Réduire la durée de vie à la ligne 20 (`expiresIn: \"1h\"`) et prévoir un renouvellement, ou stocker côté serveur un état révocable lié à `nageur.id` vérifié à chaque requête authentifiée."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/auth.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Réduire la durée de vie à la ligne 20 (`expiresIn: \"1h\"`) et prévoir un renouvellement, ou stocker côté serveur un état révocable lié à `nageur.id` vérifié à chaque requête authentifiée.",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP JSON Web Token for Java Cheat Sheet (expiration et révocation)",
+            "extrait": "jwt.sign({ id: nageur.id }, process.env.JWT_SECRET"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Réservation possible sur un créneau déjà passé. L'UPDATE de la réservation ne contrôle pas que le créneau est à venir, alors que la liste GET (ligne 13, `debut >= datetime('now')`) ne l'affiche que pour les créneaux futurs. Un client qui connaît l'id d'un créneau passé peut y enregistrer une réservation et décrémenter ses places. Correction : Ajouter la condition dans la clause WHERE : `UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0 AND debut >= datetime('now')`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/creneaux.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Ajouter la condition dans la clause WHERE : `UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0 AND debut >= datetime('now')`.",
+            "reference": "OWASP A04:2021 Insecure Design / Logique métier : action sur une ressource passée",
+            "extrait": "UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ?"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Polling de l'affluence maintenu même onglet masqué. La minuterie relance une requête GET /api/creneaux/affluence toutes les 60 s sans test de visibilité, donc aussi lorsque l'onglet est masqué. Dans l'état du dépôt, aucun code ne met à jour affluence.presents : chaque requête renvoie la même valeur, ce qui ajoute du trafic réseau et des réveils de processeur inutiles. Correction : let minuterie = setInterval(chargerAffluence, 60 * 1000); document.addEventListener(\"visibilitychange\", function () { if (document.hidden) { clearInterval(minuterie); } else { chargerAffluence(); minuterie = setInterval(chargerAffluence, 60 * 1000); } });"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "public/js/app.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "let minuterie = setInterval(chargerAffluence, 60 * 1000); document.addEventListener(\"visibilitychange\", function () { if (document.hidden) { clearInterval(minuterie); } else { chargerAffluence(); minuterie = setInterval(chargerAffluence, 60 * 1000); } });",
+            "reference": "RGESN / CNUMR : limiter les requêtes réseau inutiles (polling)",
+            "extrait": "setInterval(chargerAffluence, 60 * 1000);"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Liste des créneaux recompilée à chaque requête. La route de liste appelle db.prepare à chaque requête GET / ; la requête ne varie que par la colonne de tri (trois valeurs possibles dans TRI), donc elle pourrait être compilée une seule fois par colonne. Correction : Au niveau du module, construire une fois les instructions par colonne : const REQUETES_LISTE = Object.fromEntries(Object.values(TRI).map(c => [c, db.prepare(`SELECT id, bassin, debut, fin, places_restantes FROM creneaux WHERE debut >= datetime('now') ORDER BY ${c} LIMIT ? OFFSET ?`)])); puis dans la route : const creneaux = REQUETES_LISTE[colonne].all(PAR_PAGE, page * PAR_PAGE);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/creneaux.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Au niveau du module, construire une fois les instructions par colonne : const REQUETES_LISTE = Object.fromEntries(Object.values(TRI).map(c => [c, db.prepare(`SELECT id, bassin, debut, fin, places_restantes FROM creneaux WHERE debut >= datetime('now') ORDER BY ${c} LIMIT ? OFFSET ?`)])); puis dans la route : const creneaux = REQUETES_LISTE[colonne].all(PAR_PAGE, page * PAR_PAGE);",
+            "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+            "extrait": "const creneaux = db"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Requête d'affluence recompilée à chaque appel de la route. Le gestionnaire de /affluence appelle db.prepare sur une requête constante à chaque requête HTTP, donc SQLite recompile l'instruction à chaque appel au lieu de la préparer une fois au chargement du module. Correction : Au niveau du module, avant la route : const stmtAffluence = db.prepare(\"SELECT presents, capacite FROM affluence WHERE id = 1\"); puis dans la route : const { presents, capacite } = stmtAffluence.get();"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/creneaux.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Au niveau du module, avant la route : const stmtAffluence = db.prepare(\"SELECT presents, capacite FROM affluence WHERE id = 1\"); puis dans la route : const { presents, capacite } = stmtAffluence.get();",
+            "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+            "extrait": "const { presents, capacite } = db.prepare(\"SELECT presents, capacite FROM affluence WHERE id = 1\").get();"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Instructions de réservation recompilées à chaque réservation. La fonction transactionnelle reserver prépare à chaque exécution les deux requêtes UPDATE (ligne 27) et INSERT (ligne 30), alors que leur texte est constant ; chaque réservation paie donc deux compilations SQL inutiles. Correction : Hors de la transaction, au niveau du module : const majPlaces = db.prepare(\"UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0\"); const ajoutResa = db.prepare(\"INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)\"); puis dans reserver : const maj = majPlaces.run(creneauId); et ajoutResa.run(creneauId, nageurId);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/routes/creneaux.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Hors de la transaction, au niveau du module : const majPlaces = db.prepare(\"UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0\"); const ajoutResa = db.prepare(\"INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)\"); puis dans reserver : const maj = majPlaces.run(creneauId); et ajoutResa.run(creneauId, nageurId);",
+            "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+            "extrait": "const maj = db.prepare(\"UPDATE creneaux SET places_restantes"
+          }
+        }
+      ],
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/RoxaneGall/audit-05-piscine",
+          "revisionId": "27b258a"
+        }
+      ]
+    }
+  ]
+}

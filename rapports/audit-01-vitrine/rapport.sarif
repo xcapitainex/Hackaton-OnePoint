@@ -1,0 +1,2911 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "auditeur",
+          "informationUri": "https://github.com/xcapitainex/Hackaton-OnePoint",
+          "rules": [
+            {
+              "id": "accessibilite/critique",
+              "name": "Accessibilité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/majeure",
+              "name": "Accessibilité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "accessibilite/mineure",
+              "name": "Accessibilité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Accessibilité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "accessibilite"
+                ]
+              }
+            },
+            {
+              "id": "securite/critique",
+              "name": "Sécurité (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "securite/majeure",
+              "name": "Sécurité (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "7.0"
+              }
+            },
+            {
+              "id": "securite/mineure",
+              "name": "Sécurité (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Sécurité"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "securite"
+                ],
+                "security-severity": "4.0"
+              }
+            },
+            {
+              "id": "green-it/critique",
+              "name": "Green IT (critique)",
+              "shortDescription": {
+                "text": "Constat critique sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/majeure",
+              "name": "Green IT (majeure)",
+              "shortDescription": {
+                "text": "Constat majeure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            },
+            {
+              "id": "green-it/mineure",
+              "name": "Green IT (mineure)",
+              "shortDescription": {
+                "text": "Constat mineure sur l'axe Green IT"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "green-it"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "SRCROOT": {
+          "description": {
+            "text": "Racine du dépôt audité audit-01-vitrine"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "accessibilite/critique",
+          "ruleIndex": 0,
+          "level": "error",
+          "message": {
+            "text": "Bouton d'ouverture du menu non accessible au clavier. Le bouton qui ouvre la navigation est un div à onclick : il n'est pas focusable, n'a ni rôle ni nom accessible et n'annonce pas l'état ouvert/fermé (aria-expanded absent), donc le menu est inaccessible au clavier et aux lecteurs d'écran. Correction : <button type=\"button\" class=\"burger\" aria-label=\"Menu\" aria-controls=\"menu\" aria-expanded=\"false\" onclick=\"basculerMenu()\">☰</button> (et basculerMenu() dans js/main.js doit mettre à jour aria-expanded)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "critique",
+            "correction": "<button type=\"button\" class=\"burger\" aria-label=\"Menu\" aria-controls=\"menu\" aria-expanded=\"false\" onclick=\"basculerMenu()\">☰</button> (et basculerMenu() dans js/main.js doit mettre à jour aria-expanded)",
+            "reference": "RGAA 7.1 / WCAG 2.1.1",
+            "extrait": "<div class=\"burger\" onclick=\"basculerMenu()\">☰</div>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Iframe de la carte sans attribut title. L'iframe Google Maps n'a ni attribut title ni autre nom accessible : un lecteur d'écran annonce un cadre anonyme, et l'utilisateur ne sait pas ce qu'il contient avant d'y entrer. Correction : <iframe class=\"carte\" title=\"Plan d'accès au gymnase du Club Omnisport des Tilleuls, Montreuil\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contact.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<iframe class=\"carte\" title=\"Plan d'accès au gymnase du Club Omnisport des Tilleuls, Montreuil\"",
+            "reference": "RGAA 4 2.1 / WCAG 4.1.2",
+            "extrait": "<iframe class=\"carte\""
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Indicateur de focus supprimé sur tous les éléments. La règle `*:focus { outline: none; }` retire le contour de focus natif sur toutes les pages sans le remplacer : un utilisateur au clavier ne voit plus quel lien, bouton ou champ est actif. Correction : *:focus-visible { outline: 3px solid #1f6f43; outline-offset: 2px; }  /* #1f6f43 sur fond blanc : 6,2:1 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "*:focus-visible { outline: 3px solid #1f6f43; outline-offset: 2px; }  /* #1f6f43 sur fond blanc : 6,2:1 */",
+            "reference": "RGAA 10.7 / WCAG 2.4.7 Focus visible",
+            "extrait": "outline: none;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Texte blanc posé sur la vidéo sans fond de repli. Le texte `.hero-texte` est blanc et n'a aucune couleur de fond : son contraste dépend de l'image de la vidéo derrière, il peut devenir illisible sur les zones claires. Correction : Ajouter un fond de repli : `background: rgba(0, 0, 0, 0.6); padding: 0.5rem 1rem;` dans la règle `.hero-texte`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 93
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "Ajouter un fond de repli : `background: rgba(0, 0, 0, 0.6); padding: 0.5rem 1rem;` dans la règle `.hero-texte`.",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #fff;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Texte blanc sur fond orange : contraste d'environ 2,1:1. Le libellé de `.btn-secondaire` est blanc (#fff) sur `--orange` (#f5a623) : le rapport de contraste est d'environ 2,1:1, bien en dessous des 4,5:1 requis pour le texte courant. Correction : color: var(--texte);  /* #222 sur #f5a623 : environ 7,6:1 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 101
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: var(--texte);  /* #222 sur #f5a623 : environ 7,6:1 */",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #fff;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Scores affichés en gris clair sur fond blanc. La couleur #aaa sur fond blanc donne un contraste d'environ 2,3:1 pour les scores, information essentielle de la page résultats, en dessous du seuil de 4,5:1. Correction : color: #6b6b6b;  /* environ 5,3:1 sur fond blanc */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 143
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: #6b6b6b;  /* environ 5,3:1 sur fond blanc */",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #aaa;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Placeholders des champs en gris très clair. Le placeholder #ccc sur fond blanc a un contraste d'environ 1,6:1 ; dans les formulaires d'inscription, il est le seul libellé visible de plusieurs champs (nom, prénom, e-mail, etc.), donc souvent illisible. Correction : input::placeholder { color: #6b6b6b; }  /* environ 5,3:1 sur fond blanc */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 181
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "input::placeholder { color: #6b6b6b; }  /* environ 5,3:1 sur fond blanc */",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #ccc;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Erreur de champ signalée uniquement par une bordure rouge. La classe `.obligatoire` ne matérialise l'état de champ que par une bordure rouge, sans texte ni icône : les utilisateurs daltoniens ou sans perception de la couleur ne perçoivent pas le problème, et les erreurs de js/inscription.js:19 reposent sur ce seul signal. Correction : Garder la bordure et ajouter un message texte visible, associé au champ et annoncé (`aria-live` ou `role=\"alert\"`), par exemple « Champ obligatoire »."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 189
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "Garder la bordure et ajouter un message texte visible, associé au champ et annoncé (`aria-live` ou `role=\"alert\"`), par exemple « Champ obligatoire ».",
+            "reference": "RGAA 3.1 / WCAG 1.4.1 Utilisation de la couleur",
+            "extrait": "border: 2px solid #d0021b;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Mentions légales en gris foncé sur pied de page sombre. La couleur #555 sur le fond #333 du pied de page donne un contraste d'environ 1,7:1 : les mentions légales à 0,75rem sont presque illisibles. Correction : color: #bbb;  /* environ 6,6:1 sur #333 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 239
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: #bbb;  /* environ 6,6:1 sur #333 */",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #555;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Liens des mentions légales peu contrastés sur pied de page sombre. Les liens `.mentions a` en #666 sur le fond #333 du pied de page ont un contraste d'environ 2,2:1, sous le seuil de 4,5:1 pour du texte courant. Correction : color: #ddd;  /* environ 9,3:1 sur #333 */"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "css/style.css",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 243
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "color: #ddd;  /* environ 9,3:1 sur #333 */",
+            "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste minimum",
+            "extrait": "color: #666;"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Photo de la galerie sans attribut alt. Les quatre photos de la galerie sont le contenu principal de la page « La saison en images » et n'ont aucun alt : un lecteur d'écran annonce le nom de fichier ou rien, et les utilisateurs non voyants n'accèdent à aucune information de la page. Correction : <img src=\"img/galerie-1.png\" alt=\"Temps fort de la saison passée, photo 1 sur 4\">  (remplacer par la description réelle de la photo)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/galerie-1.png\" alt=\"Temps fort de la saison passée, photo 1 sur 4\">  (remplacer par la description réelle de la photo)",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/galerie-1.png\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Deuxième photo de la galerie sans attribut alt. Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 30 et 31 pour les autres photos. Correction : <img src=\"img/galerie-2.png\" alt=\"Temps fort de la saison passée, photo 2 sur 4\">  (remplacer par la description réelle de la photo)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/galerie-2.png\" alt=\"Temps fort de la saison passée, photo 2 sur 4\">  (remplacer par la description réelle de la photo)",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/galerie-2.png\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Troisième photo de la galerie sans attribut alt. Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 28, 29 et 31 pour les autres photos. Correction : <img src=\"img/galerie-3.png\" alt=\"Temps fort de la saison passée, photo 3 sur 4\">  (remplacer par la description réelle de la photo)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/galerie-3.png\" alt=\"Temps fort de la saison passée, photo 3 sur 4\">  (remplacer par la description réelle de la photo)",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/galerie-3.png\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Quatrième photo de la galerie sans attribut alt. Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 28 à 30 pour les autres photos. Correction : <img src=\"img/galerie-4.png\" alt=\"Temps fort de la saison passée, photo 4 sur 4\">  (remplacer par la description réelle de la photo)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/galerie-4.png\" alt=\"Temps fort de la saison passée, photo 4 sur 4\">  (remplacer par la description réelle de la photo)",
+            "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+            "extrait": "<img src=\"img/galerie-4.png\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Page sans déclaration de langue. L'élément racine n'a pas d'attribut lang : les lecteurs d'écran ne peuvent pas choisir la bonne prononciation du contenu français. Correction : <html lang=\"fr\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<html lang=\"fr\">",
+            "reference": "RGAA 8.3 / WCAG 3.1.1",
+            "extrait": "<html>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Zoom de la page bloqué. La balise viewport interdit le zoom (user-scalable=no, maximum-scale=1) : les malvoyants ne peuvent pas agrandir le texte du site d'accueil. Correction : <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "reference": "RGAA 10.4 / WCAG 1.4.4",
+            "extrait": "maximum-scale=1, user-scalable=no"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Logo sans alt dans un lien vers l'accueil. Le seul contenu du lien vers l'accueil est une image sans alt : le lien n'a aucun nom accessible et son intitulé est vide pour les lecteurs d'écran. Correction : <img src=\"img/logo.png\" class=\"logo\" alt=\"Club Omnisport des Tilleuls, retour à l'accueil\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<img src=\"img/logo.png\" class=\"logo\" alt=\"Club Omnisport des Tilleuls, retour à l'accueil\">",
+            "reference": "RGAA 1.1 / WCAG 1.1.1",
+            "extrait": "<img src=\"img/logo.png\" class=\"logo\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Vidéo en lecture automatique et en boucle sans contrôle de pause. La vidéo démarre seule, tourne en boucle et n'offre aucun moyen de l'arrêter : une personne sensible au mouvement ou lisant le texte du bandeau ne peut pas figer ce contenu. Correction : <video src=\"...\" autoplay loop muted playsinline controls aria-label=\"Présentation de la saison\"></video>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<video src=\"...\" autoplay loop muted playsinline controls aria-label=\"Présentation de la saison\"></video>",
+            "reference": "RGAA 13.8 / WCAG 2.2.2",
+            "extrait": "autoplay loop muted playsinline"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Flèche précédente du carrousel inaccessible au clavier. La commande précédent est un div à onclick sans tabindex, sans rôle ni nom accessible : le carrousel d'actualités ne peut être parcouru qu'à la souris. Correction : <button type=\"button\" class=\"fleche gauche\" aria-label=\"Actualité précédente\" onclick=\"carrouselPrecedent()\">‹</button>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 50
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<button type=\"button\" class=\"fleche gauche\" aria-label=\"Actualité précédente\" onclick=\"carrouselPrecedent()\">‹</button>",
+            "reference": "RGAA 7.1 / WCAG 2.1.1",
+            "extrait": "<div class=\"fleche gauche\" onclick=\"carrouselPrecedent()\">‹</div>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Flèche suivante du carrousel inaccessible au clavier. La commande suivant est un div à onclick sans tabindex, sans rôle ni nom accessible : impossible de passer à l'actualité suivante au clavier ou avec un lecteur d'écran. Correction : <button type=\"button\" class=\"fleche droite\" aria-label=\"Actualité suivante\" onclick=\"carrouselSuivant()\">›</button>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 52
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<button type=\"button\" class=\"fleche droite\" aria-label=\"Actualité suivante\" onclick=\"carrouselSuivant()\">›</button>",
+            "reference": "RGAA 7.1 / WCAG 2.1.1",
+            "extrait": "<div class=\"fleche droite\" onclick=\"carrouselSuivant()\">›</div>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "En-têtes de tableau simulés en cellules gras. Le tableau des matchs n'a aucun th ni scope ni caption : les en-têtes sont de simples td en gras, donc les lecteurs d'écran ne lient pas les cellules à leur colonne (idem lignes 61 à 63). Correction : <thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Section</th><th scope=\"col\">Adversaire</th><th scope=\"col\">Lieu</th></tr></thead> avec <caption>Prochains matchs</caption> dans <table class=\"matchs\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 60
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Section</th><th scope=\"col\">Adversaire</th><th scope=\"col\">Lieu</th></tr></thead> avec <caption>Prochains matchs</caption> dans <table class=\"matchs\">",
+            "reference": "WCAG 1.3.1 / RGAA 5",
+            "extrait": "<td><b>Date</b></td>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Langue de la page déclarée en anglais sur un contenu français. Le lecteur d'écran applique la prononciation anglaise à tout le texte français de la page (titres, libellés, message de confirmation), ce qui rend la lecture incompréhensible pour les utilisateurs de synthèses vocales. Correction : <html lang=\"fr\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<html lang=\"fr\">",
+            "reference": "RGAA 8.3 / WCAG 3.1.1 Langue de la page",
+            "extrait": "<html lang=\"en\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champs obligatoires signalés par la seule couleur. L'information « champ obligatoire » n'est donnée que par la couleur rouge, invisible pour les personnes daltoniennes ou aveugles, et les champs ne sont pas marqués comme requis dans le code (aucun attribut required ni aria-required). Correction : <p>Les champs suivis d'un astérisque (*) sont obligatoires.</p> — et ajouter « (obligatoire) » ou « * » dans chaque <label> associé, avec required sur l'input."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<p>Les champs suivis d'un astérisque (*) sont obligatoires.</p> — et ajouter « (obligatoire) » ou « * » dans chaque <label> associé, avec required sur l'input.",
+            "reference": "RGAA 3.1 / WCAG 1.4.1 Utilisation de la couleur",
+            "extrait": "<p>Les champs en <span class=\"rouge\">rouge</span> sont obligatoires.</p>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ Nom sans étiquette. Le champ n'a qu'un placeholder, qui disparaît à la saisie et n'est pas un nom accessible ; le lecteur d'écran annonce un champ sans nom et l'utilisateur ne sait pas quoi saisir. Correction : <label for=\"nom\">Nom</label> puis <input type=\"text\" id=\"nom\" name=\"nom\" class=\"obligatoire\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"nom\">Nom</label> puis <input type=\"text\" id=\"nom\" name=\"nom\" class=\"obligatoire\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"text\" name=\"nom\" placeholder=\"Nom\""
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ Prénom sans étiquette. Le champ n'a qu'un placeholder : sans étiquette associée, il n'a pas de nom accessible et disparaît dès la saisie. Correction : <label for=\"prenom\">Prénom</label> puis <input type=\"text\" id=\"prenom\" name=\"prenom\" class=\"obligatoire\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"prenom\">Prénom</label> puis <input type=\"text\" id=\"prenom\" name=\"prenom\" class=\"obligatoire\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"text\" name=\"prenom\" placeholder=\"Prénom\""
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ Date de naissance sans étiquette. Le format attendu (JJ/MM/AAAA) n'est porté que par le placeholder ; sans label, le champ n'a pas de nom accessible et le format disparaît à la saisie. Correction : <label for=\"naissance\">Date de naissance (JJ/MM/AAAA)</label> puis <input type=\"text\" id=\"naissance\" name=\"naissance\" class=\"obligatoire\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"naissance\">Date de naissance (JJ/MM/AAAA)</label> puis <input type=\"text\" id=\"naissance\" name=\"naissance\" class=\"obligatoire\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"text\" name=\"naissance\" placeholder=\"Date de naissance"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ E-mail sans étiquette. Le champ n'a qu'un placeholder, sans étiquette associée : pas de nom accessible pour le lecteur d'écran, et l'intitulé disparaît à la saisie. Correction : <label for=\"email\">E-mail</label> puis <input type=\"email\" id=\"email\" name=\"email\" class=\"obligatoire\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 47
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"email\">E-mail</label> puis <input type=\"email\" id=\"email\" name=\"email\" class=\"obligatoire\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"email\" name=\"email\" placeholder=\"E-mail\""
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ Téléphone sans étiquette. Le champ n'a qu'un placeholder, sans étiquette associée : il n'a pas de nom accessible et son intitulé disparaît à la saisie. Correction : <label for=\"telephone\">Téléphone</label> puis <input type=\"tel\" id=\"telephone\" name=\"telephone\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 48
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"telephone\">Téléphone</label> puis <input type=\"tel\" id=\"telephone\" name=\"telephone\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"tel\" name=\"telephone\" placeholder=\"Téléphone\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Champ Adresse postale sans étiquette. Le champ n'a qu'un placeholder, sans étiquette associée : il n'a pas de nom accessible et son intitulé disparaît à la saisie. Correction : <label for=\"adresse\">Adresse postale</label> puis <input type=\"text\" id=\"adresse\" name=\"adresse\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "<label for=\"adresse\">Adresse postale</label> puis <input type=\"text\" id=\"adresse\" name=\"adresse\">",
+            "reference": "RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+            "extrait": "<input type=\"text\" name=\"adresse\" placeholder=\"Adresse postale\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Erreur de champ obligatoire signalée uniquement par la couleur de bordure. Quand un champ obligatoire est vide, le script change seulement la couleur de sa bordure et quitte sans message texte, sans aria-invalid ni aria-describedby, et sans déplacer le focus. Les utilisateurs de lecteur d'écran et les personnes daltoniennes ne savent donc ni que l'envoi a échoué ni quel champ corriger. Correction : Afficher un message texte annoncé, par exemple $(\"#message-formulaire\").text(\"Veuillez renseigner les champs obligatoires : \" + champsVides.join(\", \")); puis poser aria-invalid=\"true\" sur chaque champ vide et déplacer le focus sur le premier : $(champsVides[0]).attr(\"aria-invalid\", \"true\").trigger(\"focus\");"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/inscription.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "Afficher un message texte annoncé, par exemple $(\"#message-formulaire\").text(\"Veuillez renseigner les champs obligatoires : \" + champsVides.join(\", \")); puis poser aria-invalid=\"true\" sur chaque champ vide et déplacer le focus sur le premier : $(champsVides[0]).attr(\"aria-invalid\", \"true\").trigger(\"focus\");",
+            "reference": "RGAA 11.10 / WCAG 1.4.1 Utilisation de la couleur et WCAG 3.3.1 Identification des erreurs",
+            "extrait": "$(\".obligatoire\").css(\"border-color\", \"#d0021b\");"
+          }
+        },
+        {
+          "ruleId": "accessibilite/majeure",
+          "ruleIndex": 1,
+          "level": "warning",
+          "message": {
+            "text": "Ouverture du menu sans mise à jour de aria-expanded. basculerMenu() affiche ou masque la navigation en changeant seulement la classe « ouvert », sans mettre à jour aria-expanded sur le bouton du menu (index.html:19). Un lecteur d'écran n'annonce donc jamais si le menu est ouvert ou fermé. Correction : function basculerMenu() { var menu = document.getElementById(\"menu\"); menu.classList.toggle(\"ouvert\"); document.querySelector(\".burger\").setAttribute(\"aria-expanded\", menu.classList.contains(\"ouvert\")); }"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "majeure",
+            "correction": "function basculerMenu() { var menu = document.getElementById(\"menu\"); menu.classList.toggle(\"ouvert\"); document.querySelector(\".burger\").setAttribute(\"aria-expanded\", menu.classList.contains(\"ouvert\")); }",
+            "reference": "RGAA 7.1 / WCAG 4.1.2 Nom, rôle, valeur",
+            "extrait": "document.getElementById(\"menu\").classList.toggle(\"ouvert\");"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Absence de lien d'évitement vers le contenu principal. L'en-tête précède directement <main> sans lien « Aller au contenu » : un utilisateur clavier ou lecteur d'écran doit parcourir les cinq liens de navigation à chaque page avant d'atteindre le contenu. Correction : <a href=\"#contenu\" class=\"evitement\">Aller au contenu principal</a> puis <main id=\"contenu\" class=\"container\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "<a href=\"#contenu\" class=\"evitement\">Aller au contenu principal</a> puis <main id=\"contenu\" class=\"container\">",
+            "reference": "RGAA 4 12.7 / WCAG 2.4.1 Contournement de blocs",
+            "extrait": "<header class=\"entete\">"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Deuxième titre de niveau 1 sur la page. La page comporte deux h1 (bandeau ligne 33 et ce titre) : la structure du document est ambiguë pour la navigation par titres. Correction : <h2>Actualités du club</h2> (fermer par </h2>)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 40
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "<h2>Actualités du club</h2> (fermer par </h2>)",
+            "reference": "RGAA 9.2 / WCAG 1.3.1",
+            "extrait": "<h1>Actualités du club</h1>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Titre de niveau 3 directement sous le h1. Le titre « Prochains matchs » est un h3 placé après le h1 sans aucun h2 : la hiérarchie saute un niveau et le même défaut touche « Nos sections » (ligne 71). Correction : <h2>Prochains matchs</h2> (et de même pour « Nos sections », ligne 71)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 57
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "<h2>Prochains matchs</h2> (et de même pour « Nos sections », ligne 71)",
+            "reference": "RGAA 9.2 / WCAG 1.3.1",
+            "extrait": "<h3>Prochains matchs</h3>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Titres des cartes de section : saut de niveau h3 vers h5. Les titres des cartes sections sont des h5 placés après le h3 « Nos sections » : le niveau h4 est sauté et la structure devient incohérente (idem lignes 79 et 84). Correction : <h3>Basket</h3> (idem « Handball » et « Volley-ball », lignes 79 et 84)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 74
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "<h3>Basket</h3> (idem « Handball » et « Volley-ball », lignes 79 et 84)",
+            "reference": "RGAA 9.2 / WCAG 1.3.1",
+            "extrait": "<h5>Basket</h5>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Message de résultat du formulaire non annoncé. La zone destinée au message de retour de l'envoi n'a ni role=\"status\" ni aria-live : le lecteur d'écran ne signale ni la confirmation ni l'erreur après la soumission. Correction : <p id=\"message-formulaire\" role=\"status\"></p>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 62
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "<p id=\"message-formulaire\" role=\"status\"></p>",
+            "reference": "WCAG 4.1.3 Messages de statut / RGAA 7.5",
+            "extrait": "<p id=\"message-formulaire\"></p>"
+          }
+        },
+        {
+          "ruleId": "accessibilite/mineure",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "Titres des actualités en h4 directement sous le h1 de la page. Les actualités générées sont des h4 insérés dans #actualites, placé directement sous le h1 « Actualités du club » (index.html:40) sans h2 ni h3 intermédiaires : la hiérarchie saute de h1 à h4, ce qui désoriente la navigation par titres. Correction : var titre = document.createElement(\"h2\");"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 53
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "accessibilite",
+            "severite": "mineure",
+            "correction": "var titre = document.createElement(\"h2\");",
+            "reference": "RGAA 9.2 / WCAG 1.3.1 Information et relations",
+            "extrait": "document.createElement(\"h4\");"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Contenu réservé aux bénévoles masqué seulement par l'attribut hidden. La section contenant les liens vers les fichiers d'adhérents et les certificats médicaux est livrée dans le HTML à tout visiteur ; l'attribut hidden ne fait que la cacher à l'écran, et son affichage dépend d'un drapeau localStorage « benevole » écrit par js/admin.js:7 et relu à js/admin.js:14-16, donc modifiable par n'importe quel utilisateur. Correction : Ne pas écrire ces liens dans le HTML statique : les faire générer par l'API après vérification de la session côté serveur (par exemple `fetch(API + '/export/inscriptions.csv', { headers: { Authorization: 'Bearer ' + token } })`) et remplacer le contrôle localStorage par ce contrôle serveur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "admin.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Ne pas écrire ces liens dans le HTML statique : les faire générer par l'API après vérification de la session côté serveur (par exemple `fetch(API + '/export/inscriptions.csv', { headers: { Authorization: 'Bearer ' + token } })`) et remplacer le contrôle localStorage par ce contrôle serveur.",
+            "reference": "OWASP A01:2021 Broken Access Control ; OWASP A07:2021 Identification and Authentication Failures",
+            "extrait": "<section id=\"tableau-bord\" hidden>"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Mot de passe bénévoles en clair livré au navigateur via config.js. Cette inclusion charge js/config.js, qui contient motDePasseBenevoles en clair (js/config.js:9) ; n'importe qui peut lire ce mot de passe dans le source de la page et l'utiliser, car js/admin.js:6 compare la saisie à CONFIG.motDePasseBenevoles dans le navigateur. Correction : Retirer motDePasseBenevoles de js/config.js, supprimer cette ligne d'inclusion et déplacer la vérification du mot de passe côté serveur (API) qui renvoie un jeton de session, puis changer le mot de passe déjà exposé."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "admin.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Retirer motDePasseBenevoles de js/config.js, supprimer cette ligne d'inclusion et déplacer la vérification du mot de passe côté serveur (API) qui renvoie un jeton de session, puis changer le mot de passe déjà exposé.",
+            "reference": "OWASP A02:2021 Cryptographic Failures ; OWASP A07:2021 Identification and Authentication Failures",
+            "extrait": "<script src=\"js/config.js\"></script>"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Secrets et mot de passe bénévoles livrés à tous les visiteurs. Cette ligne charge js/config.js sur chaque page : la clé Brevo (brevoApiKey, js/config.js:5) et le mot de passe bénévoles en clair (motDePasseBenevoles, js/config.js:9) sont donc lisibles par n'importe quel visiteur. Un mot de passe comparé dans le navigateur ne constitue pas une authentification. Correction : Retirer js/config.js du site public, révoquer la clé brevoApiKey et changer le mot de passe motDePasseBenevoles, puis déplacer la vérification d'accès côté serveur (API) ; ne conserver côté client que des identifiants publics."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Retirer js/config.js du site public, révoquer la clé brevoApiKey et changer le mot de passe motDePasseBenevoles, puis déplacer la vérification d'accès côté serveur (API) ; ne conserver côté client que des identifiants publics.",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP A05:2021 Security Misconfiguration",
+            "extrait": "<script src=\"js/config.js\"></script>"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Authentification des bénévoles décidée dans le navigateur. Le mot de passe saisi est comparé en clair au secret CONFIG.motDePasseBenevoles défini dans js/config.js, lui-même servi publiquement avec le JavaScript. N'importe quel visiteur peut lire le mot de passe dans le code source et accéder à l'espace bénévoles, qui expose les liens d'export des inscriptions et des certificats médicaux. Correction : Supprimer le secret de js/config.js et déplacer la vérification côté serveur : remplacer la comparaison par un appel POST vers l'API (par exemple `fetch(\"https://api.club-tilleuls.example/connexion\", { method: \"POST\", credentials: \"include\", body: new FormData(e.target) })`) qui vérifie le mot de passe, crée une session et renvoie un cookie `HttpOnly; Secure; SameSite=Strict`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/admin.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Supprimer le secret de js/config.js et déplacer la vérification côté serveur : remplacer la comparaison par un appel POST vers l'API (par exemple `fetch(\"https://api.club-tilleuls.example/connexion\", { method: \"POST\", credentials: \"include\", body: new FormData(e.target) })`) qui vérifie le mot de passe, crée une session et renvoie un cookie `HttpOnly; Secure; SameSite=Strict`.",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures ; OWASP A02:2021 Cryptographic Failures (secret exposé côté client)",
+            "extrait": "if (saisie === CONFIG.motDePasseBenevoles) {"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Accès au tableau de bord contrôlé par un drapeau localStorage. L'affichage du tableau de bord dépend uniquement de la valeur « oui » stockée dans localStorage (écrite en ligne 7), que n'importe quel utilisateur peut modifier dans les outils du navigateur. Le contrôle d'accès est donc contournable sans mot de passe, et les liens d'export restent protégés uniquement par un attribut `hidden`. Correction : Ne plus utiliser localStorage pour l'autorisation : supprimer les lignes 7 et 14-16 et n'afficher le tableau de bord qu'après une réponse positive du serveur (appel authentifié à l'API qui renvoie 401 sans session valide), en gérant le cas 401 par l'affichage du formulaire de connexion."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/admin.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Ne plus utiliser localStorage pour l'autorisation : supprimer les lignes 7 et 14-16 et n'afficher le tableau de bord qu'après une réponse positive du serveur (appel authentifié à l'API qui renvoie 401 sans session valide), en gérant le cas 401 par l'affichage du formulaire de connexion.",
+            "reference": "OWASP A01:2021 Broken Access Control ; OWASP A07:2021 Identification and Authentication Failures",
+            "extrait": "if (localStorage.getItem(\"benevole\") === \"oui\") {"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Clé d'API Brevo (secret) écrite en dur dans un script public. La clé Brevo, au format de clé privée (préfixe xkeysib-), est livrée à tout visiteur dans le JavaScript public, et aucun fichier du dépôt ne la lit (CONFIG.brevoApiKey n'est référencée nulle part). Quiconque la lit peut envoyer des e-mails ou accéder au compte Brevo du club, et la fuite reste exploitable tant qu'elle n'est pas révoquée. Correction : Supprimer la ligne 5 de js/config.js, révoquer la clé dans le tableau de bord Brevo et en générer une nouvelle, stockée uniquement côté serveur (variable d'environnement) et jamais dans le code livré au navigateur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/config.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Supprimer la ligne 5 de js/config.js, révoquer la clé dans le tableau de bord Brevo et en générer une nouvelle, stockée uniquement côté serveur (variable d'environnement) et jamais dans le code livré au navigateur.",
+            "reference": "OWASP A02:2021 Cryptographic Failures / OWASP Secrets Management Cheat Sheet",
+            "extrait": "brevoApiKey: \"xkey…[masqué]"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Mot de passe de l'espace bénévoles en clair dans le JavaScript public. Le mot de passe de l'espace bénévoles est écrit en clair dans js/config.js et chargé par le navigateur de chaque visiteur ; la comparaison avec la saisie se fait côté client (js/admin.js:6), donc n'importe qui lit le mot de passe dans les sources et accède au tableau de bord. Correction : Supprimer la ligne 9 de js/config.js et retirer toute comparaison de mot de passe du navigateur ; authentifier les bénévoles côté serveur (identifiants stockés sous forme de hachage argon2 ou bcrypt) et changer le mot de passe actuel, déjà compromis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/config.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Supprimer la ligne 9 de js/config.js et retirer toute comparaison de mot de passe du navigateur ; authentifier les bénévoles côté serveur (identifiants stockés sous forme de hachage argon2 ou bcrypt) et changer le mot de passe actuel, déjà compromis.",
+            "reference": "OWASP A07:2021 Identification and Authentication Failures",
+            "extrait": "motDePasseBenevoles: \"Till"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "XSS réfléchie via le paramètre ?q= inséré en innerHTML. Le paramètre q, lu depuis l'URL (js/main.js:21), est concaténé brut dans une chaîne HTML puis affecté à innerHTML (js/main.js:27). Un lien piégé du type index.html?q=<img src=x onerror=...> exécute du script dans le navigateur de la victime. Correction : Construire le résultat sans HTML : var r = document.getElementById(\"resultat-recherche\"); r.textContent = trouvees.length + \" résultat(s) pour \"; var s = document.createElement(\"strong\"); s.textContent = q; r.appendChild(s);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Construire le résultat sans HTML : var r = document.getElementById(\"resultat-recherche\"); r.textContent = trouvees.length + \" résultat(s) pour \"; var s = document.createElement(\"strong\"); s.textContent = q; r.appendChild(s);",
+            "reference": "OWASP A03:2021 Injection (XSS, CWE-79)",
+            "extrait": "trouvees.length + \" résultat(s) pour <strong>\" + q + \"</strong>\";"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "XSS stockée : URL d'image des actualités concaténée dans du HTML. a.image provient de l'API des actualités (chargerActualites, js/main.js:34-37) et est concaténé sans échappement dans l'attribut src d'une chaîne passée à jQuery .html() (js/main.js:67). Une valeur contenant un guillemet ferme l'attribut et injecte un gestionnaire d'événement exécuté chez chaque visiteur de la page d'accueil, alors que afficherActualites (js/main.js:54-58) affiche les mêmes données avec textContent. Correction : Créer l'image par l'API DOM au lieu du HTML : var img = $(\"<img>\").attr({ src: a.image, alt: \"\" }); puis $(\"#carrousel-contenu\").empty().append(img, p);"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 68
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Créer l'image par l'API DOM au lieu du HTML : var img = $(\"<img>\").attr({ src: a.image, alt: \"\" }); puis $(\"#carrousel-contenu\").empty().append(img, p);",
+            "reference": "OWASP A03:2021 Injection (XSS stockée, CWE-79)",
+            "extrait": "'<img src=\"' + a.image + '\" alt=\"\">' +"
+          }
+        },
+        {
+          "ruleId": "securite/critique",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "XSS stockée : titre d'actualité inséré brut dans le carrousel. a.titre, issu de l'API, est concaténé sans échappement dans la chaîne passée à .html() (js/main.js:67-70). Un titre contenant du balisage HTML est interprété et exécuté, alors que le même titre est affiché en textContent dans afficherActualites (js/main.js:54). Correction : Remplacer la chaîne HTML par un nœud texte : var p = $(\"<p>\").text(a.titre + \" — \" + formaterDate(a.date)); puis .empty().append(img, p) sur #carrousel-contenu."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 69
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "critique",
+            "correction": "Remplacer la chaîne HTML par un nœud texte : var p = $(\"<p>\").text(a.titre + \" — \" + formaterDate(a.date)); puis .empty().append(img, p) sur #carrousel-contenu.",
+            "reference": "OWASP A03:2021 Injection (XSS stockée, CWE-79)",
+            "extrait": "\"<p>\" + a.titre + \" — \" + formaterDate(a.date) + \"</p>\""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Clé d'API Google Maps écrite en dur dans l'iframe. Une clé d'API Google (Maps Embed) est codée en dur dans l'URL de l'iframe, donc lisible par quiconque consulte le code source de la page. Sans restriction de référent, n'importe qui peut la réutiliser et consommer le quota ou la facturation du club. Correction : Restreindre la clé dans Google Cloud Console (restriction par référent HTTP au domaine du club et limitation à l'API Maps Embed), la régénérer si elle a déjà été publiée, puis la charger depuis une configuration hors dépôt plutôt que de la coller dans le HTML."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contact.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 33
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Restreindre la clé dans Google Cloud Console (restriction par référent HTTP au domaine du club et limitation à l'API Maps Embed), la régénérer si elle a déjà été publiée, puis la charger depuis une configuration hors dépôt plutôt que de la coller dans le HTML.",
+            "reference": "OWASP A02:2021 Cryptographic Failures / OWASP Cheat Sheet Secrets Management",
+            "extrait": "src=\"https://www.google.com/maps/embed/v1/place?key="
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Formulaire de contact envoyé en HTTP non chiffré. Le formulaire transmet en clair le nom, l'adresse e-mail et le message de la personne via une URL http://, interceptables sur le réseau (Wi-Fi public, réseau intermédiaire) ; ces données personnelles ne sont protégées ni en confidentialité ni en intégrité. Correction : <form id=\"form-contact\" action=\"https://api.club-tilleuls.example/contact\" method=\"post\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contact.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "<form id=\"form-contact\" action=\"https://api.club-tilleuls.example/contact\" method=\"post\">",
+            "reference": "OWASP A02:2021 Cryptographic Failures / RGPD art. 32 (sécurité du traitement)",
+            "extrait": "<form id=\"form-contact\" action=\"http://api.club-tilleuls.example/contact\""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "jQuery 3.4.1 affecté par des XSS connues. jQuery 3.4.1 est antérieur à 3.5 et est touché par CVE-2020-11022 et CVE-2020-11023 (XSS via htmlPrefilter lors d'un appel à .html() avec du HTML non fiable) ; le site appelle .html() sur des données d'API (js/main.js:67). Correction : Remplacer par jQuery 3.5.0 ou supérieur : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js\" integrity=\"sha384-…\" crossorigin=\"anonymous\"></script>, avec le hash SRI du fichier 3.5.0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Remplacer par jQuery 3.5.0 ou supérieur : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js\" integrity=\"sha384-…\" crossorigin=\"anonymous\"></script>, avec le hash SRI du fichier 3.5.0.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components (CVE-2020-11022, CVE-2020-11023)",
+            "extrait": "src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Script jQuery chargé depuis le CDN sans SRI. Le script jQuery est chargé depuis cdnjs sans attribut integrity : si le CDN ou le fichier est altéré, le code arbitraire s'exécute avec les droits du site, y compris sur l'espace bénévoles. Correction : Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise, avec le hash du fichier jquery 3.5.0 ou supérieur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise, avec le hash du fichier jquery 3.5.0 ou supérieur.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures (Subresource Integrity)",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\">"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Script Bootstrap chargé depuis le CDN sans SRI. Bootstrap JavaScript est chargé depuis cdnjs sans attribut integrity, donc toute altération du fichier distant serait exécutée sur chaque page du site. Correction : Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier bootstrap.js 3.3.7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier bootstrap.js 3.3.7.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures (Subresource Integrity)",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.js\">"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Lodash 4.17.15 affecté par des CVE connues. Lodash 4.17.15 est antérieur à 4.17.21 et est touché par les CVE-2020-8203 (pollution de prototype via zipObjectDeep) et CVE-2021-23337 (injection de commande via template). Correction : Remplacer par lodash 4.17.21 : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js\" integrity=\"sha384-…\" crossorigin=\"anonymous\"></script>."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Remplacer par lodash 4.17.21 : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js\" integrity=\"sha384-…\" crossorigin=\"anonymous\"></script>.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+            "extrait": "/ajax/libs/lodash.js/4.17.15/lodash.js"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Script Lodash chargé depuis le CDN sans SRI. Le script lodash est chargé depuis cdnjs sans attribut integrity : une altération du fichier distant serait exécutée dans le contexte du site. Correction : Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier lodash 4.17.21."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier lodash 4.17.21.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures (Subresource Integrity)",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.15/lodash.js\">"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Script Moment.js chargé depuis le CDN sans SRI. Moment.js est chargé depuis cdnjs sans attribut integrity, donc une altération du fichier distant serait exécutée sur chaque page. Correction : Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier moment-with-locales.js 2.29.1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier moment-with-locales.js 2.29.1.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures (Subresource Integrity)",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment-with-locales.js\">"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "jQuery 3.4.1 chargé sans SRI et dans une version vulnérable. La page charge jQuery 3.4.1 depuis cdnjs sans attribut integrity, alors que cette version est antérieure à 3.5 et concernée par la CVE-2020-11022 (XSS via des appels à html()/append() sur du contenu non fiable). Si le CDN était compromis ou si le script était remplacé, le code s'exécuterait sur la page d'inscription où sont saisies des données de santé. Correction : Passer à jQuery 3.5.0 ou supérieure et ajouter le hash SRI de cette version : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js\" integrity=\"sha384-<hash SRI de la version retenue>\" crossorigin=\"anonymous\"></script>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Passer à jQuery 3.5.0 ou supérieure et ajouter le hash SRI de cette version : <script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js\" integrity=\"sha384-<hash SRI de la version retenue>\" crossorigin=\"anonymous\"></script>",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components / OWASP A08:2021 Software and Data Integrity Failures (SRI)",
+            "extrait": "src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Adresse de l'API en HTTP non chiffré. L'URL de l'API est en http://, donc les données envoyées par js/inscription.js:25-28 (certificat médical, allergies, traitements) et par le formulaire contact.html:37 circulent en clair sur le réseau et peuvent être lues ou modifiées par un intermédiaire. Correction : Remplacer la valeur de la ligne 3 par apiUrl: \"https://api.club-tilleuls.example\" et forcer le HTTPS côté serveur (redirection et HSTS), en s'assurant que l'API répond bien en TLS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/config.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Remplacer la valeur de la ligne 3 par apiUrl: \"https://api.club-tilleuls.example\" et forcer le HTTPS côté serveur (redirection et HSTS), en s'assurant que l'API répond bien en TLS.",
+            "reference": "OWASP A02:2021 Cryptographic Failures / RGPD art. 32 (sécurité du traitement)",
+            "extrait": "apiUrl: \"http://api.club-tilleuls.example\""
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Clé d'API Google Maps écrite en dur et publique. La clé Google Maps est déclarée en dur dans un fichier servi à tous les visiteurs, et la même clé est répétée dans l'URL de l'iframe de contact.html:33 ; sans restriction de référent visible dans le dépôt, n'importe quel site peut consommer le quota et la facturation du club. Correction : Restreindre la clé par référent HTTP (domaine du club uniquement) et limiter ses API dans la console Google Cloud, puis retirer la clé de js/config.js au profit d'un appel passant par le serveur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/config.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Restreindre la clé par référent HTTP (domaine du club uniquement) et limiter ses API dans la console Google Cloud, puis retirer la clé de js/config.js au profit d'un appel passant par le serveur.",
+            "reference": "OWASP A05:2021 Security Misconfiguration / Google Maps Platform : sécurisation des clés API",
+            "extrait": "googleMapsKey: \"AIza…[masqué]"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Données de santé et d'identité journalisées dans la console. Le script écrit dans la console du navigateur l'intégralité du formulaire, dont le nom, la date de naissance, l'e-mail, les allergies et les traitements de l'adhérent. Toute personne ayant accès aux outils de développement, ou une extension malveillante, peut lire ces données de santé, sans aucun besoin de les obtenir par le serveur. Correction : Supprimer la ligne : console.log(\"Inscription :\", Object.fromEntries(donnees));"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/inscription.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Supprimer la ligne : console.log(\"Inscription :\", Object.fromEntries(donnees));",
+            "reference": "OWASP A09:2021 Security Logging and Monitoring Failures / RGPD art. 9 (données de santé)",
+            "extrait": "console.log(\"Inscription :\", Object.fromEntries(donnees));"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Certificat médical et données de santé envoyés en clair via HTTP. Le FormData contenant le certificat médical et les allergies ou traitements est envoyé à CONFIG.apiUrl, dont la valeur est une URL http:// définie à js/config.js:3. Ces données de santé transitent sans chiffrement et peuvent être lues ou modifiées par un intermédiaire sur le réseau. Correction : Définir apiUrl en https:// dans js/config.js:3 (ex. apiUrl: \"https://api.club-tilleuls.example\") et imposer HTTPS côté serveur avec redirection et HSTS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/inscription.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Définir apiUrl en https:// dans js/config.js:3 (ex. apiUrl: \"https://api.club-tilleuls.example\") et imposer HTTPS côté serveur avec redirection et HSTS.",
+            "reference": "OWASP A02:2021 Cryptographic Failures / RGPD art. 32",
+            "extrait": "fetch(CONFIG.apiUrl + \"/inscriptions\", {"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Site servi uniquement en HTTP, sans TLS ni HSTS. Toutes les pages et ressources transitent en clair, y compris l'espace bénévoles et les données d'inscription qui partent vers une API en http:// (js/config.js:3). Un intermédiaire réseau peut lire ou modifier ces échanges, et aucun en-tête HSTS ne protège les visites ultérieures. Correction : Ajouter un bloc listen 443 ssl; avec certificat, rediriger le port 80 vers https (return 301 https://$host$request_uri;) et ajouter add_header Strict-Transport-Security \"max-age=31536000\" always; dans le bloc 443."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Ajouter un bloc listen 443 ssl; avec certificat, rediriger le port 80 vers https (return 301 https://$host$request_uri;) et ajouter add_header Strict-Transport-Security \"max-age=31536000\" always; dans le bloc 443.",
+            "reference": "OWASP A02:2021 Cryptographic Failures / OWASP A05:2021 Security Misconfiguration",
+            "extrait": "listen 80;"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Listing des répertoires activé par nginx. Sans fichier index dans un sous-dossier, nginx affiche la liste complète de ses fichiers (dont les répertoires d'assets et tout fichier déposé par erreur dans /var/www/club-tilleuls). Cette exposition d'arborescence facilite la découverte des ressources non liées. Correction : autoindex off;"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "autoindex off;",
+            "reference": "OWASP A05:2021 Security Misconfiguration",
+            "extrait": "autoindex on;"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Aucun en-tête de sécurité HTTP défini sur le site. Ni Content-Security-Policy, ni X-Frame-Options, ni X-Content-Type-Options ne sont envoyés, alors que le site charge jQuery et Bootstrap depuis un CDN et expose un espace bénévoles. Le site peut être affiché dans un iframe (clickjacking) et un script injecté n'est soumis à aucune restriction d'origine. Correction : Dans location / : add_header X-Frame-Options \"DENY\" always; add_header X-Content-Type-Options \"nosniff\" always; add_header Content-Security-Policy \"default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com\" always;"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Dans location / : add_header X-Frame-Options \"DENY\" always; add_header X-Content-Type-Options \"nosniff\" always; add_header Content-Security-Policy \"default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com\" always;",
+            "reference": "OWASP A05:2021 Security Misconfiguration / OWASP Secure Headers Project",
+            "extrait": "location / {"
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Bootstrap 3.3.7 déprécié et exposé à plusieurs XSS connues. La version figée 3.3.7 est touchée par sept avis GitHub Advisory (XSS, dont GHSA-3mgp-fx93-9xv5 et GHSA-vxmc-5x29-h64v jusqu'à 3.4.1 inclus) et son auteur indique qu'elle n'est plus supportée ; le même Bootstrap 3.3.7 est chargé depuis cdnjs par les pages, donc les attributs data-* vulnérables restent exploitables sur le site. Correction : Remplacer par une version supportée non visée par les avis listés, par exemple \"bootstrap\": \"5.3.3\" (ou la dernière 5.x), puis adapter les pages et le CDN ; vérifier avec npm audit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Remplacer par une version supportée non visée par les avis listés, par exemple \"bootstrap\": \"5.3.3\" (ou la dernière 5.x), puis adapter les pages et le CDN ; vérifier avec npm audit.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components ; OWASP A03:2021 Injection (XSS)",
+            "extrait": "\"bootstrap\": \"3.3.7\","
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "jQuery 3.4.1 déprécié et touché par des XSS connues. jQuery 3.4.1 est visé par les avis GHSA-jpcq-cgw6-v4j6 et GHSA-gxr4-xjj5-5px2 (XSS potentielle, versions touchées <3.5.0), et le paquet est marqué déprécié par son auteur ; la même version est chargée depuis cdnjs par les pages du site. Correction : \"jquery\": \"3.5.0\" au minimum (première version non visée par GHSA-jpcq-cgw6-v4j6), idéalement la dernière 3.x ; mettre à jour aussi l'URL cdnjs correspondante."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "\"jquery\": \"3.5.0\" au minimum (première version non visée par GHSA-jpcq-cgw6-v4j6), idéalement la dernière 3.x ; mettre à jour aussi l'URL cdnjs correspondante.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components ; OWASP A03:2021 Injection (XSS)",
+            "extrait": "\"jquery\": \"3.4.1\","
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "lodash 4.17.15 touché par des avis haute gravité (injection de commande, pollution de prototype). La version figée 4.17.15 est visée par cinq avis, dont trois de gravité haute : injection de commande (GHSA-35jh-r3h4-6jhm, <4.17.21), pollution de prototype (GHSA-p6mc-m468-83gw, <4.17.19) et injection de code via _.template (GHSA-r5fr-rjxr-66jc, jusqu'à 4.17.23 inclus), ainsi que ReDoS et pollution de prototype sur _.unset/_.omit/_.pullAt. Correction : Mettre à jour vers une version au-delà de 4.17.23 (première version non visée par GHSA-r5fr-rjxr-66jc), par exemple \"lodash\": \"4.17.21\" ne suffit pas : utiliser \"lodash\": \"^4.18.0\" ou la dernière 4.x, puis relancer npm audit."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "Mettre à jour vers une version au-delà de 4.17.23 (première version non visée par GHSA-r5fr-rjxr-66jc), par exemple \"lodash\": \"4.17.21\" ne suffit pas : utiliser \"lodash\": \"^4.18.0\" ou la dernière 4.x, puis relancer npm audit.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components ; OWASP A03:2021 Injection",
+            "extrait": "\"lodash\": \"4.17.15\","
+          }
+        },
+        {
+          "ruleId": "securite/majeure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "moment 2.29.1 touché par une traversée de chemin et une ReDoS de gravité haute. La version figée 2.29.1 est visée par GHSA-8hfj-j24r-96c4 (traversée de chemin dans moment.locale, corrigée à partir de 2.29.2) et GHSA-wc69-rhjr-hc9g (complexité d'expression régulière, jusqu'à 2.29.3 inclus), deux avis de gravité haute. Correction : \"moment\": \"2.29.4\" au minimum (première version non visée par les deux avis), ou mieux remplacer moment par Intl/date-fns si seul le formatage est utilisé."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "majeure",
+            "correction": "\"moment\": \"2.29.4\" au minimum (première version non visée par les deux avis), ou mieux remplacer moment par Intl/date-fns si seul le formatage est utilisé.",
+            "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+            "extrait": "\"moment\": \"2.29.1\""
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Feuille Bootstrap chargée depuis le CDN sans SRI. La feuille de style Bootstrap est chargée depuis cdnjs sans attribut integrity ; une altération du fichier distant modifierait l'affichage et pourrait masquer ou exposer du contenu. Correction : Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier bootstrap.css 3.3.7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Ajouter integrity=\"sha384-…\" et crossorigin=\"anonymous\" à la balise du fichier bootstrap.css 3.3.7.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures (Subresource Integrity)",
+            "extrait": "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.css\">"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "moment.js chargé depuis un CDN sans attribut integrity. Le script moment-with-locales.js est chargé depuis cdnjs sans SRI, donc son contenu n'est pas vérifié par le navigateur. Une altération du fichier sur le CDN s'exécuterait dans la page qui recueille les données d'adhérents. Correction : Ajouter integrity=\"sha384-<hash SRI de moment-with-locales.js 2.29.1>\" et crossorigin=\"anonymous\" à la balise script."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Ajouter integrity=\"sha384-<hash SRI de moment-with-locales.js 2.29.1>\" et crossorigin=\"anonymous\" à la balise script.",
+            "reference": "OWASP A08:2021 Software and Data Integrity Failures / OWASP Cheat Sheet Subresource Integrity",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Champ de certificat médical sans restriction de type de fichier. Le libellé annonce un certificat au format PDF, mais l'input n'a aucun attribut accept et inscription.js ne vérifie que la présence d'un fichier, sans contrôle de type ni de taille. N'importe quel fichier peut donc être sélectionné et transmis avec les données de santé. Correction : Ajouter accept=\"application/pdf\" sur l'input, et contrôler côté script le type et la taille du fichier (file.type === 'application/pdf' et file.size borné) avant envoi."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 55
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Ajouter accept=\"application/pdf\" sur l'input, et contrôler côté script le type et la taille du fichier (file.type === 'application/pdf' et file.size borné) avant envoi.",
+            "reference": "OWASP A04:2021 Insecure Design / OWASP ASVS V12.1 Validation des fichiers téléversés",
+            "extrait": "<input type=\"file\" id=\"certificat\" name=\"certificat\">"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "Version de nginx révélée dans les en-têtes. La directive affiche la version de nginx dans l'en-tête Server de chaque réponse, ce qui aide un attaquant à cibler les failles connues de cette version. Correction : server_tokens off;"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "server_tokens off;",
+            "reference": "OWASP A05:2021 Security Misconfiguration",
+            "extrait": "server_tokens on;"
+          }
+        },
+        {
+          "ruleId": "securite/mineure",
+          "ruleIndex": 5,
+          "level": "note",
+          "message": {
+            "text": "CORS ouvert à toutes les origines sur tout le site. Le wildcard autorise n'importe quel site tiers à lire toutes les ressources de location / via le navigateur. L'impact reste limité car le contenu est public et sans identifiants, mais aucune origine n'a de raison légitime d'être autorisée. Correction : Supprimer la ligne add_header Access-Control-Allow-Origin *; ou limiter à l'origine du site : add_header Access-Control-Allow-Origin \"https://www.club-tilleuls.example\";"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "securite",
+            "severite": "mineure",
+            "correction": "Supprimer la ligne add_header Access-Control-Allow-Origin *; ou limiter à l'origine du site : add_header Access-Control-Allow-Origin \"https://www.club-tilleuls.example\";",
+            "reference": "OWASP A05:2021 Security Misconfiguration / CNUMR BP",
+            "extrait": "add_header Access-Control-Allow-Origin *;"
+          }
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Vignette de galerie en PNG de 2 à 3 Mo. Cette image est affichée en vignette mais pèse entre 2,1 et 2,8 Mo en PNG, comme les trois autres de la galerie (lignes 29 à 31). Avec nginx.conf:16 qui pose `Cache-Control \"no-store\"` sur /img/, elle est retéléchargée à chaque visite de la page. Correction : Exporter la photo en WebP à la taille d'affichage de la vignette, puis écrire : <img src=\"img/galerie-1.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Exporter la photo en WebP à la taille d'affichage de la vignette, puis écrire : <img src=\"img/galerie-1.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">",
+            "reference": "RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)",
+            "extrait": "<img src=\"img/galerie-1.png\">"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/galerie-1.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Vignette de galerie en PNG de 2 à 3 Mo. Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16). Correction : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-2.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-2.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">",
+            "reference": "RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)",
+            "extrait": "<img src=\"img/galerie-2.png\">"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/galerie-2.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Vignette de galerie en PNG de 2 à 3 Mo. Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16). Correction : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-3.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-3.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">",
+            "reference": "RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)",
+            "extrait": "<img src=\"img/galerie-3.png\">"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/galerie-3.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Vignette de galerie en PNG de 2 à 3 Mo. Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16). Correction : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-4.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Exporter la photo en WebP à la taille d'affichage, avec width, height et loading=\"lazy\" : <img src=\"img/galerie-4.webp\" width=\"<largeur affichée>\" height=\"<hauteur affichée>\" loading=\"lazy\">",
+            "reference": "RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)",
+            "extrait": "<img src=\"img/galerie-4.png\">"
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/galerie-4.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/critique",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "Vidéo 4K en lecture automatique chargée à chaque visite de l'accueil. La vidéo de présentation en 4K démarre en autoplay dès l'arrivée sur la page d'accueil, sans preload ni poster : un média de plusieurs Mo est téléchargé à chaque visite, y compris sur mobile où il consomme le forfait data sans être vu en totalité. Correction : Proposer une version compressée (720p ou 1080p, bitrate réduit) et différer le chargement : <video ... preload=\"none\" poster=\"img/accueil-poster.webp\"> sans autoplay, ou lancer la vidéo seulement après interaction de l'utilisateur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "critique",
+            "correction": "Proposer une version compressée (720p ou 1080p, bitrate réduit) et différer le chargement : <video ... preload=\"none\" poster=\"img/accueil-poster.webp\"> sans autoplay, ou lancer la vidéo seulement après interaction de l'utilisateur.",
+            "reference": "RGESN / CNUMR BP : médias (vidéo et poids des ressources)",
+            "extrait": "<video src=\"https://media.club-tilleuls.example/video/presentation-saison-4k.mp4\" autoplay"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Logo de 858 Ko affiché à 56 px. Le fichier img/logo.png pèse 857,9 Ko pour 800×800 px, alors que css/style.css:45 l'affiche à 56 px : plus de 99 % des octets sont inutiles. Le logo est chargé à chaque visite de la page. Correction : Remplacer img/logo.png par une version WebP de 112 px (2× la taille affichée) et écrire : <img src=\"img/logo.webp\" alt=\"Club Omnisport des Tilleuls, accueil\" class=\"logo\" width=\"56\" height=\"56\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Remplacer img/logo.png par une version WebP de 112 px (2× la taille affichée) et écrire : <img src=\"img/logo.webp\" alt=\"Club Omnisport des Tilleuls, accueil\" class=\"logo\" width=\"56\" height=\"56\">",
+            "reference": "RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)",
+            "extrait": "<img src=\"img/logo.png\" alt=\"Club Omnisport des Tilleuls, accueil\""
+          },
+          "relatedLocations": [
+            {
+              "id": 0,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "img/logo.png",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            },
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Quatre scripts CDN bloquants chargés dans le head sans defer. jQuery, Bootstrap, lodash et moment (lignes 11 à 14) sont des scripts synchrones dans le head : le rendu de la page attend le téléchargement et l'exécution des quatre fichiers, ce qui retarde l'affichage du contenu sur chaque page. Correction : Ajouter defer aux quatre balises, en conservant l'ordre : <script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\"></script> (idem pour bootstrap.js, lodash.js et moment-with-locales.js)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Ajouter defer aux quatre balises, en conservant l'ordre : <script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\"></script> (idem pour bootstrap.js, lodash.js et moment-with-locales.js).",
+            "reference": "RGESN / CNUMR BP : performance, scripts bloquants (chargement différé des scripts)",
+            "extrait": "<script src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js\"></script>"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "jQuery non minifié chargé en bloquant dans le head. La version complète jquery.js est servie en production au lieu de jquery.min.js, et la balise sans defer ni async bloque l'analyse du HTML jusqu'au téléchargement complet. Le surcoût de transfert et de parsing s'ajoute à chaque affichage de la page d'inscription. Correction : <script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js\"></script>"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "<script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js\"></script>",
+            "reference": "RGESN 4.x / CNUMR BP « différer le chargement des scripts non critiques » et « minifier les fichiers JavaScript »",
+            "extrait": "jquery/3.4.1/jquery.js"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Moment.js avec toutes les locales chargé en bloquant dans le head. moment-with-locales.js embarque l'ensemble des locales, non minifié, et est chargé sans defer dans le head : il bloque le rendu de la page d'inscription. Le fichier est servi en entier alors que le formulaire ne contrôle qu'une date au format JJ/MM/AAAA (champ naissance, ligne 35). Correction : <script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js\"></script>, ou supprimer la balise si js/inscription.js valide la date sans moment"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "<script defer src=\"https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js\"></script>, ou supprimer la balise si js/inscription.js valide la date sans moment",
+            "reference": "RGESN 4.x / CNUMR BP « différer le chargement des scripts non critiques » ; « ne charger que le nécessaire »",
+            "extrait": "moment.js/2.29.1/moment-with-locales.js"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Scores interrogés toutes les 2 secondes, onglet masqué compris. Cette valeur fixe à 2000 ms la fréquence du rafraîchissement des scores, consommée par setInterval(rafraichirScores, CONFIG.rafraichissementScores) dans js/main.js:105, sans arrêt quand l'onglet est masqué. Cela représente environ 1 800 requêtes API par heure et par onglet ouvert, pour une donnée qui ne change qu'à chaque action de match. Correction : rafraichissementScores: 30000, // et dans js/main.js:105, ne rappeler l'API que si document.visibilityState === \"visible\""
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/config.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "rafraichissementScores: 30000, // et dans js/main.js:105, ne rappeler l'API que si document.visibilityState === \"visible\"",
+            "reference": "RGESN / CNUMR BP : limiter les requêtes réseau répétées et les traitements inutiles en arrière-plan",
+            "extrait": "rafraichissementScores: 2000,"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Même liste d'actualités téléchargée une fois par catégorie. La boucle lance une requête identique vers /actualites pour chaque entrée de CONFIG.categories (js/config.js:8), soit 5 téléchargements de la même ressource à chaque chargement de l'accueil, filtrés ensuite côté client. Le réseau et le serveur travaillent cinq fois pour une seule réponse. Correction : Faire une seule requête puis filtrer en mémoire : return fetch(CONFIG.apiUrl + \"/actualites\").then(function (r) { return r.json(); }).then(function (toutes) { actualites = toutes.filter(function (a) { return CONFIG.categories.indexOf(a.categorie) !== -1; }); afficherActualites(); afficherCarrousel(); afficherRecherche(); });"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 34
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Faire une seule requête puis filtrer en mémoire : return fetch(CONFIG.apiUrl + \"/actualites\").then(function (r) { return r.json(); }).then(function (toutes) { actualites = toutes.filter(function (a) { return CONFIG.categories.indexOf(a.categorie) !== -1; }); afficherActualites(); afficherCarrousel(); afficherRecherche(); });",
+            "reference": "RGESN / CNUMR BP : limiter les requêtes réseau inutiles et répétées",
+            "extrait": "return fetch(CONFIG.apiUrl + \"/actualites\")"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Interrogation des scores toutes les 2 secondes, même onglet masqué. L'intervalle est réglé sur CONFIG.rafraichissementScores (js/config.js:7, soit 2000 ms) : environ 1 800 requêtes par heure et par onglet ouvert, y compris quand l'onglet est masqué ou que aucun match n'est en cours. Chaque visiteur consomme du réseau, du serveur et de la batterie sans bénéfice. Correction : Ne pas interroger quand l'onglet est masqué et espacer l'intervalle : setInterval(function () { if (!document.hidden) rafraichirScores(); }, CONFIG.rafraichissementScores); puis augmenter la valeur de rafraichissementScores dans js/config.js:7."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 105
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "Ne pas interroger quand l'onglet est masqué et espacer l'intervalle : setInterval(function () { if (!document.hidden) rafraichirScores(); }, CONFIG.rafraichissementScores); puis augmenter la valeur de rafraichissementScores dans js/config.js:7.",
+            "reference": "RGESN / CNUMR BP : limiter le polling et les requêtes périodiques",
+            "extrait": "setInterval(rafraichirScores, CONFIG.rafraichissementScores);"
+          }
+        },
+        {
+          "ruleId": "green-it/majeure",
+          "ruleIndex": 7,
+          "level": "warning",
+          "message": {
+            "text": "Compression gzip désactivée pour HTML, CSS et JavaScript. Avec gzip off, les fichiers texte (HTML, CSS, JavaScript) sont servis non compressés, ce qui alourdit chaque chargement de page, y compris les bibliothèques jQuery et Bootstrap chargées par la page d'accueil. Correction :     gzip on;\n    gzip_types text/css application/javascript application/json image/svg+xml;"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "majeure",
+            "correction": "    gzip on;\n    gzip_types text/css application/javascript application/json image/svg+xml;",
+            "reference": "RGESN 4.x / CNUMR BP (compression des ressources transférées)",
+            "extrait": "    gzip off;"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Quatre familles de polices web chargées pour une page de contact. La feuille de style charge quatre familles (Montserrat sur toute la plage 100 à 900, Open Sans 300 à 800, Bebas Neue, Pacifico) depuis un serveur tiers, ce qui ajoute des requêtes et des fichiers de polices sur une page au contenu très simple. Correction : Ne garder que les familles réellement appliquées dans css/style.css et les seules graisses utilisées, par exemple : href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contact.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ne garder que les familles réellement appliquées dans css/style.css et les seules graisses utilisées, par exemple : href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap\".",
+            "reference": "RGESN 4.x / CNUMR BP (polices web : limiter familles et graisses)",
+            "extrait": "href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Carte Google Maps chargée à chaque visite sans chargement différé. L'iframe Google Maps est servie en contenu tiers et se charge dès l'ouverture de la page, sans attribut loading=\"lazy\" ni déclenchement à la demande, alors que la carte n'est qu'un repère géographique secondaire. Chaque visiteur télécharge les ressources de Google même s'il ne consulte que le formulaire. Correction : Ajouter loading=\"lazy\" sur l'iframe (<iframe class=\"carte\" loading=\"lazy\" ...>) ou remplacer la carte par un bouton « Afficher la carte » qui n'injecte l'iframe qu'au clic."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "contact.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 32
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ajouter loading=\"lazy\" sur l'iframe (<iframe class=\"carte\" loading=\"lazy\" ...>) ou remplacer la carte par un bouton « Afficher la carte » qui n'injecte l'iframe qu'au clic.",
+            "reference": "RGESN 4.x / CNUMR BP (scripts et widgets tiers)",
+            "extrait": "<iframe class=\"carte\""
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Quatre familles de polices web chargées pour une page de texte simple. La feuille Google Fonts charge quatre familles, dont Montserrat sur toute la plage 100 à 900 et Open Sans sur 300 à 800, pour une page qui ne contient qu'un titre et deux paragraphes. Chaque graisse supplémentaire ajoute une requête tierce et des octets bloquants au rendu. Correction : Ne garder que les familles et graisses réellement utilisées sur cette page, par exemple : <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "galerie.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ne garder que les familles et graisses réellement utilisées sur cette page, par exemple : <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap\">",
+            "reference": "RGESN (CNUMR) : limiter le nombre de polices web et de graisses chargées",
+            "extrait": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Quatre familles de polices Google avec plage de graisses complète. La feuille charge quatre familles (Montserrat sur toute la plage 100 à 900, Open Sans, Bebas Neue, Pacifico) pour une vitrine qui n'utilise que quelques titres, ce qui ajoute des requêtes tierces et des fichiers de polices à chaque chargement. Correction : Ne garder que les familles et graisses réellement utilisées dans style.css, par exemple : family=Montserrat:wght@400;700 et supprimer les familles inutilisées."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "index.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ne garder que les familles et graisses réellement utilisées dans style.css, par exemple : family=Montserrat:wght@400;700 et supprimer les familles inutilisées.",
+            "reference": "RGESN / CNUMR BP : polices web (limiter le nombre de familles et de graisses)",
+            "extrait": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Quatre familles de polices web chargées en une seule feuille. La feuille Google Fonts demande quatre familles, dont deux en axe variable complet (Montserrat 100..900, Open Sans 300..800), et elle est bloquante dans le head. Le navigateur télécharge ces fichiers même si la page n'utilise qu'une partie des graisses. Correction : Ne garder que les familles et graisses réellement appliquées dans css/style.css, par exemple : <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Ne garder que les familles et graisses réellement appliquées dans css/style.css, par exemple : <link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap\">",
+            "reference": "RGESN 4.x / CNUMR BP « limiter le nombre de polices et de graisses »",
+            "extrait": "family=Montserrat:wght@100..900&family=Open+Sans:wght@300..800"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Feuille Bootstrap servie dans sa version non minifiée. Le fichier bootstrap.css (et non bootstrap.min.css) est servi en production : la feuille complète de Bootstrap 3.3.7 est transférée avec espaces, commentaires et retours à la ligne inutiles, alors qu'une variante minifiée existe sur le même CDN. Correction : <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css\">"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "inscription.html",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css\">",
+            "reference": "RGESN 4.x / CNUMR BP « minifier les fichiers CSS et JavaScript »",
+            "extrait": "twitter-bootstrap/3.3.7/css/bootstrap.css"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Script de carrousel mort chargé à chaque visite de l'accueil. Le module CarrouselEquipes (demarrer/arreter) n'est appelé nulle part, mais index.html:97 charge ce fichier sur chaque visite de la page d'accueil. Le téléchargement et l'analyse de ce code sont inutiles pour l'utilisateur. Correction : Supprimer js/ancien-carrousel.js du dépôt et retirer la balise <script src=\"js/ancien-carrousel.js\"> de index.html:97 ; si le carrousel doit revenir, le réintégrer avec son appel d'initialisation."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/ancien-carrousel.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Supprimer js/ancien-carrousel.js du dépôt et retirer la balise <script src=\"js/ancien-carrousel.js\"> de index.html:97 ; si le carrousel doit revenir, le réintégrer avec son appel d'initialisation.",
+            "reference": "RGESN 5.x / CNUMR BP code mort (éco-conception : supprimer le code inutilisé)",
+            "extrait": "var CarrouselEquipes = (function () {"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Bibliothèque moment.js chargée pour une seule date à formater. moment.js n'est utilisé ici que pour lire une date JJ/MM/AAAA et la reformater une fois (ligne 34). Cette bibliothèque complète, chargée par la page pour ce seul usage, alourdit inutilement le téléchargement et l'analyse JavaScript à chaque visite de la page d'inscription. Correction : var [j, m, a] = donnees.get(\"naissance\").split(\"/\"); var dateNaissance = new Date(+a, +m - 1, +j).toLocaleDateString(\"fr-FR\", { day: \"numeric\", month: \"long\", year: \"numeric\" });  puis remplacer naissance.format(\"D MMMM YYYY\") par dateNaissance à la ligne 34, et retirer la balise <script> de moment sur la page si aucun autre script ne s'en sert."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/inscription.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "var [j, m, a] = donnees.get(\"naissance\").split(\"/\"); var dateNaissance = new Date(+a, +m - 1, +j).toLocaleDateString(\"fr-FR\", { day: \"numeric\", month: \"long\", year: \"numeric\" });  puis remplacer naissance.format(\"D MMMM YYYY\") par dateNaissance à la ligne 34, et retirer la balise <script> de moment sur la page si aucun autre script ne s'en sert.",
+            "reference": "RGESN 4.x / CNUMR BP « Limiter le poids des bibliothèques JavaScript »",
+            "extrait": "moment(donnees.get(\"naissance\"), \"DD/MM/YYYY\")"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Recalcul de la position de toutes les cartes à chaque événement de défilement. Le gestionnaire scroll n'est pas limité en débit : à chaque événement, il relit querySelectorAll puis getBoundingClientRect puis écrit le style de chaque carte, ce qui force des recalculs de mise en page répétés pendant le défilement. Un requestAnimationFrame ou un throttle réduirait ce coût à un calcul par image. Correction : Limiter la fréquence avec requestAnimationFrame : var attente = false; window.addEventListener(\"scroll\", function () { if (attente) return; attente = true; requestAnimationFrame(function () { attente = false; document.querySelectorAll(\".section-carte\").forEach(function (carte) { var rect = carte.getBoundingClientRect(); carte.style.opacity = rect.top < window.innerHeight ? 1 : 0.3; }); }); });"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js/main.js",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 96
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Limiter la fréquence avec requestAnimationFrame : var attente = false; window.addEventListener(\"scroll\", function () { if (attente) return; attente = true; requestAnimationFrame(function () { attente = false; document.querySelectorAll(\".section-carte\").forEach(function (carte) { var rect = carte.getBoundingClientRect(); carte.style.opacity = rect.top < window.innerHeight ? 1 : 0.3; }); }); });",
+            "reference": "RGESN / CNUMR BP : éviter les traitements coûteux déclenchés à chaque événement",
+            "extrait": "window.addEventListener(\"scroll\", function () {"
+          }
+        },
+        {
+          "ruleId": "green-it/mineure",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "Dépendances runtime lodash et moment installées sans usage depuis node_modules. lodash et moment sont déclarés en dépendances de production alors que les pages les chargent déjà depuis cdnjs (index.html:9-14) et que le site n'a aucune étape de build qui les consomme depuis node_modules : chaque npm install télécharge et installe ces bibliothèques entières pour rien. Moment est en outre une bibliothèque dépréciée et volumineuse. Correction : Retirer \"lodash\" et \"moment\" du bloc \"dependencies\" de package.json (ne garder que les dépendances réellement servies depuis node_modules, ou supprimer le bloc si aucune), et remplacer moment par les méthodes natives Intl.DateTimeFormat / Date si les pages n'utilisent que du formatage de dates."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "SRCROOT"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "axe": "green-it",
+            "severite": "mineure",
+            "correction": "Retirer \"lodash\" et \"moment\" du bloc \"dependencies\" de package.json (ne garder que les dépendances réellement servies depuis node_modules, ou supprimer le bloc si aucune), et remplacer moment par les méthodes natives Intl.DateTimeFormat / Date si les pages n'utilisent que du formatage de dates.",
+            "reference": "RGESN 4.x / CNUMR BP (limiter les bibliothèques tierces au strict besoin)",
+            "extrait": "\"lodash\": \"4.17.15\","
+          }
+        }
+      ],
+      "versionControlProvenance": [
+        {
+          "repositoryUri": "https://github.com/RoxaneGall/audit-01-vitrine",
+          "revisionId": "a56095f"
+        }
+      ]
+    }
+  ]
+}
