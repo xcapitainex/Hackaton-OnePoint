@@ -39,6 +39,8 @@ def main() -> None:
     p.add_argument("--sans-verification", action="store_true", help="désactive l'agent vérificateur")
     p.add_argument("--sans-cartographe", action="store_true", help="désactive l'agent cartographe")
     p.add_argument("--sans-cache", action="store_true", help="ignore le cache des réponses (work/cache/)")
+    p.add_argument("--sans-npm-audit", action="store_true",
+                   help="n'interroge pas la base de vulnérabilités npm (audit hors ligne)")
     p.add_argument("--paralleles", type=int, default=6)
     a = p.parse_args()
 
@@ -46,7 +48,7 @@ def main() -> None:
     commit = subprocess.run(["git", "-C", str(racine), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or "?"
     cfg = Config(a.modele_detection, a.modele_verification, a.modele_cartographe,
-                 not a.sans_verification, not a.sans_cartographe, a.paralleles)
+                 not a.sans_verification, not a.sans_cartographe, a.paralleles, npm_audit=not a.sans_npm_audit)
     stats = Statistiques()
     try:
         client = ClientClaude(None if a.sans_cache else RACINE / "work" / "cache" / nom, stats)
