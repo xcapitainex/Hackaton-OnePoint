@@ -12,4 +12,6 @@ Vérifie un par un :
 6. **Secrets recopiés dans des fichiers générés** (sécurité, critique) : pour chaque fait « `fichier:ligne` contient en clair la valeur secrète définie en `source:ligne` », un constat placé exactement sur ce `fichier:ligne` (bundle, source map publiés), qui cite la source. Ne recopie jamais la valeur.
 7. **Bundle unique trop lourd** (green IT) : fichier JS généré de plusieurs centaines de Ko sans découpage (code splitting), CSS générée volumineuse ; cite le fichier généré.
 
+Un asset sans ligne qui le cite n'est pas forcément inutilisé : son chemin peut être construit dynamiquement (gabarit, concaténation). N'écris pas « sans référence » ni « inutilisé » dans un constat de poids ; dis seulement qu'il est lourd et, si l'inventaire les donne, cite les lignes qui le chargent.
+
 Les dépendances avec 0 usage peuvent être utilisées ailleurs (CLI, configuration, import dynamique) : en cas de doute, ne les signale pas comme inutiles.

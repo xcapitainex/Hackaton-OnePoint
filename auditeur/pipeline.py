@@ -274,6 +274,9 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
                 c = constats[i]
                 if c.fichier not in fichiers_asset:
                     c.emplacements_lies = sorted(set(c.emplacements_lies) | set(fichiers_asset))
+                else:  # constat posé sur l'asset lui-même : il nomme aussi les lignes qui le chargent
+                    cites = sorted({l for r in rs if r.asset and c.fichier in r.fichiers for l in r.lignes})[:4]
+                    c.emplacements_lies = sorted(set(c.emplacements_lies) | set(cites), key=lambda e: (":" in e, e))
                 sortie.append(c)
             continue
         preferees = {l for r in rs for l in r.preferees}
