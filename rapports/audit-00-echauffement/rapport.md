@@ -232,7 +232,6 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 
 - Fichiers inventoriés : 8 ; lus ligne à ligne par les agents : 5 ; exclus (binaires, générés, lockfiles) : 3.
 - Modèles : détection `haiku`, cartographe `haiku`, vérification `sonnet` (via Claude Code headless).
-- Prompts : versionnés dans le dossier `prompts/` du dépôt de l'agent (cartographe ; détection = règles communes et pièges + checklist de l'axe ; structure ; vérificateur).
 - Appels au modèle : 15 (+ 0 servis par le cache), tokens : [masqué] en entrée / 39205 en sortie, coût estimé : 0.1104 $.
 - Durée totale : 68.6 s.
 - Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le cite, ou depuis le manifeste et l'import d'une dépendance) : 2.
