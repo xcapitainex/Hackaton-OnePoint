@@ -16,6 +16,17 @@ Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026)
 
 Choix techniques, alternatives écartées et démarche de mise au point : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md). Installation et lancement : [en fin de page](#installation-et-lancement).
 
+## Stratégie
+
+Un audit n'a de valeur que si on peut le croire et agir dessus. Six principes ont guidé chaque décision :
+
+1. **Un constat faux coûte plus qu'un oubli.** Un faux positif fait perdre du temps et décrédibilise tout le rapport. On vise d'abord la précision, puis l'exhaustivité.
+2. **Chaque constat doit se vérifier en dix secondes** : un emplacement `chemin:ligne` exact, l'extrait de code cité, une correction applicable telle quelle.
+3. **Les trois axes sont toujours couverts.** Un rapport qui oublie un axe est incomplet, même s'il est bon sur les deux autres.
+4. **Le code calcule, le modèle juge.** Tout ce qui se calcule (tri des fichiers, poids, vulnérabilités, lignes) est fait par Python, gratuitement et sans erreur. Le modèle ne reçoit que ce qui demande du jugement.
+5. **Le plus petit modèle qui suffit.** La taille du modèle est choisie par la mesure, étape par étape : c'est le green IT appliqué à l'agent lui-même.
+6. **Mesurer, puis décider.** Chaque changement est comparé à un audit de référence indépendant. Une règle n'entre dans les prompts que si elle est générale, et un changement qui dégrade la précision est annulé, même s'il fait trouver plus.
+
 ## Résultats et sobriété
 
 Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run par dépôt, aucun appel servi par le cache, aucune retouche) :
@@ -30,7 +41,7 @@ Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run p
 | [audit-04-spa-react](rapports/audit-04-spa-react/rapport.md) | 26 | 26 | 31 | 83 | 8 | 68 | 587 k / 130 k | 0,43 $ | 214 s |
 
 - **Rejetés à la vérification** : constats proposés par la détection, puis rejetés par le vérificateur après relecture du code, parce que c'était un faux positif, un piège (code correct qui a l'air fautif) ou un doublon. Ils n'apparaissent pas dans `rapport.md` ; `rapport.json` les liste avec la raison du rejet (`ecartes_par_le_verificateur`).
-- **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix principaux »).
+- **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix et alternatives écartées »).
 - **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
 - **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
 - **Contrôle des résultats** : chaque dépôt a aussi été audité par un modèle plus gros, en lecture exhaustive et indépendamment de l'agent, et chaque désaccord a été tranché en relisant le code. L'agent retrouve de 82 à 100 % des défauts de ce corrigé selon le dépôt, sans constat posé sur un piège identifié ([démarche et chiffres](docs/choix-et-demarche.md)).
@@ -142,16 +153,47 @@ L'estimation ne compte que la génération des tokens de sortie, comme EcoLogits
 - Faire un second passage ciblé, par Sonnet, sur les seuls fichiers serveur.
 - Mesurer chaque changement sur plusieurs runs plutôt qu'un seul, pour séparer le vrai progrès de la variabilité.
 
-## Choix principaux
+## Choix et alternatives écartées
 
-Détail, alternatives écartées, démarche et mesures : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
+| Question | Choix retenu | Écarté | Pourquoi |
+|---|---|---|---|
+| Harness | **Claude Code en mode headless** (`claude -p`), un appel isolé par tâche : prompt système dédié, aucun MCP, sortie validée par JSON Schema | API directe ; un seul agent qui explore et rédige tout | Pas de clé d'API à gérer ni à commiter, sortie structurée garantie. Un agent unique perd le fil sur un gros dépôt et cite des lignes approximatives. |
+| Découpage | **1 tâche = 1 fichier (tranches de 250 lignes) × 1 axe × une checklist courte**, en parallèle | « Audite ce dépôt » en un prompt | Constats précis et localisés, contexte maîtrisé, appels parallélisables. |
+| Vue d'ensemble | **Cartographe** en lecture seule avant la détection | Aucune vue globale | Relie les défauts qui traversent plusieurs fichiers : valeur exécutée côté serveur, route jamais déclarée, fichier jamais chargé. |
+| Faits | **Inventaire, `npm audit`, secrets recopiés, ancrage des lignes** calculés par Python | Laisser le modèle tout deviner | Le modèle ne lit ni binaires, ni bundles, ni lockfiles. Il n'invente pas de CVE et ne cite pas de mauvaise ligne. |
+| Précision | **Vérificateur** : un appel par fichier, qui relit le code et rejette pièges et doublons | Publier la détection brute | Il écarte de 0 à 15 constats par dépôt. |
+| Modèles | **Haiku** pour le volume, **Sonnet** pour la vérification seulement | Sonnet partout ; un modèle plus gros | Haiku trouve autant pour 2,7 fois moins cher (voir [Pourquoi un modèle léger](#pourquoi-un-modèle-léger)). |
+| Couverture | **Aucun axe vide** : jusqu'à 3 candidats écartés pour *faible impact* sont repris en mineure si un axe se vide | Accepter un axe vide | Le filet ne reprend jamais un constat écarté comme piège, erreur ou doublon. |
+| Hygiène | **Secrets masqués partout**, même recopiés par un agent dans une phrase | Masquer seulement les motifs connus | Les valeurs vues dans le dépôt audité sont retenues puis effacées de tous les rapports. |
+| Généralité | **Règles génériques uniquement** dans les prompts | Ajuster les prompts aux dépôts d'essai | L'agent doit valoir sur un dépôt inconnu. |
+| Sorties | **Markdown, JSON et SARIF** produits depuis les mêmes données | Un seul format | Un humain lit le Markdown, un script le JSON, GitHub et les éditeurs le SARIF. |
 
-- **Harness : Claude Code en mode headless** (`claude -p`). Un appel isolé par tâche, avec un prompt système dédié, sans MCP ni réglage utilisateur, et une sortie validée par JSON Schema. Aucune clé d'API à gérer.
-- **Petites tâches vérifiables** : un fichier × un axe × une checklist courte, en parallèle, plutôt qu'un « audite ce dépôt ».
-- **Le code d'abord, le modèle ensuite** : tri des fichiers, poids des images, `npm audit`, secrets recopiés dans les bundles et ancrage des lignes sont calculés par Python. Le modèle n'invente ni CVE ni numéro de ligne.
-- **Précision avant rappel** : les pièges sont listés dans les prompts, et un vérificateur relit chaque fichier pour écarter faux positifs et doublons.
-- **Modèle proportionné** : Haiku pour le volume, Sonnet seulement pour la vérification (voir [Pourquoi un modèle léger](#pourquoi-un-modèle-léger)).
-- **Aucun axe vide, aucun secret publié** : filet de sécurité sur les axes, et masquage de toute valeur secrète vue dans le dépôt audité.
+Démarche de mise au point, écarts devenus des règles et essai non retenu : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
+
+## Questions fréquentes
+
+**Pourquoi pas un seul agent qui audite tout le dépôt ?** Sur un gros dépôt, il perd le fil, survole et cite des lignes approximatives. De petites tâches fichier × axe donnent des constats précis, s'exécutent en parallèle et coûtent moins cher.
+
+**Pourquoi pas le modèle local proposé (Ollama et qwen3.5:4b) ?** Nous n'avons pas eu le temps de mesurer sa qualité face aux pièges, et nous n'intégrons rien que nous n'avons pas mesuré. Tous les appels au modèle passent par `auditeur/llm.py` : c'est le seul fichier à adapter pour le brancher.
+
+**Pourquoi pas plus de constats ?** Parce que le nombre de constats ne mesure pas la qualité d'un audit. Un réglage testé faisait trouver 2 défauts de plus sur `audit-finale`, mais signalait 2 pièges sur `audit-05-piscine` : nous l'avons annulé. Ce que l'agent rate est identifié et expliqué dans le [regard critique](#regard-critique).
+
+**Comment évitez-vous les faux positifs ?** De trois façons :
+- les prompts décrivent 30 pièges, du code correct qui a l'air fautif ;
+- un vérificateur plus fort que la détection relit chaque constat dans le code ;
+- la ligne de chaque constat est recalée par le code à partir de l'extrait cité.
+
+**Comment savez-vous que les résultats sont justes ?** Chaque dépôt a été audité indépendamment par un modèle plus gros, en lecture exhaustive, et chaque désaccord a été tranché en relisant le code. L'agent retrouve de 82 à 100 % de ces défauts, sans constat posé sur un piège identifié.
+
+**Pourquoi Haiku plutôt que Sonnet ?** Parce que la mesure le montre : à prompts identiques, Haiku trouve autant, pour 2,7 fois moins cher et 12 à 20 fois moins d'énergie par token. Sonnet est réservé à la vérification, où son jugement compte.
+
+**Et sur un très gros dépôt ?** Les fichiers sont découpés en tranches de 250 lignes. Les binaires, `dist/` et les lockfiles sont traités par Python, sans les envoyer au modèle. Le secret recopié dans le bundle minifié d'`audit-04` est trouvé ainsi, à la ligne exacte.
+
+**Et pour un autre langage que JavaScript ?** Les checklists sont génériques : HTML, CSS, scripts, configuration, Docker, CI. La base de vulnérabilités ne couvre que npm ; ailleurs, les dépendances vulnérables viennent des connaissances du modèle (voir [Limites connues](#limites-connues)).
+
+**Est-ce reproductible ?** Oui : `./auditer.sh <url>` relance l'audit complet depuis un clone neuf. Le `rapport.md` et le `rapport.sarif` se régénèrent depuis `rapport.json` sans appel au modèle. Deux runs ne donnent pas exactement les mêmes constats mineurs, et les rapports publiés viennent d'un seul run, sans sélection.
+
+**Combien ça coûte ?** 0,33 $ et 3 minutes pour `audit-finale`, 1,9 $ et 17 minutes pour les six dépôts du sujet. L'énergie est estimée entre 86 et 171 Wh pour les six dépôts (méthode EcoLogits).
 
 ## Lire un rapport
 
