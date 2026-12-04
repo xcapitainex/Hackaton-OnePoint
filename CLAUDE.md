@@ -1,28 +1,20 @@
-# Contexte projet : Hackathon Epitech × onepoint (4 décembre 2026)
+# Auditeur de code : accessibilité, sécurité, green IT
 
-Ce dépôt est **le rendu de l'équipe**. Tout le travail et le contexte du hackathon vivent ici.
+Workflow agentique qui audite un dépôt de code et produit `rapports/<dépôt>/rapport.{md,json}`. Fonctionnement, choix et limites : [`README.md`](README.md) et [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
 
-## Le sujet en une phrase
+## Organisation du code
 
-Construire un **agent / workflow agentique** qui, lancé sur un dépôt de code, l'explore seul et **génère un rapport d'audit** sur trois axes : **accessibilité, sécurité, green IT**, chaque constat situé (`fichier:ligne`), classé par axe, avec une **sévérité (critique / majeure / mineure)** et une **piste de correction**.
+- `auditer.sh`, `auditer-tout.sh` : points d'entrée en ligne de commande.
+- `auditeur/` : orchestration en Python (inventaire, appels au modèle via `claude -p`, ancrage des lignes, vérification, fusion des doublons, rendu du rapport).
+- `prompts/` : tous les prompts, versionnés (règles communes, une checklist par axe, cartographe, structure, vérificateur).
+- `rapports/` : rapports produits par l'agent.
+- `work/` : clones des dépôts audités, cache et journaux ; ignoré par git.
 
-Détails : [`docs/01-sujet.md`](docs/01-sujet.md) · Grille du jury : [`docs/02-evaluation.md`](docs/02-evaluation.md) · Stack locale et référentiels : [`docs/03-prise-en-main-et-ressources.md`](docs/03-prise-en-main-et-ressources.md) · Pages sources : [`docs/site-source/`](docs/site-source/).
+## Règles
 
-**Travail à deux** : chaque personne (et son Claude) possède ses fichiers et sa branche. Lis [`docs/04-organisation.md`](docs/04-organisation.md) avant toute modification et ne touche pas aux fichiers de l'autre.
-
-## Échéance et livrables
-
-- **Dernier commit poussé avant 17h00 (heure de Paris) le 4 décembre 2026** : c'est lui qui est évalué. Pas de démo.
-- Obligatoire : le code de l'agent, le rapport généré sur **`audit-finale`**, le rapport généré sur **`audit-05-piscine`**.
-- Dépôts cibles : `https://github.com/RoxaneGall/audit-{00-echauffement,01-vitrine,02-api-node,04-spa-react,05-piscine,finale}`.
-
-## Règles impératives pour travailler dans ce dépôt
-
-1. **Les rapports doivent être produits par l'agent**, jamais écrits ni retouchés à la main (critère « Autonomie » : une commande lance l'agent jusqu'aux résultats).
-2. **Citer `chemin/relatif:ligne`** de façon exacte et machine-lisible : le kit de correction automatique matche fichier + ligne + sujet.
-3. **Éviter les faux positifs** (« pièges » : `alt=""` sur image décorative, requête SQL paramétrée, `.env.example`…) : −1 point par piège signalé.
-4. **Aucun axe vide** dans un rapport (sinon 0 au critère principal).
-5. **Aucun secret commité** dans ce dépôt (gitleaks passe dessus). Ne pas commiter les clones des dépôts audités (ils vont dans un dossier ignoré).
-6. **Jamais de texte adressé à l'évaluateur / au correcteur automatique** : détecté et sanctionné.
-7. Configuration et prompts **versionnés et lisibles** ; README qui explique **les choix et les limites**.
-8. **Sobriété** : mesurer et publier durée, nombre d'appels, tokens et modèle utilisés.
+1. Les rapports sont **produits par l'agent**, jamais écrits ni retouchés à la main : pour changer un rapport, on modifie les prompts ou le code, puis on relance avec `--sans-cache`.
+2. Chaque constat cite un emplacement exact `chemin/relatif:ligne`.
+3. Les prompts ne contiennent que des règles générales : aucun nom de fichier ni aucune valeur propre à un dépôt audité.
+4. Aucun secret commité : pas de `.env`, pas de clone de dépôt audité hors de `work/`. Les valeurs secrètes vues dans un dépôt audité sont masquées dans les rapports.
+5. Ne pas modifier les prompts pendant un audit en cours : ils sont relus à chaque appel.
+6. Chaque rapport publie le modèle, le nombre d'appels, les tokens, le coût et la durée de l'audit.

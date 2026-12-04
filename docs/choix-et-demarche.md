@@ -21,7 +21,7 @@ Ce document explique **pourquoi** l'agent est construit ainsi, ce qui a été é
 Boucle suivie sur les 6 dépôts : lancer l'agent, comparer son rapport à deux références indépendantes, vérifier chaque écart dans le code, transformer l'écart en règle générique, relancer.
 
 - **Corrigés de référence** : une session séparée lit tout le code de chaque dépôt et dresse la liste des défauts réels et des pièges, avec leurs lignes. Ils servent uniquement à mesurer : ils ne sont ni donnés à l'agent ni commités.
-- **Audit externe par un autre modèle** (GPT) sur 5 dépôts, comparé constat par constat. Sur `audit-05-piscine`, 20 de ses 34 constats sont faux (bugs fonctionnels hors des trois axes, ou pièges). Cela confirme que ce dépôt teste surtout la précision.
+- **Audit externe par un autre modèle** (GPT) sur 5 dépôts, comparé constat par constat. Sur `audit-05-piscine`, 20 de ses 34 constats sont faux (bugs fonctionnels hors des trois axes, ou pièges). Sur ce dépôt, la difficulté principale est d'éviter les faux positifs.
 
 Exemples d'écarts devenus des règles :
 

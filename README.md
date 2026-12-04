@@ -4,7 +4,7 @@ Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026)
 
 > **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`).
 
-📚 Contexte du hackathon : [sujet](docs/01-sujet.md) · [grille du jury](docs/02-evaluation.md) · [stack locale et référentiels](docs/03-prise-en-main-et-ressources.md) · [organisation à deux](docs/04-organisation.md) · [choix et démarche](docs/06-choix-et-demarche.md) · [`CLAUDE.md`](CLAUDE.md) (règles impératives).
+Choix techniques, alternatives écartées et démarche de mise au point : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
 
 ## Démarrage rapide
 
@@ -53,7 +53,7 @@ Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run p
 - **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix principaux »).
 - **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
 - **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
-- Le rappel mesuré contre nos corrigés internes ([démarche](docs/06-choix-et-demarche.md)) est de l'ordre de 85 à 100 % selon le dépôt, sans constat posé sur un piège identifié.
+- Le rappel mesuré contre nos corrigés internes ([démarche](docs/choix-et-demarche.md)) est de l'ordre de 85 à 100 % selon le dépôt, sans constat posé sur un piège identifié.
 
 ## Architecture
 
@@ -108,7 +108,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 
 ## Choix principaux
 
-Détail, alternatives écartées, démarche et mesures : [`docs/06-choix-et-demarche.md`](docs/06-choix-et-demarche.md).
+Détail, alternatives écartées, démarche et mesures : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
 
 - **Harness : Claude Code en mode headless** (`claude -p`). Un appel isolé par tâche, avec un prompt système dédié, sans MCP ni réglage utilisateur, et une sortie validée par JSON Schema. Aucune clé d'API à gérer.
 - **Petites tâches vérifiables** : un fichier × un axe × une checklist courte, en parallèle, plutôt qu'un « audite ce dépôt ».
@@ -137,5 +137,3 @@ Chaque `rapport.md` contient :
 - Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe : un défaut qui n'apparaît qu'en croisant deux fichiers (menu masqué par une media query du CSS sur une page HTML sans bouton, carte initialisée dans un conteneur masqué) peut être manqué.
 - Contrastes : calculés seulement quand les deux couleurs sont lisibles dans le même fichier ; un texte posé sur une image ou une vidéo n'est pas mesurable.
 - **Variabilité.** Deux runs sur le même dépôt ne donnent pas exactement les mêmes constats (quelques constats mineurs apparaissent ou disparaissent). Les rapports publiés viennent tous d'un seul run `--sans-cache`, sans sélection.
-
-Organisation de l'équipe, règles de contribution et feuille de route : [`docs/04-organisation.md`](docs/04-organisation.md).
