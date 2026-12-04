@@ -1,7 +1,7 @@
 """Rendu du rapport : Markdown lisible + JSON exploitable par une machine.
 
 Chaque constat cite `chemin:ligne` (chemin relatif à la racine du dépôt audité).
-Le Markdown se régénère depuis le JSON, sans appel au modèle :
+Le Markdown et le SARIF se régénèrent depuis le JSON, sans appel au modèle :
     python3 -m auditeur.rapport rapports/<dépôt>/rapport.json
 """
 from __future__ import annotations
@@ -52,6 +52,7 @@ def ecrire(res: Resultat, sortie: Path, cfg: Config, stats: dict, meta: dict) ->
         "doublons_fusionnes": res.fusions, "dependances_npm_audit": res.dependances,
         "carte": res.carte, "erreurs": res.erreurs, "inventaire": en_dict(res.fichiers),
     }), ensure_ascii=False, indent=2), encoding="utf-8")
+    ecrire_sarif(sortie / "rapport.json")
 
 
 def _masquer_tout(x):
@@ -140,6 +141,53 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict, genere_le: dat
     return "\n".join(x for x in L if x is not None)
 
 
+NIVEAUX_SARIF = {"critique": "error", "majeure": "warning", "mineure": "note"}
+GRAVITE_SECURITE = {"critique": "9.0", "majeure": "7.0", "mineure": "4.0"}  # échelle lue par GitHub code scanning
+
+
+def _emplacement(texte: str) -> dict:
+    chemin, _, ligne = texte.rpartition(":")
+    if not chemin or not ligne.isdigit():
+        chemin, ligne = texte, "1"
+    return {"physicalLocation": {"artifactLocation": {"uri": chemin, "uriBaseId": "SRCROOT"},
+                                 "region": {"startLine": max(1, int(ligne))}}}
+
+
+def sarif(d: dict) -> dict:
+    """Constats de rapport.json au format SARIF 2.1.0 (GitHub code scanning, extensions d'éditeur)."""
+    regles = [{"id": f"{axe}/{sev}", "name": f"{LIBELLES[axe]} ({sev})",
+               "shortDescription": {"text": f"Constat {sev} sur l'axe {LIBELLES[axe]}"},
+               "defaultConfiguration": {"level": NIVEAUX_SARIF[sev]},
+               "properties": {"tags": [axe], **({"security-severity": GRAVITE_SECURITE[sev]} if axe == "securite" else {})}}
+              for axe in AXES for sev in SEVERITES]
+    index = {r["id"]: i for i, r in enumerate(regles)}
+    resultats = []
+    for c in d["constats"]:
+        regle = f"{c['axe']}/{c['severite']}"
+        r = {"ruleId": regle, "ruleIndex": index[regle], "level": NIVEAUX_SARIF[c["severite"]],
+             "message": {"text": f"{c['titre']}. {c['probleme']} Correction : {c['correction']}"},
+             "locations": [_emplacement(f"{c['fichier']}:{c['ligne']}")],
+             "properties": {"axe": c["axe"], "severite": c["severite"], "correction": c["correction"],
+                            "reference": c["reference"], "extrait": c["extrait"]}}
+        if c.get("emplacements_lies"):
+            r["relatedLocations"] = [{"id": i, **_emplacement(e)} for i, e in enumerate(c["emplacements_lies"])]
+        resultats.append(r)
+    run = {"tool": {"driver": {"name": "auditeur", "informationUri": "https://github.com/xcapitainex/Hackaton-OnePoint",
+                               "rules": regles}},
+           "originalUriBaseIds": {"SRCROOT": {"description": {"text": f"Racine du dépôt audité {d['depot']}"}}},
+           "results": resultats}
+    if str(d.get("source", "")).startswith(("http://", "https://")) and d.get("commit"):
+        run["versionControlProvenance"] = [{"repositoryUri": d["source"], "revisionId": d["commit"]}]
+    return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": [run]}
+
+
+def ecrire_sarif(chemin_json: Path) -> Path:
+    d = json.loads(chemin_json.read_text(encoding="utf-8"))
+    sortie = chemin_json.with_name("rapport.sarif")
+    sortie.write_text(json.dumps(sarif(d), ensure_ascii=False, indent=2), encoding="utf-8")
+    return sortie
+
+
 def rendre_depuis_json(chemin: Path) -> Path:
     """Réécrit rapport.md à partir de rapport.json (mêmes constats, mêmes métriques, même date de génération)."""
     d = json.loads(chemin.read_text(encoding="utf-8"))
@@ -160,4 +208,4 @@ def rendre_depuis_json(chemin: Path) -> Path:
 
 if __name__ == "__main__":
     for x in sys.argv[1:] or sys.exit("usage : python3 -m auditeur.rapport rapports/<dépôt>/rapport.json …"):
-        print(rendre_depuis_json(Path(x)))
+        print(rendre_depuis_json(Path(x)), ecrire_sarif(Path(x)))
