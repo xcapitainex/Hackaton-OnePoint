@@ -13,6 +13,8 @@ Pour chaque constat proposé (identifié par `id`), relis le code à la ligne ci
   - problème qui n'existe pas à la ligne citée ni ailleurs dans le fichier ;
   - constat hors sujet pour son axe ou purement stylistique ;
   - `target="_blank"` sans `rel="noopener"` présenté comme une faille de sécurité (noopener implicite dans les navigateurs actuels) ;
+  - colonne de tri choisie dans une liste blanche du code puis interpolée dans `ORDER BY`, présentée comme une injection ou un défaut de contrôle ;
+  - absence de limitation de débit, d'authentification ou de validation affirmée sur une ligne `app.use("/x", routeur)` : le routeur peut l'appliquer lui-même ; rejette sauf si le constat cite la route non protégée (`chemin:ligne`) ;
   - défaut d'accessibilité ou de comportement à l'exécution situé dans du code jamais appelé (le contexte indique que la fonction ou le module n'est jamais utilisé) : seul le constat green IT « code mort » est recevable.
   
   **Ne rejette PAS** un constat pour l'une de ces raisons :

@@ -2,7 +2,7 @@
 
 Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026). Un workflow agentique qui, **lancé en une commande** sur n'importe quel dépôt, l'explore seul et génère un **rapport d'audit** sur trois axes : **accessibilité, sécurité, green IT**. Chaque constat est situé (`fichier:ligne`), classé par axe, avec une sévérité (critique / majeure / mineure) et une correction.
 
-> **Statut : base de travail pour l'équipe.** Le squelette tourne de bout en bout (rapport d'essai : [`rapports/audit-00-echauffement/rapport.md`](rapports/audit-00-echauffement/rapport.md)). Les rapports évalués (`audit-finale`, `audit-05-piscine`) restent à générer : voir [Feuille de route](#feuille-de-route-pour-léquipe).
+> **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`).
 
 📚 Contexte du hackathon : [sujet](docs/01-sujet.md) · [grille du jury](docs/02-evaluation.md) (à lire en premier) · [stack locale et référentiels](docs/03-prise-en-main-et-ressources.md) · [organisation à deux](docs/04-organisation.md) · [`CLAUDE.md`](CLAUDE.md) (règles impératives).
 
@@ -96,6 +96,8 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 - **Des faits plutôt que la mémoire du modèle pour les dépendances.** `npm audit` (base GitHub Advisory) donne les vulnérabilités réelles des dépendances directes, avec leurs identifiants GHSA, à la tâche structure, à la détection sécurité du `package.json` et au vérificateur : le modèle n'invente pas de CVE et ne signale pas une dépendance saine. Il tourne en quelques secondes, en parallèle du cartographe ; sans npm ni réseau, l'audit continue sans lui (et le dit dans le rapport).
 - **Précision avant rappel.** Chaque faux positif coûte un point au jury (pièges : `alt=""` décoratif, requête paramétrée, `.env.example`…). Les pièges sont listés dans les prompts, et un vérificateur plus fort relit chaque fichier.
 - **Lignes fiables.** La pré-correction du jury compare fichier et ligne. Les agents doivent citer un extrait exact, et le code retrouve la vraie ligne à partir de cet extrait.
+- **Hygiène.** Les secrets trouvés sont masqués dans tous les rapports (on garde 4 caractères), y compris quand un agent les recopie dans une phrase : les valeurs vues dans le dépôt audité sont retenues par le code puis effacées partout. Les dépôts audités ne sont jamais commités (`work/` est ignoré).
+- **Faits déterministes pour ce que le modèle ne lit pas.** Un secret du code source recopié dans un bundle `dist/` ou une source map est retrouvé par Python (`indices.secrets_recopies`) et donné à la tâche structure avec sa ligne exacte, sans que la valeur ne soit jamais envoyée au modèle.
 - **Sobriété mesurée.** Haiku pour le volume, Sonnet seulement pour la vérification, appels en parallèle, cache. Appels, tokens, coût et durée sont publiés dans chaque rapport.
 
 ### Haiku ou Sonnet pour la détection ?
@@ -112,14 +114,24 @@ Mesuré sur `audit-04-spa-react` (commit `0ffb5e5`), mêmes prompts et même cod
 - **Sonnet est plus mesuré** : il regroupe davantage, gradue plus finement, et ajoute quelques angles que haiku n'a pas pris : `COPY . .` sans `.dockerignore` vu comme un risque de fuite du `.env` (haiku ne le voit qu'en green IT), icônes décoratives non masquées aux lecteurs d'écran. Il est plus rapide, car il écrit 2,2 fois moins de tokens de sortie, mais coûte **2,7 fois plus**.
 - **Choix : haiku par défaut.** Le vérificateur sonnet filtre déjà les faux positifs et les doublons de haiku. Le rappel de haiku est au moins égal, pour un coût presque trois fois plus bas, ce qui compte aussi au critère sobriété. `--modele-detection sonnet` reste disponible pour un audit ponctuel où la finesse de sévérité prime sur le coût.
 - Limite de la mesure : un seul run par modèle, sur un seul dépôt ; les sorties d'un LLM varient d'un run à l'autre.
-- **Hygiène.** Les secrets trouvés sont masqués dans tous les rapports, et les dépôts audités ne sont jamais commités (`work/` est ignoré).
+
+### Comment les prompts ont été mis au point
+
+Les checklists et les pièges des `prompts/` ont été ajustés en boucle sur les dépôts d'entraînement, avec deux contrôles indépendants de l'agent :
+
+- **Corrigés de référence.** Pour chaque dépôt, une session séparée lit tout le code et dresse la liste des défauts réels (`fichier:ligne`, axe, sévérité) et des pièges. On mesure ensuite, pour chaque rapport de l'agent, le rappel (défauts du corrigé retrouvés au même fichier, à ±1 ligne, sur le même axe) et les constats posés sur un piège. Ces corrigés servent seulement à la mesure : ils ne sont ni donnés à l'agent ni commités.
+- **Audit externe par un autre modèle** (GPT), sur `audit-01-vitrine` et `audit-02-api-node`, comparé constat par constat. Chaque écart a été vérifié dans le code : les défauts réels manqués sont devenus des points de checklist génériques (ex. menu masqué en responsive sans bouton), et nos faux positifs des pièges (ex. défauts dans du code jamais appelé, `target="_blank"` sans `noopener`, colonne de tri en liste blanche).
+
+Une règle n'est ajoutée que si elle est générale : pas de nom de fichier ni de valeur propre à un dépôt dans les prompts.
 
 ### Limites connues
 
 - Audit **statique** : contrastes estimés depuis le code, sans rendu ; pas d'exécution de l'application.
 - Vulnérabilités des dépendances : seul l'écosystème npm est couvert par une base (`npm audit`) ; ailleurs (Python, PHP…), elles viennent des connaissances du modèle. Sans lockfile dans le dépôt audité, les dépendances transitives sont résolues le jour de l'audit : un avis « par une dépendance transitive » peut ne pas concerner les versions réellement installées par le projet.
 - Les doublons inter-fichiers ne sont fusionnés que s'ils portent sur une ressource identifiable (une image et les lignes qui la citent, une dépendance et ses imports). Un même défaut décrit depuis deux fichiers sans ressource commune (ex. un jeton codé en dur puis utilisé ailleurs) peut encore sortir deux fois.
-- Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe.
+- Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe : un défaut qui n'apparaît qu'en croisant deux fichiers (menu masqué par une media query du CSS sur une page HTML sans bouton, carte initialisée dans un conteneur masqué) peut être manqué.
+- Contrastes : calculés seulement quand les deux couleurs sont lisibles dans le même fichier ; un texte posé sur une image ou une vidéo n'est pas mesurable.
+- **Variabilité.** Deux runs sur le même dépôt ne donnent pas exactement les mêmes constats (quelques constats mineurs apparaissent ou disparaissent). Les rapports publiés viennent tous d'un seul run `--sans-cache`, sans sélection.
 
 ## Contribuer (équipe)
 

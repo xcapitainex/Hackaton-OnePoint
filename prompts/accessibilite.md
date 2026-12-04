@@ -18,3 +18,4 @@ Vérifie chacun des points suivants, un par un, dans le fichier fourni :
 14. Information donnée uniquement par la couleur (« les champs en rouge sont obligatoires », bordure rouge comme seul signal d'erreur, pastille de statut sans texte).
 15. Contenu injecté par JavaScript : images créées sans `alt` (`new Image()`, `createElement('img')`, chaîne HTML `<img>`), mises à jour de contenu (résultats, scores, messages) sans région `aria-live`, menus qui s'ouvrent sans mettre à jour `aria-expanded`, opacité ou masquage qui rend du texte illisible.
 16. Navigation et responsive : menu masqué par une media query (`display: none` sous une largeur) sans bouton pour l'ouvrir **sur cette page** (le bouton présent sur une autre page ne compte pas) ; texte clair posé sur une image ou une vidéo sans couleur de fond de repli.
+17. Gabarit commun (en-tête partagé, layout) : `<title>` identique sur toutes les pages, absence de lien d'évitement vers le contenu principal.
