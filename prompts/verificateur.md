@@ -11,7 +11,9 @@ Pour chaque constat proposé (identifié par `id`), relis le code à la ligne ci
   - champ qui possède en réalité un label, un `aria-label` ou un `aria-labelledby` ;
   - donnée insérée en HTML qui n'est pas contrôlable par un utilisateur (constante du code) ;
   - problème qui n'existe pas à la ligne citée ni ailleurs dans le fichier ;
-  - constat hors sujet pour son axe ou purement stylistique.
+  - constat hors sujet pour son axe ou purement stylistique ;
+  - `target="_blank"` sans `rel="noopener"` présenté comme une faille de sécurité (noopener implicite dans les navigateurs actuels) ;
+  - défaut d'accessibilité ou de comportement à l'exécution situé dans du code jamais appelé (le contexte indique que la fonction ou le module n'est jamais utilisé) : seul le constat green IT « code mort » est recevable.
   
   **Ne rejette PAS** un constat pour l'une de ces raisons :
   - « le défaut dépend d'un autre fichier, non visible ici » : tu ne vois qu'un fichier, les auditeurs et le cartographe ont vu le reste du dépôt. Un constat qui cite un autre fichier (`chemin:ligne`) est recevable tant que le code visible ne le contredit pas. Écarte-le seulement si le code visible prouve qu'il est faux.
