@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ressources · Hackathon Epitech × onepoint</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Les référentiels et outils pour nourrir tes agents d'audit : RGAA et WCAG, OWASP, RGESN, docs Ollama et OpenCode.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="band">
+  <div class="wrap head-row">
+    <a class="brand" href="./">
+      Hackathon Epitech × onepoint
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav">
+        <li><a href="./">Accueil</a></li>
+        <li><a href="sujet.html">Le sujet</a></li>
+        <li><a href="prise-en-main.html">Prise en main</a></li>
+        <li><a href="ressources.html" aria-current="page">Ressources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Ressources</p>
+      <h1>De la matière pour <span class="hl">tes audits</span></h1>
+      <p class="lead">Tes agents ne peuvent pas tout inventer : les bons audits s'appuient sur des référentiels. Voilà de quoi nourrir tes prompts et tes règles de détection.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Les référentiels, axe par axe</h2>
+      <ol class="cards">
+        <li class="card">
+          <span class="card-n">01</span>
+          <h3>Accessibilité</h3>
+          <ul>
+            <li><a href="https://accessibilite.numerique.gouv.fr/" rel="noopener">RGAA</a> : le référentiel français, 106 critères testables</li>
+            <li><a href="https://www.w3.org/TR/WCAG22/" rel="noopener">WCAG 2.2</a> : le standard international du W3C</li>
+            <li><a href="https://developer.mozilla.org/fr/docs/Web/Accessibility" rel="noopener">MDN Accessibilité</a> : la pratique, côté code</li>
+          </ul>
+        </li>
+        <li class="card">
+          <span class="card-n">02</span>
+          <h3>Sécurité</h3>
+          <ul>
+            <li><a href="https://owasp.org/Top10/" rel="noopener">OWASP Top 10</a> : les failles les plus répandues</li>
+            <li><a href="https://cheatsheetseries.owasp.org/" rel="noopener">OWASP Cheat Sheets</a> : des fiches concrètes par sujet</li>
+            <li><a href="https://github.com/gitleaks/gitleaks" rel="noopener">gitleaks</a> : la référence pour les secrets commités</li>
+            <li><a href="https://semgrep.dev/docs/" rel="noopener">Semgrep</a> : analyse statique open source</li>
+          </ul>
+        </li>
+        <li class="card">
+          <span class="card-n">03</span>
+          <h3>Green IT</h3>
+          <ul>
+            <li><a href="https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/" rel="noopener">RGESN</a> : le référentiel d'écoconception français</li>
+            <li><a href="https://github.com/cnumr/best-practices" rel="noopener">Les 115 bonnes pratiques</a> : le classique du CNUMR</li>
+            <li><a href="https://www.ecoindex.fr/" rel="noopener">EcoIndex</a> : mesurer l'empreinte d'une page</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <h2>Les outils du jour</h2>
+      <ol class="cards">
+        <li class="card">
+          <span class="card-n">a</span>
+          <h3>Ollama</h3>
+          <p>Fait tourner le modèle en local. <a href="https://github.com/ollama/ollama" rel="noopener">Docs et code sur GitHub</a>.</p>
+        </li>
+        <li class="card">
+          <span class="card-n">b</span>
+          <h3>OpenCode</h3>
+          <p>Un harness gratuit et open source, celui que la prise en main installe. <a href="https://opencode.ai/docs" rel="noopener">La documentation officielle</a>.</p>
+        </li>
+        <li class="card">
+          <span class="card-n">c</span>
+          <h3>La bibliothèque de modèles</h3>
+          <p>Les fiches des modèles Ollama, dont qwen3.5. <a href="https://ollama.com/search" rel="noopener">ollama.com</a>.</p>
+        </li>
+      </ol>
+      <p class="intro">Un conseil pour la route : donne ces règles à tes agents en petites listes vérifiables. « Vérifie que chaque image a un attribut alt » marche beaucoup mieux que « vérifie l'accessibilité ».</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap foot-row">
+    <p>Hackathon Epitech × onepoint · vendredi 4 décembre · 29 rue des Sablons, Paris</p>
+    <p class="foot-brand">onepoint.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
