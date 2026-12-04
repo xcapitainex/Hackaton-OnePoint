@@ -40,7 +40,7 @@ class Statistiques:
         self.tokens_sortie = 0
         self.duree_api_ms = 0
         self.par_etape: dict[str, dict] = defaultdict(lambda: {"appels": 0, "tokens_entree": 0, "tokens_sortie": 0,
-                                                              "cout_usd": 0.0, "modele": set()})
+                                                              "cout_usd": 0.0, "modele": set(), "modele_servi": set()})
 
     def ajouter(self, etape: str, modele: str, reponse: dict, depuis_cache: bool) -> None:
         u = reponse.get("usage") or {}
@@ -49,6 +49,7 @@ class Statistiques:
         with self._verrou:
             e = self.par_etape[etape]
             e["modele"].add(modele)
+            e["modele_servi"].update(reponse.get("modelUsage") or {})  # identifiant exact (ex. claude-haiku-…)
             if depuis_cache:
                 self.appels_caches += 1
                 return
@@ -75,7 +76,8 @@ class Statistiques:
             "tokens_sortie": self.tokens_sortie,
             "cout_estime_usd": round(self.cout_usd, 4),
             "duree_cumulee_api_s": round(self.duree_api_ms / 1000, 1),
-            "par_etape": {k: v | {"modele": sorted(v["modele"]), "cout_usd": round(v["cout_usd"], 4)}
+            "par_etape": {k: v | {"modele": sorted(v["modele"]), "modele_servi": sorted(v["modele_servi"]),
+                                  "cout_usd": round(v["cout_usd"], 4)}
                           for k, v in self.par_etape.items()},
         }
 
