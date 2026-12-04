@@ -1,10 +1,14 @@
 """Rendu du rapport : Markdown lisible + JSON exploitable par une machine.
 
 Chaque constat cite `chemin:ligne` (chemin relatif à la racine du dépôt audité).
+Le Markdown se régénère depuis le JSON, sans appel au modèle :
+    python3 -m auditeur.rapport rapports/<dépôt>/rapport.json
 """
 from __future__ import annotations
 
 import json
+import re
+import sys
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime
@@ -13,14 +17,28 @@ from pathlib import Path
 
 from .indices import masquer
 from .vulnerabilites import resume as resume_dependances
-from .inventaire import en_dict, taille_lisible
-from .pipeline import AXES, LIBELLES, SEVERITES, Config, Resultat
+from .inventaire import Fichier, en_dict, taille_lisible
+from .pipeline import AXES, LIBELLES, SEVERITES, Config, Constat, Resultat
 
 def _maintenant() -> datetime:
     return datetime.now(ZoneInfo("Europe/Paris"))
 
 
 ICONES = {"critique": "🔴", "majeure": "🟠", "mineure": "🟡"}
+_CODE = re.compile(r"(`[^`\n]*`)")
+
+
+def _md(texte: str) -> str:
+    """Texte rédigé par un agent, rendu tel quel : le HTML qu'il cite (`<select …>` dans une correction)
+    est échappé hors des `code`, sinon le lecteur Markdown l'interprète et peut masquer la suite du rapport."""
+    morceaux = _CODE.split(texte or "")
+    return "".join(m if i % 2 else m.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                   for i, m in enumerate(morceaux))
+
+
+def _champ(texte: str) -> str:
+    """Champ d'un élément de liste : échappé, lignes suivantes indentées pour rester dans l'élément."""
+    return "\n  ".join(_md(l.strip()) for l in (texte or "").splitlines() or [""])
 
 
 def ecrire(res: Resultat, sortie: Path, cfg: Config, stats: dict, meta: dict) -> None:
@@ -60,14 +78,14 @@ def _lies(c, par_chemin: dict) -> str:
     return " · ".join(out)
 
 
-def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
+def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict, genere_le: datetime | None = None) -> str:
     par_chemin = {f.chemin: f for f in res.fichiers}
     compte = Counter((c.axe, c.severite) for c in res.constats)
     L = [f"# Rapport d'audit : `{res.depot}`", "",
          f"Dépôt audité : {meta.get('source', res.depot)} · commit `{meta.get('commit', '?')}` · "
-         f"généré le {_maintenant():%d/%m/%Y %H:%M} (heure de Paris) par le workflow agentique de ce dépôt, sans retouche manuelle.", ""]
+         f"généré le {(genere_le or _maintenant()):%d/%m/%Y %H:%M} (heure de Paris) par le workflow agentique de ce dépôt, sans retouche manuelle.", ""]
     if res.carte.get("resume"):
-        L += ["## L'application en bref", "", res.carte["resume"], ""]
+        L += ["## L'application en bref", "", _champ(res.carte["resume"]), ""]
     L += ["## Synthèse", "", "| Axe | 🔴 Critique | 🟠 Majeure | 🟡 Mineure | Total |", "|---|---|---|---|---|"]
     for axe in AXES:
         n = [compte[(axe, s)] for s in SEVERITES]
@@ -77,7 +95,7 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
     L += ["", "## Index des constats", "", "| # | Axe | Sévérité | Emplacement | Constat |", "|---|---|---|---|---|"]
     for i, c in enumerate(res.constats, 1):
         lies = "".join(f" · `{e}`" for e in c.emplacements_lies)
-        L.append(f"| {i} | {LIBELLES[c.axe]} | {ICONES[c.severite]} {c.severite} | `{c.fichier}:{c.ligne}`{lies} | {c.titre.replace('|', '/')} |")
+        L.append(f"| {i} | {LIBELLES[c.axe]} | {ICONES[c.severite]} {c.severite} | `{c.fichier}:{c.ligne}`{lies} | {_md(c.titre).replace('|', '/')} |")
     num = 0
     for axe in AXES:
         L += ["", f"## {LIBELLES[axe]}", ""]
@@ -86,13 +104,13 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
             L.append("_Aucun constat retenu sur cet axe._")
         for c in cs:
             num += 1
-            L += [f"### {num}. {ICONES[c.severite]} [{c.severite.upper()}] {c.titre}", "",
+            L += [f"### {num}. {ICONES[c.severite]} [{c.severite.upper()}] {_md(c.titre)}", "",
                   f"- **Emplacement** : `{c.fichier}:{c.ligne}`",
                   f"- **Même défaut, vu aussi depuis** : {_lies(c, par_chemin)}" if c.emplacements_lies else "",
                   f"- **Extrait** : `{c.extrait.replace('`', '´')}`" if c.extrait else "",
-                  f"- **Problème** : {c.probleme}",
-                  f"- **Correction** : {c.correction}",
-                  f"- **Référence** : {c.reference}", ""]
+                  f"- **Problème** : {_champ(c.probleme)}",
+                  f"- **Correction** : {_champ(c.correction)}",
+                  f"- **Référence** : {_champ(c.reference)}", ""]
     s = stats
     lus = [f for f in res.fichiers if f.lu_par_agents]
     L += ["## Méthode et sobriété", "",
@@ -113,10 +131,33 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
         L += [f"- `{f.chemin}` ({taille_lisible(f.octets)}) : {f.raison_exclusion}" for f in exclus]
         L += ["", "</details>", ""]
     if res.erreurs:
-        L += ["### Erreurs pendant l'exécution", ""] + [f"- {e}" for e in res.erreurs] + [""]
+        L += ["### Erreurs pendant l'exécution", ""] + [f"- {_champ(e)}" for e in res.erreurs] + [""]
     L += ["## Limites", "",
           "Audit statique automatisé : les contrastes sont estimés depuis le code, sans rendu ; les vulnérabilités des "
           "dépendances npm viennent de `npm audit` (base GitHub Advisory) quand il est disponible, sinon des connaissances "
           "du modèle ; sans lockfile dans le dépôt, les dépendances transitives sont résolues le jour de l'audit ; "
           "le comportement à l'exécution n'est pas testé. Les constats sont à valider par un humain avant correction.", ""]
     return "\n".join(x for x in L if x is not None)
+
+
+def rendre_depuis_json(chemin: Path) -> Path:
+    """Réécrit rapport.md à partir de rapport.json (mêmes constats, mêmes métriques, même date de génération)."""
+    d = json.loads(chemin.read_text(encoding="utf-8"))
+    fichiers = [Fichier(**{k: v for k, v in f.items() if k != "lu_par_agents"}) for f in d["inventaire"]]
+    for f in fichiers:
+        f.dimensions = tuple(f.dimensions) if f.dimensions else None
+    sobriete = dict(d["sobriete"])
+    res = Resultat(depot=d["depot"], fichiers=fichiers, carte=d.get("carte") or {},
+                   constats=[Constat(**c) for c in d["constats"]], ecartes=d["ecartes_par_le_verificateur"],
+                   fusions=d["doublons_fusionnes"], dependances=d.get("dependances_npm_audit") or {},
+                   erreurs=d.get("erreurs") or [], duree_s=sobriete.pop("duree_totale_s", 0.0))
+    meta = {k: d[k] for k in ("source", "commit") if k in d}
+    md = chemin.with_name("rapport.md")
+    md.write_text(masquer(markdown(res, Config(**d["configuration"]), sobriete, meta,
+                                   datetime.fromisoformat(d["genere_le"]))), encoding="utf-8")
+    return md
+
+
+if __name__ == "__main__":
+    for x in sys.argv[1:] or sys.exit("usage : python3 -m auditeur.rapport rapports/<dépôt>/rapport.json …"):
+        print(rendre_depuis_json(Path(x)))

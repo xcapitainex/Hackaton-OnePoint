@@ -112,7 +112,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `p.className = i < d.places ? "place libre" : "place prise";`
 - **Problème** : Le script ne change que la classe CSS des places (libre/prise) toutes les 2 secondes, sans aucun texte ni attribut accessible : un utilisateur daltonien ou un lecteur d'écran n'obtient jamais l'information. Les mises à jour ne sont pas annoncées non plus, faute de région aria-live sur la zone des places (views/trajet.ejs:8-12).
-- **Correction** : p.textContent = i < d.places ? "libre" : "prise"; avec une classe .sr-only sur ce texte si l'affichage visuel doit rester une couleur, et aria-live="polite" sur le conteneur #places.
+- **Correction** : p.textContent = i &lt; d.places ? "libre" : "prise"; avec une classe .sr-only sur ce texte si l'affichage visuel doit rester une couleur, et aria-live="polite" sur le conteneur #places.
 - **Référence** : RGAA 3.2 / WCAG 1.4.1 Utilisation de la couleur ; RGAA 7.1 / WCAG 4.1.3 Messages de statut
 
 ### 5. 🟠 [MAJEURE] Champ « ville » sans étiquette
@@ -121,7 +121,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<input type="text" name="ville" value="<%= ville %>"`
 - **Problème** : Le champ n'a qu'un placeholder, qui disparaît à la saisie et n'est pas une étiquette accessible : un lecteur d'écran annonce un champ sans nom. L'utilisateur ne sait pas quoi saisir.
-- **Correction** : <label for="ville">Ville de départ</label> puis <input type="text" id="ville" name="ville" value="<%= ville %>" placeholder="Ex. Rennes">
+- **Correction** : &lt;label for="ville"&gt;Ville de départ&lt;/label&gt; puis &lt;input type="text" id="ville" name="ville" value="&lt;%= ville %&gt;" placeholder="Ex. Rennes"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions
 
 ### 6. 🟠 [MAJEURE] Liste de filtre sans étiquette
@@ -130,7 +130,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<select name="filtre">`
 - **Problème** : Le select de filtrage n'a aucun label, ni aria-label : son rôle n'est pas annoncé aux lecteurs d'écran, et le lecteur ne sait pas à quoi servent les options « Tous les trajets », « 3 € ou moins », « Au moins 2 places ».
-- **Correction** : <label for="filtre">Filtrer les trajets</label> puis <select id="filtre" name="filtre">
+- **Correction** : &lt;label for="filtre"&gt;Filtrer les trajets&lt;/label&gt; puis &lt;select id="filtre" name="filtre"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions
 
 ### 7. 🟠 [MAJEURE] Message d'erreur vide et non annoncé
@@ -139,7 +139,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<p class="message-erreur"></p>`
 - **Problème** : Quand la variable erreur est définie, le paragraphe est rendu sans aucun texte et sans rôle d'alerte : l'utilisateur ne voit aucun message et un lecteur d'écran n'annonce rien.
-- **Correction** : <p class="message-erreur" role="alert">Échec de la connexion : vérifiez votre e-mail et votre mot de passe.</p>
+- **Correction** : &lt;p class="message-erreur" role="alert"&gt;Échec de la connexion : vérifiez votre e-mail et votre mot de passe.&lt;/p&gt;
 - **Référence** : WCAG 3.3.1 Identification des erreurs / WCAG 4.1.3 Messages de statut
 
 ### 8. 🟠 [MAJEURE] Page sans attribut de langue
@@ -147,8 +147,8 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 - **Emplacement** : `views/partials/entete.ejs:2`
 
 - **Extrait** : `<html>`
-- **Problème** : L'élément <html> ne déclare pas de langue alors que tout le contenu est en français : les lecteurs d'écran prononcent les textes avec la synthèse vocale par défaut, ce qui rend la lecture incompréhensible.
-- **Correction** : <html lang="fr">
+- **Problème** : L'élément &lt;html&gt; ne déclare pas de langue alors que tout le contenu est en français : les lecteurs d'écran prononcent les textes avec la synthèse vocale par défaut, ce qui rend la lecture incompréhensible.
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 4 8.3 / WCAG 3.1.1 Langue de la page
 
 ### 9. 🟠 [MAJEURE] Lien-icône de l'accueil sans nom accessible
@@ -157,7 +157,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<a href="/"><i class="fa-solid fa-car"></i></a>`
 - **Problème** : Le lien ne contient qu'une icône sans texte ni aria-label : le lecteur d'écran annonce « lien » sans destination. Le logo voisin couvre déjà l'accueil, mais ce lien reste un contrôle sans nom.
-- **Correction** : <a href="/" aria-label="Accueil"><i class="fa-solid fa-car" aria-hidden="true"></i></a>
+- **Correction** : &lt;a href="/" aria-label="Accueil"&gt;&lt;i class="fa-solid fa-car" aria-hidden="true"&gt;&lt;/i&gt;&lt;/a&gt;
 - **Référence** : RGAA 4 6.1 / WCAG 2.4.4 et 4.1.2 Nom, rôle, valeur
 
 ### 10. 🟠 [MAJEURE] Lien vers le compte sans nom accessible
@@ -166,7 +166,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<a href="/compte"><i class="fa-solid fa-user"></i></a>`
 - **Problème** : Ce lien est la seule entrée de la navigation vers l'espace compte et connexion ; sans texte ni aria-label, un utilisateur de lecteur d'écran ne peut ni l'identifier ni l'activer en connaissant sa fonction.
-- **Correction** : <a href="/compte" aria-label="Mon compte"><i class="fa-solid fa-user" aria-hidden="true"></i></a>
+- **Correction** : &lt;a href="/compte" aria-label="Mon compte"&gt;&lt;i class="fa-solid fa-user" aria-hidden="true"&gt;&lt;/i&gt;&lt;/a&gt;
 - **Référence** : RGAA 4 6.1 / WCAG 2.4.4 et 4.1.2 Nom, rôle, valeur
 
 ### 11. 🟠 [MAJEURE] Places libres ou prises indiquées uniquement par la couleur
@@ -175,7 +175,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<span class="<%= i < trajet.places ? 'place libre' : 'place prise' %>"></span>`
 - **Problème** : Chaque place est un span vide dont l'état n'est porté que par la classe CSS « place libre » ou « place prise » ; un lecteur d'écran ne restitue rien et un utilisateur daltonien ou sans CSS ne sait pas combien de places restent. Le contenu est mis à jour toutes les 2 s par public/js/carte.js:12 sans région aria-live (ligne 8, #places), donc même les changements ne sont pas annoncés.
-- **Correction** : <span class="<%= i < trajet.places ? 'place libre' : 'place prise' %>" role="img" aria-label="<%= i < trajet.places ? 'Place libre' : 'Place prise' %>"></span> et ajouter à la ligne 8 : <div class="places" id="places" role="status" aria-live="polite">, avec un texte visible ou caché « X places libres sur 4 » mis à jour par carte.js.
+- **Correction** : &lt;span class="&lt;%= i &lt; trajet.places ? 'place libre' : 'place prise' %&gt;" role="img" aria-label="&lt;%= i &lt; trajet.places ? 'Place libre' : 'Place prise' %&gt;"&gt;&lt;/span&gt; et ajouter à la ligne 8 : &lt;div class="places" id="places" role="status" aria-live="polite"&gt;, avec un texte visible ou caché « X places libres sur 4 » mis à jour par carte.js.
 - **Référence** : RGAA 4 / WCAG 1.4.1 Utilisation de la couleur ; WCAG 4.1.3 Messages de statut
 
 ### 12. 🟠 [MAJEURE] Bouton d'action implémenté comme lien href="#"
@@ -184,7 +184,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<a href="#" class="bouton" onclick="reserver(`
 - **Problème** : Le « Réserver » est un lien vers « # » qui déclenche une action JavaScript : il est annoncé comme lien par les lecteurs d'écran alors qu'il lance une réservation, et l'action dépend de onclick plutôt que d'un bouton natif.
-- **Correction** : <button type="button" class="bouton" onclick="reserver(<%= trajet.id %>)">Réserver</button>
+- **Correction** : &lt;button type="button" class="bouton" onclick="reserver(&lt;%= trajet.id %&gt;)"&gt;Réserver&lt;/button&gt;
 - **Référence** : RGAA 4 / WCAG 4.1.2 Nom, rôle, valeur ; RGAA 8.2
 
 ### 13. 🟡 [MINEURE] Pastille « libre » de contraste insuffisant, état distingué par la couleur seule
@@ -202,7 +202,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<img src="/public/img/avatars/<%= t.avatar %>" class="avatar">`
 - **Problème** : L'image n'a pas d'attribut alt : le lecteur d'écran lit le nom du fichier d'avatar à chaque trajet de la liste. Le prénom du conducteur figure déjà à la ligne 28, donc une image décorative suffit.
-- **Correction** : <img src="/public/img/avatars/<%= t.avatar %>" class="avatar" alt="">
+- **Correction** : &lt;img src="/public/img/avatars/&lt;%= t.avatar %&gt;" class="avatar" alt=""&gt;
 - **Référence** : RGAA 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 15. 🟡 [MINEURE] Saut de niveau de titre : h1 suivi de h3
@@ -211,7 +211,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<h3><%= t.depart %> → <%= t.arrivee %></h3>`
 - **Problème** : Les titres des trajets sont en h3 juste après le h1 de la page, sans h2 intermédiaire : la hiérarchie saute le niveau 2 (répété à chaque trajet de la boucle, ligne 27).
-- **Correction** : <h2><%= t.depart %> → <%= t.arrivee %></h2>
+- **Correction** : &lt;h2&gt;&lt;%= t.depart %&gt; → &lt;%= t.arrivee %&gt;&lt;/h2&gt;
 - **Référence** : RGAA 9.1 / WCAG 1.3.1 Information et relations
 
 ### 16. 🟡 [MINEURE] Absence de lien d'évitement vers le contenu principal
@@ -220,7 +220,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<header class="entete">`
 - **Problème** : L'en-tête partagé ne propose aucun lien d'évitement vers le contenu principal ; un utilisateur clavier ou lecteur d'écran doit parcourir l'en-tête et la navigation à chaque page avant d'atteindre le contenu.
-- **Correction** : <a href="#contenu" class="lien-evitement">Aller au contenu principal</a> juste après <body>, puis <main id="contenu"> dans la page
+- **Correction** : &lt;a href="#contenu" class="lien-evitement"&gt;Aller au contenu principal&lt;/a&gt; juste après &lt;body&gt;, puis &lt;main id="contenu"&gt; dans la page
 - **Référence** : RGAA 4 12.7 / WCAG 2.4.1 Contournement de blocs
 
 ### 17. 🟡 [MINEURE] Iframe de carte OpenStreetMap sans attribut title
@@ -229,7 +229,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<iframe src="https://www.openstreetmap.org/export/embed.html`
 - **Problème** : L'iframe n'a pas de title, donc un utilisateur de lecteur d'écran entend un cadre sans nom et ne sait pas qu'il s'agit d'une carte de localisation.
-- **Correction** : <iframe title="Carte OpenStreetMap du secteur de Beaulieu" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.66,48.10,-1.62,48.13" width="100%" height="300"></iframe>
+- **Correction** : &lt;iframe title="Carte OpenStreetMap du secteur de Beaulieu" src="https://www.openstreetmap.org/export/embed.html?bbox=-1.66,48.10,-1.62,48.13" width="100%" height="300"&gt;&lt;/iframe&gt;
 - **Référence** : RGAA 4 / WCAG 4.1.2 Nom, rôle, valeur (cadres : RGAA 2.1)
 
 
@@ -286,7 +286,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `return eval(req.query.filtre);`
 - **Problème** : Le paramètre GET filtre est passé à eval() pour chaque trajet, ce qui permet à un attaquant distant d'exécuter du code JavaScript arbitraire sur le serveur via l'URL.
-- **Correction** : Supprimer eval et utiliser une liste blanche : const FILTRES = new Map([["disponibles", (t) => t.places > 0]]); puis const f = FILTRES.get(req.query.filtre); if (f) liste = lignes.filter(f);
+- **Correction** : Supprimer eval et utiliser une liste blanche : const FILTRES = new Map([["disponibles", (t) =&gt; t.places &gt; 0]]); puis const f = FILTRES.get(req.query.filtre); if (f) liste = lignes.filter(f);
 - **Référence** : OWASP A03:2021 Injection (CWE-95 : évaluation de code dynamique)
 
 ### 24. 🔴 [CRITIQUE] Racine du projet servie en statique, base SQLite et code source accessibles
@@ -304,7 +304,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<p><%- c.texte %></p>`
 - **Problème** : La sortie `<%- %>` insère le texte brut du commentaire dans la page sans échappement. Le texte est enregistré par la route POST /trajet/:id/commentaire (routes/trajets.js:44) sans validation, donc un visiteur peut publier une charge `<script>` ou un `<img onerror>` qui s'exécute dans le navigateur de tous les visiteurs de la page du trajet.
-- **Correction** : <p><%= c.texte %></p>  (échappement EJS ; si les retours à la ligne doivent être conservés, ajouter `white-space: pre-line` au style de `.commentaire p` plutôt que d'utiliser `<%- %>`)
+- **Correction** : &lt;p&gt;&lt;%= c.texte %&gt;&lt;/p&gt;  (échappement EJS ; si les retours à la ligne doivent être conservés, ajouter `white-space: pre-line` au style de `.commentaire p` plutôt que d'utiliser `<%- %>`)
 - **Référence** : OWASP A03:2021 Injection (XSS stockée) / OWASP XSS Prevention Cheat Sheet
 
 ### 26. 🟠 [MAJEURE] Fichiers .env et covoit.db non exclus du dépôt Git
@@ -439,7 +439,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>`
 - **Problème** : Le script Leaflet est exécuté depuis un CDN tiers sans vérification d'empreinte : si le CDN ou le fichier est altéré, du code arbitraire s'exécute dans le navigateur de tous les visiteurs des pages qui incluent cet en-tête. La version étant épinglée (1.9.4), un hachage SRI est possible et ne pose pas de problème de mise à jour.
-- **Correction** : <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+- **Correction** : &lt;script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"&gt;&lt;/script&gt;
 - **Référence** : OWASP A08:2021 Software and Data Integrity Failures / OWASP Cheat Sheet Third Party JavaScript Management (SRI)
 
 ### 41. 🟠 [MAJEURE] Publication de commentaire anonyme avec auteur libre (usurpation d'identité)
@@ -478,7 +478,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 - **Même défaut, vu aussi depuis** : `public/img/campus.png` (3.3 Mo, 1700×900)
 - **Extrait** : `src="/public/img/campus.png"`
 - **Problème** : L'image d'accroche public/img/campus.png pèse 3,3 Mo et est chargée à chaque visite de la page d'accueil, pour une simple illustration décorative. Le poids de la page est multiplié par plusieurs centaines de fois par rapport à un visuel web raisonnable.
-- **Correction** : Remplacer la source par une version WebP redimensionnée à la taille d'affichage et compressée : <img src="/public/img/campus.webp" alt="Parking du campus de Beaulieu au petit matin"> (et supprimer campus.png du dépôt s'il n'est plus utilisé).
+- **Correction** : Remplacer la source par une version WebP redimensionnée à la taille d'affichage et compressée : &lt;img src="/public/img/campus.webp" alt="Parking du campus de Beaulieu au petit matin"&gt; (et supprimer campus.png du dépôt s'il n'est plus utilisé).
 - **Référence** : RGESN / CNUMR BP : images au format et au poids adaptés à l'affichage (WebP/AVIF, dimensions réelles)
 
 ### 45. 🟠 [MAJEURE] Polling des places toutes les 2 s, sans arrêt, sur une donnée qui ne change qu'à la réservation
@@ -532,7 +532,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 - **Même défaut, vu aussi depuis** : `public/img/avatars/membre-1.png` (1.1 Mo, 700×700) · `public/img/avatars/membre-2.png` (1.2 Mo, 700×700) · `public/img/avatars/membre-3.png` (840.4 Ko, 700×700) · `views/trajet.ejs:4`
 - **Extrait** : `<img src="/public/img/avatars/<%= t.avatar %>" class="avatar">`
 - **Problème** : Chaque trajet charge un avatar de 1,1 à 1,2 Mo servi en 700×700 alors qu'il est affiché en petite vignette ; la liste de N trajets télécharge donc plusieurs Mo par page. Même défaut pour l'avatar de views/trajet.ejs:4 (chargé sans version réduite).
-- **Correction** : Générer une version réduite de chaque avatar (par exemple 96×96 px en WebP, de quelques Ko) et l'appeler avec les dimensions d'affichage : <img src="/public/img/avatars/<%= t.avatar %>" class="avatar" width="48" height="48" loading="lazy"> (width/height égaux à la taille CSS réelle de .avatar).
+- **Correction** : Générer une version réduite de chaque avatar (par exemple 96×96 px en WebP, de quelques Ko) et l'appeler avec les dimensions d'affichage : &lt;img src="/public/img/avatars/&lt;%= t.avatar %&gt;" class="avatar" width="48" height="48" loading="lazy"&gt; (width/height égaux à la taille CSS réelle de .avatar).
 - **Référence** : RGESN / CNUMR BP : images redimensionnées à la taille d'affichage, chargement différé hors écran
 
 ### 51. 🟠 [MAJEURE] Feuille Font Awesome complète chargée pour deux icônes
@@ -541,7 +541,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.css`
 - **Problème** : Le partiel charge toute la bibliothèque Font Awesome (CSS complet et polices associées) alors que seules deux icônes sont utilisées, fa-car (ligne 16) et fa-user (ligne 17). Chaque page télécharge donc des centaines de Ko de CSS et de polices inutiles.
-- **Correction** : Remplacer les deux balises <i class="fa-solid fa-car"></i> et <i class="fa-solid fa-user"></i> par leur SVG inline, puis supprimer la ligne 8 : <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.css">.
+- **Correction** : Remplacer les deux balises &lt;i class="fa-solid fa-car"&gt;&lt;/i&gt; et &lt;i class="fa-solid fa-user"&gt;&lt;/i&gt; par leur SVG inline, puis supprimer la ligne 8 : &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.css"&gt;.
 - **Référence** : RGESN 4.x / CNUMR BP (bibliothèques et polices limitées au besoin réel)
 
 ### 52. 🟡 [MINEURE] Bibliothèque moment chargée pour un seul formatage de date
@@ -577,7 +577,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `https://unpkg.com/leaflet@1.9.4/dist/leaflet.js`
 - **Problème** : Le script Leaflet est chargé de façon synchrone dans le head de chaque page incluant ce partiel, ce qui retarde l'analyse du HTML et le premier rendu. Il faut ajouter defer en même temps à la balise de public/js/carte.js, sinon ce script s'exécuterait avant Leaflet et casserait la carte.
-- **Correction** : Ajouter l'attribut defer ici : <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>, et ajouter defer sur la balise de carte.js (public/js/carte.js) pour qu'elle s'exécute après Leaflet.
+- **Correction** : Ajouter l'attribut defer ici : &lt;script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer&gt;&lt;/script&gt;, et ajouter defer sur la balise de carte.js (public/js/carte.js) pour qu'elle s'exécute après Leaflet.
 - **Référence** : RGESN 4.x / CNUMR BP (scripts non bloquants dans le head)
 
 ### 56. 🟡 [MINEURE] Iframe de carte OpenStreetMap chargée systématiquement sans chargement différé
@@ -586,7 +586,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - **Extrait** : `<iframe src="https://www.openstreetmap.org/export/embed.html`
 - **Problème** : Une carte tierce est chargée à chaque ouverture d'une page trajet (tuiles et scripts OSM), alors qu'elle n'est pas nécessaire pour lire les places ou les commentaires ; l'iframe n'a pas de loading="lazy" pour différer son téléchargement hors écran.
-- **Correction** : Ajouter loading="lazy" à l'iframe : <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-1.66,48.10,-1.62,48.13" width="100%" height="300" loading="lazy"></iframe>
+- **Correction** : Ajouter loading="lazy" à l'iframe : &lt;iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-1.66,48.10,-1.62,48.13" width="100%" height="300" loading="lazy"&gt;&lt;/iframe&gt;
 - **Référence** : RGESN : tiers (cartes, widgets) chargés à la demande (CNUMR BP scripts tiers)
 
 ## Méthode et sobriété

@@ -76,6 +76,20 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 | [`auditeur/rapport.py`](auditeur/rapport.py) | Rendu Markdown + JSON |
 | [`prompts/`](prompts/) | **Tous les prompts, versionnés** : `commun.md` (format, barème de sévérité, pièges), une checklist par axe, `structure.md`, `cartographe.md`, `verificateur.md` |
 
+## Les prompts
+
+Tous les prompts sont dans [`prompts/`](prompts/), en Markdown, versionnés avec le code : 181 lignes en tout. Chaque appel au modèle reçoit un prompt système composé de ces fichiers, puis un message construit par le code (code numéroté, faits déterministes, pistes du cartographe) et un JSON Schema qui impose la forme de la réponse.
+
+| Prompt | Utilisé par | Contenu |
+|---|---|---|
+| [`cartographe.md`](prompts/cartographe.md) | Cartographe (Haiku, outils en lecture seule) | Comprendre le dépôt : rôle de chaque fichier, ce qui est exposé, flux qui traversent plusieurs fichiers |
+| [`commun.md`](prompts/commun.md) | Toute tâche de détection | Règles de sortie (ligne exacte, extrait copié, correction applicable), barème de sévérité, **30 pièges** : code correct qui a l'air fautif |
+| [`accessibilite.md`](prompts/accessibilite.md), [`securite.md`](prompts/securite.md), [`green-it.md`](prompts/green-it.md) | Détection (Haiku), avec `commun.md` | Checklist de l'axe en points courts et vérifiables, avec le référentiel (RGAA/WCAG, OWASP, RGESN) |
+| [`structure.md`](prompts/structure.md) | Tâche structure (Haiku), avec `commun.md` | Défauts visibles seulement dans l'inventaire : assets lourds, `dist/` versionné, dépendances, secrets recopiés |
+| [`verificateur.md`](prompts/verificateur.md) | Vérification (Sonnet) | Relire le code à la ligne citée ; garder, corriger ou rejeter chaque constat ; recalibrer la sévérité |
+
+Les prompts ne contiennent que des règles générales, sans nom de fichier ni valeur propre à un dépôt. Leur mise au point est décrite dans [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
+
 ## Choix principaux
 
 Détail, alternatives écartées, démarche et mesures : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
@@ -97,7 +111,7 @@ Chaque `rapport.md` contient :
 4. **Constats par axe** : extrait du code, problème, correction applicable, référence (RGAA/WCAG, OWASP, RGESN).
 5. **Méthode et sobriété**, puis **Limites** : modèles, appels, tokens, coût et durée de chaque étape, et ce que l'audit n'a pas pu voir.
 
-`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire.
+`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire. `rapport.md` n'est qu'une vue de `rapport.json` : il se régénère sans appel au modèle avec `python3 -m auditeur.rapport rapports/<dépôt>/rapport.json`, en gardant les mêmes constats, métriques et date.
 
 ## Limites connues
 

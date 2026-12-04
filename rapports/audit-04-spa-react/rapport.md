@@ -111,7 +111,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `onClick={() => setVue("agenda")}>Agenda</div>`
 - **Problème** : Le menu de navigation est un div avec onClick : il n'est ni focusable ni activable au clavier, et n'a aucun rôle, donc les utilisateurs clavier et lecteur d'écran ne peuvent pas changer de vue.
-- **Correction** : <button type="button" className={vue === "agenda" ? "onglet actif" : "onglet"} aria-current={vue === "agenda" ? "page" : undefined} onClick={() => setVue("agenda")}>Agenda</button>
+- **Correction** : &lt;button type="button" className={vue === "agenda" ? "onglet actif" : "onglet"} aria-current={vue === "agenda" ? "page" : undefined} onClick={() =&gt; setVue("agenda")}&gt;Agenda&lt;/button&gt;
 - **Référence** : RGAA 4 7.1 / WCAG 2.1.1 Clavier
 
 ### 2. 🔴 [CRITIQUE] Onglet « Statistiques » en div cliquable, inaccessible au clavier
@@ -120,7 +120,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `onClick={() => setVue("stats")}>Statistiques</div>`
 - **Problème** : Le div avec onClick n'est ni focusable ni activable au clavier et n'expose aucun rôle : la vue statistiques est inaccessible sans souris.
-- **Correction** : <button type="button" className={vue === "stats" ? "onglet actif" : "onglet"} aria-current={vue === "stats" ? "page" : undefined} onClick={() => setVue("stats")}>Statistiques</button>
+- **Correction** : &lt;button type="button" className={vue === "stats" ? "onglet actif" : "onglet"} aria-current={vue === "stats" ? "page" : undefined} onClick={() =&gt; setVue("stats")}&gt;Statistiques&lt;/button&gt;
 - **Référence** : RGAA 4 7.1 / WCAG 2.1.1 Clavier
 
 ### 3. 🔴 [CRITIQUE] Onglet « Administration » en div cliquable, inaccessible au clavier
@@ -129,7 +129,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `onClick={() => setVue("admin")}>Administration</div>`
 - **Problème** : Le div avec onClick n'est ni focusable ni activable au clavier : l'espace d'administration, affiché aux administrateurs, ne peut pas être ouvert sans souris.
-- **Correction** : <button type="button" className={vue === "admin" ? "onglet actif" : "onglet"} aria-current={vue === "admin" ? "page" : undefined} onClick={() => setVue("admin")}>Administration</button>
+- **Correction** : &lt;button type="button" className={vue === "admin" ? "onglet actif" : "onglet"} aria-current={vue === "admin" ? "page" : undefined} onClick={() =&gt; setVue("admin")}&gt;Administration&lt;/button&gt;
 - **Référence** : RGAA 4 7.1 / WCAG 2.1.1 Clavier
 
 ### 4. 🔴 [CRITIQUE] Bouton d'ouverture du filtre en div non focusable ni utilisable au clavier
@@ -138,7 +138,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<div className="filtre-bouton" onClick={() => setOuvert(!ouvert)}>`
 - **Problème** : Le déclencheur du menu catégorie est un div avec onClick : il n'est ni focusable (pas de tabindex), ni activable au clavier (Entrée/Espace), il n'a aucun rôle et n'annonce pas son état (aria-expanded absent). Un utilisateur clavier ou lecteur d'écran ne peut donc ni ouvrir le filtre ni savoir qu'il s'agit d'un contrôle déployable.
-- **Correction** : <button type="button" className="filtre-bouton" aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)}>  (et fermer par </button> à la ligne 16)
+- **Correction** : &lt;button type="button" className="filtre-bouton" aria-expanded={ouvert} onClick={() =&gt; setOuvert(!ouvert)}&gt;  (et fermer par &lt;/button&gt; à la ligne 16)
 - **Référence** : RGAA 4 7.1.1 / WCAG 2.1.1 Clavier ; RGAA 4 7.1.2 / WCAG 4.1.2 Nom, rôle, valeur
 
 ### 5. 🔴 [CRITIQUE] Option « Toutes les catégories » non accessible au clavier
@@ -147,7 +147,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<div className="filtre-option" onClick={() => choisir(null)}>`
 - **Problème** : L'option de réinitialisation du filtre est un div cliquable sans tabindex, sans rôle et sans gestion des touches : il est impossible de revenir à « Toutes les catégories » sans souris.
-- **Correction** : <button type="button" className="filtre-option" onClick={() => choisir(null)}>Toutes les catégories</button>
+- **Correction** : &lt;button type="button" className="filtre-option" onClick={() =&gt; choisir(null)}&gt;Toutes les catégories&lt;/button&gt;
 - **Référence** : RGAA 4 7.1.1 / WCAG 2.1.1 Clavier
 
 ### 6. 🔴 [CRITIQUE] Options de catégorie en div cliquable non accessibles au clavier
@@ -156,7 +156,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<div key={c} className="filtre-option" onClick={() => choisir(c)}>{c}</div>`
 - **Problème** : Chaque catégorie de la liste est un div avec onClick, non focusable et sans rôle : aucune catégorie ne peut être choisie au clavier ni annoncée par un lecteur d'écran, ce qui rend le filtrage par catégorie inopérant pour ces utilisateurs.
-- **Correction** : <button key={c} type="button" className="filtre-option" onClick={() => choisir(c)}>{c}</button>
+- **Correction** : &lt;button key={c} type="button" className="filtre-option" onClick={() =&gt; choisir(c)}&gt;{c}&lt;/button&gt;
 - **Référence** : RGAA 4 7.1.1 / WCAG 2.1.1 Clavier ; RGAA 4 7.1.2 / WCAG 4.1.2 Nom, rôle, valeur
 
 ### 7. 🟠 [MAJEURE] Langue de la page non déclarée sur l'élément html
@@ -164,8 +164,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `index.html:2`
 
 - **Extrait** : `<html>`
-- **Problème** : L'élément <html> n'a pas d'attribut lang alors que la page est rédigée en français. Les lecteurs d'écran ne peuvent pas choisir la bonne synthèse vocale ni la prononciation, ce qui rend le contenu de l'agenda difficile à comprendre.
-- **Correction** : <html lang="fr">
+- **Problème** : L'élément &lt;html&gt; n'a pas d'attribut lang alors que la page est rédigée en français. Les lecteurs d'écran ne peuvent pas choisir la bonne synthèse vocale ni la prononciation, ce qui rend le contenu de l'agenda difficile à comprendre.
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 4 8.3 / WCAG 3.1.1 Langue de la page (niveau A)
 
 ### 8. 🟠 [MAJEURE] Logo de la Maison des associations sans attribut alt
@@ -174,7 +174,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<img src="/img/logo.svg" className="logo" />`
 - **Problème** : Le logo, qui identifie l'organisation, n'a pas d'attribut alt : le lecteur d'écran annonce le nom du fichier ou rien, et l'utilisateur ne sait pas quelle structure gère le site.
-- **Correction** : <img src="/img/logo.svg" className="logo" alt="Maison des associations de Villebrune" />
+- **Correction** : &lt;img src="/img/logo.svg" className="logo" alt="Maison des associations de Villebrune" /&gt;
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 9. 🟠 [MAJEURE] Vue statistiques sans titre de niveau 1
@@ -183,7 +183,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `{vue === "stats" && <Graphique />}`
 - **Problème** : Quand la vue statistiques est affichée, la page n'a aucun h1 : le seul titre est le h2 de src/components/Graphique.jsx:33, ce qui casse la structure de la page et la navigation par titres. La vue administration (ligne 48) a le même défaut via src/components/Administration.jsx:17.
-- **Correction** : <main className="container">{vue === "stats" && <><h1>Statistiques des associations</h1><Graphique /></>}
+- **Correction** : &lt;main className="container"&gt;{vue === "stats" &amp;&amp; &lt;&gt;&lt;h1&gt;Statistiques des associations&lt;/h1&gt;&lt;Graphique /&gt;&lt;/&gt;}
 - **Référence** : RGAA 4 9.1 / WCAG 1.3.1 Info et relations
 
 ### 10. 🟠 [MAJEURE] Bouton « remonter en haut » sans nom accessible
@@ -192,7 +192,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<BoutonIcone icone="fa-arrow-up" onClick={remonter} />`
 - **Problème** : Le bouton ne reçoit aucun libellé et ne contient qu'une icône : le lecteur d'écran annonce un bouton vide. Le composant src/components/BoutonIcone.jsx:3-4 ne fournit pas de nom par défaut.
-- **Correction** : <BoutonIcone icone="fa-arrow-up" libelle="Revenir en haut de la page" onClick={remonter} /> (et dans BoutonIcone, transmettre libelle à aria-label du bouton et mettre aria-hidden="true" sur l'icône)
+- **Correction** : &lt;BoutonIcone icone="fa-arrow-up" libelle="Revenir en haut de la page" onClick={remonter} /&gt; (et dans BoutonIcone, transmettre libelle à aria-label du bouton et mettre aria-hidden="true" sur l'icône)
 - **Référence** : RGAA 4 6.1 / WCAG 4.1.2 Nom, rôle, valeur
 
 ### 11. 🟠 [MAJEURE] Bandeau à défilement automatique sans contrôle de pause
@@ -219,7 +219,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `setErreur(true);`
 - **Problème** : L'échec de connexion ne modifie que la classe « champ invalide » (couleur) sans aucun message texte ni région annoncée : un utilisateur de lecteur d'écran ou daltonien n'apprend jamais que la connexion a échoué.
-- **Correction** : Ajouter sous le bouton, dans le formulaire : {erreur && <p role="alert">Adresse e-mail ou mot de passe incorrect.</p>}
+- **Correction** : Ajouter sous le bouton, dans le formulaire : {erreur &amp;&amp; &lt;p role="alert"&gt;Adresse e-mail ou mot de passe incorrect.&lt;/p&gt;}
 - **Référence** : RGAA 11.10 et 11.13 / WCAG 3.3.1 Identification des erreurs, 4.1.3 Messages d'état
 
 ### 14. 🟠 [MAJEURE] Champ e-mail sans étiquette (placeholder seul)
@@ -228,7 +228,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `      <input`
 - **Problème** : Le champ e-mail n'a qu'un placeholder, qui disparaît à la saisie et n'est pas une étiquette fiable : un lecteur d'écran l'annonce sans nom. Le formulaire de connexion est donc partiellement inutilisable pour les personnes aveugles ou malvoyantes.
-- **Correction** : <input type="email" aria-label="Adresse e-mail" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className={erreur ? "champ invalide" : "champ"} />  (ou un <label htmlFor> associé à un id)
+- **Correction** : &lt;input type="email" aria-label="Adresse e-mail" placeholder="E-mail" value={email} onChange={(e) =&gt; setEmail(e.target.value)} className={erreur ? "champ invalide" : "champ"} /&gt;  (ou un &lt;label htmlFor&gt; associé à un id)
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions
 
 ### 15. 🟠 [MAJEURE] Champ mot de passe sans étiquette (placeholder seul)
@@ -237,7 +237,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `      <input`
 - **Problème** : Le champ mot de passe n'a qu'un placeholder, sans nom accessible : un lecteur d'écran annonce seulement un champ de mot de passe sans indication de son rôle. Le champ disparaît visuellement dès la première frappe.
-- **Correction** : <input type="password" aria-label="Mot de passe" placeholder="Mot de passe" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} className={erreur ? "champ invalide" : "champ"} />
+- **Correction** : &lt;input type="password" aria-label="Mot de passe" placeholder="Mot de passe" value={motDePasse} onChange={(e) =&gt; setMotDePasse(e.target.value)} className={erreur ? "champ invalide" : "champ"} /&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions
 
 ### 16. 🟠 [MAJEURE] Graphique Chart.js sans alternative textuelle
@@ -246,7 +246,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<Bar data={donnees} />`
 - **Problème** : Le canvas Chart.js n'a ni nom accessible ni équivalent textuel : les valeurs de fréquentation par catégorie ne sont accessibles qu'à la vue, et un lecteur d'écran n'annonce rien d'utile sur ce bloc.
-- **Correction** : <div className="graphique" role="img" aria-label={"Participants par catégorie : " + stats.map((s) => s.categorie + " " + s.participants).join(", ")}>  (et conserver <Bar data={donnees} /> à l'intérieur)
+- **Correction** : &lt;div className="graphique" role="img" aria-label={"Participants par catégorie : " + stats.map((s) =&gt; s.categorie + " " + s.participants).join(", ")}&gt;  (et conserver &lt;Bar data={donnees} /&gt; à l'intérieur)
 - **Référence** : RGAA 4 1.1 / WCAG 2.2 1.1.1 Contenu non textuel
 
 ### 17. 🟠 [MAJEURE] Affiche d'événement sans attribut alt
@@ -255,7 +255,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<img src={evenement.affiche} className="affiche" />`
 - **Problème** : L'affiche est une image porteuse d'information (visuel de l'événement) sans alternative : un lecteur d'écran annonce le nom du fichier ou rien. Le titre n'est pas repris par l'image.
-- **Correction** : <img src={evenement.affiche} alt={"Affiche : " + evenement.titre} className="affiche" />
+- **Correction** : &lt;img src={evenement.affiche} alt={"Affiche : " + evenement.titre} className="affiche" /&gt;
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 18. 🟠 [MAJEURE] Titre d'événement en h3 sans h2 : saut de niveau
@@ -264,7 +264,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<h3>{evenement.titre}</h3>`
 - **Problème** : Le titre de chaque carte est un h3 alors que la page n'a qu'un h1 (src/App.jsx:42) : le niveau h2 est sauté, la hiérarchie des titres de l'agenda est cassée.
-- **Correction** : <h2>{evenement.titre}</h2>
+- **Correction** : &lt;h2&gt;{evenement.titre}&lt;/h2&gt;
 - **Référence** : RGAA 4 9.1 / WCAG 1.3.1 Information et relations
 
 ### 19. 🟠 [MAJEURE] Bouton favori sans nom accessible
@@ -273,7 +273,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<BoutonIcone`
 - **Problème** : Aucun libellé n'est transmis à BoutonIcone (src/components/BoutonIcone.jsx:3-4), qui rend un bouton ne contenant qu'une icône : le lecteur d'écran annonce un bouton sans nom.
-- **Correction** : <BoutonIcone libelle={favoris.includes(evenement.id) ? "Retirer des favoris" : "Ajouter aux favoris"} onClick={() => basculerFavori(evenement.id)} /> et dans BoutonIcone.jsx, rendre le bouton avec aria-label={libelle}
+- **Correction** : &lt;BoutonIcone libelle={favoris.includes(evenement.id) ? "Retirer des favoris" : "Ajouter aux favoris"} onClick={() =&gt; basculerFavori(evenement.id)} /&gt; et dans BoutonIcone.jsx, rendre le bouton avec aria-label={libelle}
 - **Référence** : RGAA 4 11.9 / WCAG 4.1.2 Nom, rôle, valeur
 
 ### 20. 🟠 [MAJEURE] Bouton favori bascule sans état aria-pressed
@@ -282,7 +282,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `icone={favoris.includes(evenement.id) ? "fa-solid fa-heart"`
 - **Problème** : Le statut favori n'est transmis que par l'icône cœur plein ou vide : un utilisateur de lecteur d'écran ne sait pas si l'événement est déjà en favori, l'état de la bascule n'est pas exposé.
-- **Correction** : Passer aria-pressed={favoris.includes(evenement.id)} à BoutonIcone (src/components/BoutonIcone.jsx:3-4) et le rendre sur le <button> : <BoutonIcone aria-pressed={favoris.includes(evenement.id)} ... />
+- **Correction** : Passer aria-pressed={favoris.includes(evenement.id)} à BoutonIcone (src/components/BoutonIcone.jsx:3-4) et le rendre sur le &lt;button&gt; : &lt;BoutonIcone aria-pressed={favoris.includes(evenement.id)} ... /&gt;
 - **Référence** : RGAA 4 11.9 / WCAG 4.1.2 Nom, rôle, valeur
 
 ### 21. 🟠 [MAJEURE] Indicateur de focus supprimé sur tous les éléments
@@ -319,7 +319,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Extrait** : `animation: pulsation 1.5s infinite;`
 - **Problème** : L'icône de bouton pulse en boucle sans fin et sans arrêt possible, et aucune règle `prefers-reduced-motion` ne la désactive : contenu en mouvement qui se lance seul et ne peut pas être stoppé.
 - **Correction** : .bouton-icone { /* animation supprimée */ }
-@media (prefers-reduced-motion: reduce) { .bouton-icone { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bouton-icone { animation: none; } }
 - **Référence** : RGAA 13.8 / WCAG 2.2.2 Pause, arrêt, masquage
 
 ### 25. 🟠 [MAJEURE] Texte du pied de page quasi illisible sur fond gris clair
@@ -336,8 +336,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `src/App.jsx:25`
 
 - **Extrait** : `<header className="entete">`
-- **Problème** : Aucun lien « Aller au contenu » n'est placé en tête de page : un utilisateur clavier doit parcourir l'en-tête et la navigation à chaque changement de page avant d'atteindre <main>.
-- **Correction** : <a className="evitement" href="#contenu">Aller au contenu principal</a> avant le header, et <main id="contenu" className="container"> à la ligne 39
+- **Problème** : Aucun lien « Aller au contenu » n'est placé en tête de page : un utilisateur clavier doit parcourir l'en-tête et la navigation à chaque changement de page avant d'atteindre &lt;main&gt;.
+- **Correction** : &lt;a className="evitement" href="#contenu"&gt;Aller au contenu principal&lt;/a&gt; avant le header, et &lt;main id="contenu" className="container"&gt; à la ligne 39
 - **Référence** : RGAA 4 12.7 / WCAG 2.4.1 Contournement de blocs
 
 
@@ -384,8 +384,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `src/components/ListeEvenements.jsx:34`
 
 - **Extrait** : `dangerouslySetInnerHTML={{ __html: evenement.description }}`
-- **Problème** : Le champ evenement.description, récupéré depuis GET /evenements (src/api.js:12 et src/components/ListeEvenements.jsx:12), est injecté tel quel dans le DOM via dangerouslySetInnerHTML sans aucun assainissement. Une description contenant une balise <img onerror> ou <script>-équivalent exécute du JavaScript dans le navigateur de chaque visiteur de l'agenda et de l'administrateur, ce qui permet de voler la session ou le jeton admin présent dans le bundle.
-- **Correction** : Afficher la description en texte : <div className="description">{evenement.description}</div> ; si le HTML enrichi est voulu, assainir avant l'injection : <div className="description" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(evenement.description) }} />
+- **Problème** : Le champ evenement.description, récupéré depuis GET /evenements (src/api.js:12 et src/components/ListeEvenements.jsx:12), est injecté tel quel dans le DOM via dangerouslySetInnerHTML sans aucun assainissement. Une description contenant une balise &lt;img onerror&gt; ou &lt;script&gt;-équivalent exécute du JavaScript dans le navigateur de chaque visiteur de l'agenda et de l'administrateur, ce qui permet de voler la session ou le jeton admin présent dans le bundle.
+- **Correction** : Afficher la description en texte : &lt;div className="description"&gt;{evenement.description}&lt;/div&gt; ; si le HTML enrichi est voulu, assainir avant l'injection : &lt;div className="description" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(evenement.description) }} /&gt;
 - **Référence** : OWASP A03:2021 Injection / OWASP XSS Prevention Cheat Sheet ; CWE-79
 
 ### 32. 🔴 [CRITIQUE] Jeton JWT administrateur codé en dur dans le code source
@@ -438,7 +438,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `package.json:13`
 
 - **Extrait** : `"axios": "0.21.1",`
-- **Problème** : La version figée 0.21.1 est touchée par GHSA-jr5f-v2jv-69x6 (SSRF et fuite d'identifiants via URL absolue, versions <0.30.0), GHSA-cph5-m8f7-6c5x (ReDoS, <0.21.2) et plusieurs avis de pollution de prototype et d'injection d'en-têtes (versions <=0.31.0). Comme le front envoie ses requêtes API via axios, un en-tête d'autorisation peut fuir vers une URL absolue non prévue.
+- **Problème** : La version figée 0.21.1 est touchée par GHSA-jr5f-v2jv-69x6 (SSRF et fuite d'identifiants via URL absolue, versions &lt;0.30.0), GHSA-cph5-m8f7-6c5x (ReDoS, &lt;0.21.2) et plusieurs avis de pollution de prototype et d'injection d'en-têtes (versions &lt;=0.31.0). Comme le front envoie ses requêtes API via axios, un en-tête d'autorisation peut fuir vers une URL absolue non prévue.
 - **Correction** : Remplacer "axios": "0.21.1" par une version non visée par GHSA-jr5f-v2jv-69x6 et GHSA-pmwg-cvhr-8vh7 (au-delà de 0.31.0), puis régénérer package-lock.json et relancer npm audit.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -447,7 +447,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `package.json:17`
 
 - **Extrait** : `"lodash": "4.17.20",`
-- **Problème** : La version 4.17.20 est touchée par GHSA-35jh-r3h4-6jhm (injection de commande, <4.17.21), GHSA-r5fr-rjxr-66jc (injection de code via _.template, <=4.17.23), ainsi que par deux avis modérés (ReDoS et pollution de prototype dans _.unset/_.omit).
+- **Problème** : La version 4.17.20 est touchée par GHSA-35jh-r3h4-6jhm (injection de commande, &lt;4.17.21), GHSA-r5fr-rjxr-66jc (injection de code via _.template, &lt;=4.17.23), ainsi que par deux avis modérés (ReDoS et pollution de prototype dans _.unset/_.omit).
 - **Correction** : Remplacer "lodash": "4.17.20" par une version supérieure à 4.17.23 (non visée par GHSA-r5fr-rjxr-66jc), puis régénérer package-lock.json.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -456,7 +456,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `package.json:18`
 
 - **Extrait** : `"moment": "2.29.1",`
-- **Problème** : La version 2.29.1 est touchée par GHSA-8hfj-j24r-96c4 (path traversal dans moment.locale, <2.29.2) et GHSA-wc69-rhjr-hc9g (complexité de regex, >=2.18.0 <2.29.4), ce qui expose le code appelant à une lecture de chemins arbitraires et à un déni de service.
+- **Problème** : La version 2.29.1 est touchée par GHSA-8hfj-j24r-96c4 (path traversal dans moment.locale, &lt;2.29.2) et GHSA-wc69-rhjr-hc9g (complexité de regex, &gt;=2.18.0 &lt;2.29.4), ce qui expose le code appelant à une lecture de chemins arbitraires et à un déni de service.
 - **Correction** : Remplacer "moment": "2.29.1" par "moment": "2.29.4", puis régénérer package-lock.json.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -474,7 +474,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `src/App.jsx:30`
 
 - **Extrait** : `{utilisateur && utilisateur.role === "admin" && (`
-- **Problème** : Le rôle est lu depuis localStorage (src/App.jsx:16, alimenté par src/components/Connexion.jsx:13-14) et sert seul à afficher l'onglet Administration puis à rendre <Administration /> (src/App.jsx:48). Un utilisateur peut modifier localStorage pour se donner role « admin » et afficher l'interface d'administration, la garde étant entièrement côté navigateur.
+- **Problème** : Le rôle est lu depuis localStorage (src/App.jsx:16, alimenté par src/components/Connexion.jsx:13-14) et sert seul à afficher l'onglet Administration puis à rendre &lt;Administration /&gt; (src/App.jsx:48). Un utilisateur peut modifier localStorage pour se donner role « admin » et afficher l'interface d'administration, la garde étant entièrement côté navigateur.
 - **Correction** : Ne pas dériver le rôle du stockage local : récupérer le profil auprès de l'API avec le jeton (par exemple GET /v1/auth/moi) et n'afficher l'onglet qu'à partir de cette réponse, par exemple `{utilisateur?.role === "admin" && (` après `setUtilisateur(profilRenvoyeParApi)`. L'API doit en plus contrôler le rôle sur chaque route d'administration.
 - **Référence** : OWASP A01:2021 Broken Access Control / OWASP ASVS V4.1 (contrôle d'accès appliqué côté serveur)
 
@@ -547,7 +547,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `uses: actions/checkout@v3`
 - **Problème** : actions/checkout@v3 et actions/setup-node@v3 (ligne 17) pointent vers un tag mutable : une modification de ce tag par le mainteneur de l'action change le code exécuté avec les secrets de déploiement.
-- **Correction** : Épingler par SHA complet, par exemple « uses: actions/checkout@<sha-complet-v3-ou-plus-récent> # v3 », et faire de même pour setup-node.
+- **Correction** : Épingler par SHA complet, par exemple « uses: actions/checkout@&lt;sha-complet-v3-ou-plus-récent&gt; # v3 », et faire de même pour setup-node.
 - **Référence** : OWASP CI/CD Top 10 CICD-SEC-3 Dependency Chain Abuse / SLSA
 
 ### 50. 🟡 [MINEURE] Node 18 utilisé en CI alors que le runtime est en fin de vie
@@ -574,7 +574,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<meta charset="UTF-8" />`
 - **Problème** : index.html ne déclare aucune Content-Security-Policy, alors que la page charge des scripts de quatre domaines tiers (googletagmanager, hotjar, facebook) et sert un espace d'administration. Sans CSP, une injection de script éventuelle n'est pas bornée à des sources connues.
-- **Correction** : Ajouter dans <head> une balise <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.hotjar.example https://connect.facebook.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' http://api.maison-assos.example" /> (ou la configurer en en-tête HTTP côté hébergement).
+- **Correction** : Ajouter dans &lt;head&gt; une balise &lt;meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.hotjar.example https://connect.facebook.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' http://api.maison-assos.example" /&gt; (ou la configurer en en-tête HTTP côté hébergement).
 - **Référence** : OWASP A05:2021 Security Misconfiguration / OWASP Cheat Sheet HTTP Headers (CSP)
 
 
@@ -586,8 +586,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `useEffect(() => {`
 - **Problème** : L'effet n'a pas de tableau de dépendances, donc il s'exécute après chaque rendu. Or chaque réponse appelle setEvenements avec un nouveau tableau (ligne 12), ce qui provoque un nouveau rendu, puis un nouvel appel : la liste est requêtée en boucle sans fin tant que le composant est monté.
-- **Correction** : useEffect(() => {
-    api.get("/evenements").then((reponse) => setEvenements(reponse.data));
+- **Correction** : useEffect(() =&gt; {
+  api.get("/evenements").then((reponse) =&gt; setEvenements(reponse.data));
   }, []);
 - **Référence** : RGESN / CNUMR BP : limiter les requêtes réseau au nécessaire
 
@@ -632,8 +632,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `index.html:8`
 
 - **Extrait** : `<script src="https://www.googletagmanager.com/gtag/js`
-- **Problème** : Le script gtag.js est chargé de façon synchrone dans <head> : le parseur HTML attend son téléchargement avant d'afficher l'agenda, sur toutes les pages de la SPA. Ce traceur tiers ralentit donc le premier affichage pour chaque visiteur.
-- **Correction** : <script async src="https://www.googletagmanager.com/gtag/js?id=G-4KD82LQZ1M"></script> (ou le retirer du head si les statistiques de visite ne sont pas exploitées)
+- **Problème** : Le script gtag.js est chargé de façon synchrone dans &lt;head&gt; : le parseur HTML attend son téléchargement avant d'afficher l'agenda, sur toutes les pages de la SPA. Ce traceur tiers ralentit donc le premier affichage pour chaque visiteur.
+- **Correction** : &lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-4KD82LQZ1M"&gt;&lt;/script&gt; (ou le retirer du head si les statistiques de visite ne sont pas exploitées)
 - **Référence** : RGESN / CNUMR BP : scripts tiers et ressources bloquantes
 
 ### 59. 🟠 [MAJEURE] Script Hotjar bloquant dans le head, sans async ni defer
@@ -641,8 +641,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `index.html:9`
 
 - **Extrait** : `<script src="https://static.hotjar.example/c/hotjar-3812044.js`
-- **Problème** : Hotjar est chargé de façon synchrone dans <head> sur toutes les pages : le rendu est retardé par un outil tiers d'enregistrement de sessions, et il s'exécute pour chaque visite de l'agenda et de l'espace d'administration.
-- **Correction** : <script defer src="https://static.hotjar.example/c/hotjar-3812044.js?sv=6"></script>, ou ne charger Hotjar que sur les pages où il est exploité
+- **Problème** : Hotjar est chargé de façon synchrone dans &lt;head&gt; sur toutes les pages : le rendu est retardé par un outil tiers d'enregistrement de sessions, et il s'exécute pour chaque visite de l'agenda et de l'espace d'administration.
+- **Correction** : &lt;script defer src="https://static.hotjar.example/c/hotjar-3812044.js?sv=6"&gt;&lt;/script&gt;, ou ne charger Hotjar que sur les pages où il est exploité
 - **Référence** : RGESN / CNUMR BP : scripts tiers et ressources bloquantes
 
 ### 60. 🟠 [MAJEURE] Pixel Facebook bloquant dans le head, en troisième traceur tiers
@@ -650,8 +650,8 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 - **Emplacement** : `index.html:10`
 
 - **Extrait** : `<script src="https://connect.facebook.net/fr_FR/fbevents.js"></script>`
-- **Problème** : Le SDK fbevents.js est chargé de façon synchrone dans <head>, en plus de Google Analytics et Hotjar : trois traceurs tiers bloquent le premier rendu de chaque page, et le pixel Facebook s'ajoute à un outil d'analyse déjà présent.
-- **Correction** : <script defer src="https://connect.facebook.net/fr_FR/fbevents.js"></script>, ou supprimer le pixel s'il n'alimente aucune campagne
+- **Problème** : Le SDK fbevents.js est chargé de façon synchrone dans &lt;head&gt;, en plus de Google Analytics et Hotjar : trois traceurs tiers bloquent le premier rendu de chaque page, et le pixel Facebook s'ajoute à un outil d'analyse déjà présent.
+- **Correction** : &lt;script defer src="https://connect.facebook.net/fr_FR/fbevents.js"&gt;&lt;/script&gt;, ou supprimer le pixel s'il n'alimente aucune campagne
 - **Référence** : RGESN / CNUMR BP : scripts tiers superflus et ressources bloquantes
 
 ### 61. 🟠 [MAJEURE] jQuery embarqué pour un seul usage dans une application React
@@ -714,7 +714,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `{IMAGES.map((image, i) => (`
 - **Problème** : Les trois images sont rendues dans le DOM sans loading="lazy" et seule l'une d'elles est visible à la fois, mais le navigateur télécharge les trois fichiers (environ 10,7 Mo au total, cités dans l'inventaire des assets : /img/bandeau-1.png à /img/bandeau-3.png, lignes 4 à 6) à chaque chargement de la page qui affiche le bandeau.
-- **Correction** : Ne rendre que l'image courante : {(() => { const image = IMAGES[courant]; return <img key={image.src} src={image.src} className="visible" />; })()} ; à défaut, ajouter loading={i === courant ? "eager" : "lazy"} sur la balise img de la ligne 20.
+- **Correction** : Ne rendre que l'image courante : {(() =&gt; { const image = IMAGES[courant]; return &lt;img key={image.src} src={image.src} className="visible" /&gt;; })()} ; à défaut, ajouter loading={i === courant ? "eager" : "lazy"} sur la balise img de la ligne 20.
 - **Référence** : RGESN / CNUMR BP (médias : chargement différé des images hors écran)
 
 ### 68. 🟠 [MAJEURE] Polling de la fréquentation toutes les 5 secondes, même onglet masqué
@@ -732,7 +732,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `import _ from "lodash";`
 - **Problème** : Seules _.filter, _.orderBy et _.xor sont utilisées dans ce fichier, mais la bibliothèque complète est chargée dans le bundle de la page agenda.
-- **Correction** : Remplacer par des méthodes natives : const visibles = evenements.filter((e) => !categorie || e.categorie === categorie).sort((a, b) => a.date.localeCompare(b.date)); et basculerFavori : setFavoris(favoris.includes(id) ? favoris.filter((f) => f !== id) : [...favoris, id]);
+- **Correction** : Remplacer par des méthodes natives : const visibles = evenements.filter((e) =&gt; !categorie || e.categorie === categorie).sort((a, b) =&gt; a.date.localeCompare(b.date)); et basculerFavori : setFavoris(favoris.includes(id) ? favoris.filter((f) =&gt; f !== id) : [...favoris, id]);
 - **Référence** : RGESN / CNUMR BP : dépendances JavaScript légères
 
 ### 70. 🟡 [MINEURE] Build et déploiement relancés à chaque commit de chaque pull request
@@ -777,7 +777,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins`
 - **Problème** : La feuille Google Fonts demande Poppins en neuf graisses (100 à 900), Merriweather en quatre et Caveat, depuis une feuille externe bloquant le rendu de la page. Chaque graisse supplémentaire ajoute des octets téléchargés et des requêtes inutiles pour tous les visiteurs, y compris sur les pages qui n'en utilisent pas.
-- **Correction** : Ne demander que les graisses réellement utilisées, par exemple : <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&family=Caveat&display=swap" />
+- **Correction** : Ne demander que les graisses réellement utilisées, par exemple : &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;family=Merriweather:wght@400;700&amp;family=Caveat&amp;display=swap" /&gt;
 - **Référence** : RGESN / CNUMR BP : limiter les polices web et leurs graisses au strict nécessaire
 
 ### 75. 🟡 [MINEURE] Espace d'administration importé statiquement alors qu'il n'est rendu que dans une vue
@@ -804,7 +804,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - **Extrait** : `<article key={index} className="carte-evenement">`
 - **Problème** : La liste visible change selon la catégorie et l'ordre de date ; avec key={index}, React réutilise à tort les nœuds DOM des cartes et refait des rendus inutiles.
-- **Correction** : <article key={evenement.id} className="carte-evenement">
+- **Correction** : &lt;article key={evenement.id} className="carte-evenement"&gt;
 - **Référence** : RGESN / CNUMR BP : limiter les rendus inutiles
 
 ### 78. 🟡 [MINEURE] Feuille Bootstrap complète importée sur tout le site
