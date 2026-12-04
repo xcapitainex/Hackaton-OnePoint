@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le sujet · Hackathon Epitech × onepoint</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le sujet du hackathon : construire un agent ou un workflow agentique qui audite un dépôt de code sur trois axes (accessibilité, sécurité, green IT) et commiter ses résultats dans un dépôt GitHub.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="band">
+  <div class="wrap head-row">
+    <a class="brand" href="./">
+      Hackathon Epitech × onepoint
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul class="nav">
+        <li><a href="./">Accueil</a></li>
+        <li><a href="sujet.html" aria-current="page">Le sujet</a></li>
+        <li><a href="prise-en-main.html">Prise en main</a></li>
+        <li><a href="ressources.html">Ressources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Le sujet</p>
+      <h1>Tu clones un repo. Tes agents <span class="hl">mènent l'enquête</span>.</h1>
+      <p class="lead">Du code écrit vite, comme il en existe partout : des images sans alternative, un secret qui traîne, des mégaoctets inutiles. Ton équipe construit l'agent, ou le workflow agentique, qui les trouve.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Ta mission</h2>
+      <p>Construire un agent ou un workflow agentique dont l'objectif est de <strong>générer un rapport d'audit</strong> d'un dépôt de code. Un ou plusieurs agents pilotent un modèle de langage (via le harness) pour explorer le dépôt, repérer les mauvaises pratiques et écrire ce rapport. Une fois lancés, l'agent ou les agents travaillent seuls : ce sont eux qui lisent les fichiers, pas vous.</p>
+      <ol class="cards">
+        <li class="card"><span class="card-n">a</span><h3>Explorer</h3><p>Les agents parcourent le dépôt : arborescence, pages, scripts, dépendances, configuration.</p></li>
+        <li class="card"><span class="card-n">b</span><h3>Détecter</h3><p>Ils repèrent des problèmes concrets sur les trois axes, avec le fichier et la ligne quand c'est possible.</p></li>
+        <li class="card"><span class="card-n">c</span><h3>Rapporter</h3><p>Ils génèrent le rapport : chaque mauvaise pratique repérée, classée par axe, avec une sévérité (critique, majeure, mineure) et une piste de correction.</p></li>
+      </ol>
+      <h3 class="depots-titre" id="depots">Les dépôts à auditer</h3>
+      <p>Ton agent doit fonctionner sur n'importe quel dépôt : teste-le aussi sur tes propres projets. Ceux-ci ont été préparés pour la journée, avec du code réaliste et de vrais problèmes sur les trois axes. <strong>Vous n'avez pas à tous les utiliser.</strong></p>
+      <ul class="badges-legende">
+        <li><span class="badge badge-evalue">Évalué</span> rapport à livrer : le jury évalue les rapports générés sur ces deux dépôts</li>
+      </ul>
+      <ol class="cards depots">
+        <li class="card depot">
+          <p class="depot-tete"><span class="card-n">00</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-00-echauffement" rel="noopener">Une boulangerie en 3 fichiers</a></h3>
+          <p>Une page web minuscule : de quoi obtenir un premier rapport en quelques minutes et régler ton agent.</p>
+          <p class="depot-meta"><code>audit-00-echauffement</code> · HTML, CSS, JS · ≈ 2 k tokens</p>
+        </li>
+        <li class="card depot">
+          <p class="depot-tete"><span class="card-n">01</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-01-vitrine" rel="noopener">Le site d'un club de sport</a></h3>
+          <p>Cinq pages, du jQuery et une configuration nginx. Il y a beaucoup à dire côté accessibilité.</p>
+          <p class="depot-meta"><code>audit-01-vitrine</code> · HTML, CSS, jQuery, nginx · ≈ 8 k tokens</p>
+        </li>
+        <li class="card depot">
+          <p class="depot-tete"><span class="card-n">02</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-02-api-node" rel="noopener">Une API de réservation de salles</a></h3>
+          <p>Un back-end sans interface : le terrain de jeu de la sécurité côté serveur et des requêtes coûteuses.</p>
+          <p class="depot-meta"><code>audit-02-api-node</code> · Node.js, Express, SQLite, Docker · ≈ 5 k tokens</p>
+        </li>
+        <li class="card depot">
+          <p class="depot-tete"><span class="card-n">04</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-04-spa-react" rel="noopener">Un agenda d'associations</a></h3>
+          <p>Une application React avec sa CI et un dossier dist/ commité. Trop gros pour être lu d'un bloc : à ton agent de trier.</p>
+          <p class="depot-meta"><code>audit-04-spa-react</code> · React, Vite, GitHub Actions · ≈ 5 k tokens + du code généré</p>
+        </li>
+        <li class="card depot depot-evalue">
+          <p class="depot-tete"><span class="card-n">05</span><span class="badge badge-evalue">Évalué</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-05-piscine" rel="noopener">Le site d'une piscine municipale</a></h3>
+          <p>Un front statique et une petite API. <strong>Livrable :</strong> le rapport généré par votre agent sur ce dépôt, commité dans votre dépôt GitHub.</p>
+          <p class="depot-meta"><code>audit-05-piscine</code> · Node.js, Express · ≈ 5 k tokens</p>
+        </li>
+        <li class="card depot depot-evalue">
+          <p class="depot-tete"><span class="card-n">★</span><span class="badge badge-evalue">Évalué</span></p>
+          <h3><a href="https://github.com/RoxaneGall/audit-finale" rel="noopener">Une plateforme de covoiturage de campus</a></h3>
+          <p>Le dépôt de référence du jour. <strong>Livrable :</strong> le rapport généré par votre agent sur ce dépôt, commité dans votre dépôt GitHub. C'est lui que le jury lit en premier.</p>
+          <p class="depot-meta"><code>audit-finale</code> · Node.js, Express, EJS · ≈ 4 k tokens</p>
+        </li>
+      </ol>
+      <p>Clone-les, lance ton agent dessus, commite ses rapports dans ton dépôt. Commence par <code>audit-00</code>, garde du temps pour les deux dépôts évalués.</p>
+      <p>Le rapport est votre livrable principal : au format de votre choix, commité dans votre dépôt GitHub. Il peut indiquer une sévérité pour chaque mauvaise pratique repérée, pour distinguer l'urgent du cosmétique.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <h2>Les trois axes</h2>
+      <ol class="cards">
+        <li class="card">
+          <span class="card-n">01</span>
+          <h3>Accessibilité</h3>
+          <p>Pistes pour tes agents :</p>
+          <ul>
+            <li>images sans attribut <code>alt</code></li>
+            <li>champs de formulaire sans label</li>
+            <li>hiérarchie de titres incohérente</li>
+            <li>contrastes insuffisants</li>
+            <li>éléments inutilisables au clavier</li>
+          </ul>
+        </li>
+        <li class="card">
+          <span class="card-n">02</span>
+          <h3>Sécurité</h3>
+          <p>Pistes pour tes agents :</p>
+          <ul>
+            <li>secrets et clés d'API commités</li>
+            <li>dépendances vulnérables ou abandonnées</li>
+            <li>entrées utilisateur non validées</li>
+            <li>injections (SQL, commandes, XSS)</li>
+            <li>configurations trop permissives</li>
+          </ul>
+        </li>
+        <li class="card">
+          <span class="card-n">03</span>
+          <h3>Green IT</h3>
+          <p>Pistes pour tes agents :</p>
+          <ul>
+            <li>images et assets trop lourds</li>
+            <li>dépendances obèses pour trois fonctions</li>
+            <li>requêtes réseau inutiles ou répétées</li>
+            <li>boucles et traitements coûteux</li>
+            <li>polices et scripts tiers superflus</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Ce que vous livrez</h2>
+      <p>Coche au fur et à mesure : <span class="count" aria-live="polite" data-checklist-count>0 / 3</span></p>
+      <ul class="checklist" data-checklist>
+        <li><label><input type="checkbox"> <span>Le code de votre agent ou de votre workflow agentique, dans un dépôt GitHub</span></label></li>
+        <li><label><input type="checkbox"> <span>Le rapport généré par vos agents sur <code>audit-finale</code>, commité dans ce même dépôt</span></label></li>
+        <li><label><input type="checkbox"> <span>Le rapport généré par vos agents sur <code>audit-05-piscine</code>, commité dans ce même dépôt</span></label></li>
+      </ul>
+      <p>Le code <strong>et</strong> les deux rapports sont obligatoires ; les rapports sur les autres dépôts sont facultatifs. Pas de démo ni de présentation : le jury évalue votre dépôt tel qu'il est au dernier commit avant 17h00.</p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap recompense">
+      <div class="recompense-texte">
+        <h2>L'évaluation</h2>
+        <p>Les critères d'évaluation sont présentés au briefing, le jour J. Le jury évalue le dernier commit de votre dépôt : le code de vos agents et les résultats qu'ils ont produits sur les trois axes.</p>
+        <p>À 17h30, on annonce les gagnants et on remet le trophée et les médailles.</p>
+      </div>
+      <figure class="podium">
+        <img class="podium-trophee" src="assets/trophee-verre.webp" width="360" height="639" loading="lazy" decoding="async"
+             alt="Trophée en verre gravé aux logos Epitech et onepoint, portant l'inscription « 1er Place HACKATON »">
+        <img class="podium-medaille" src="assets/medaille-verre.webp" width="360" height="650" loading="lazy" decoding="async"
+             alt="Médaille argentée rectangulaire sur un ruban blanc, gravée du motif du hackathon">
+        <figcaption>Le trophée et les médailles du hackathon</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Conseils de terrain</h2>
+      <ol class="cards">
+        <li class="card"><span class="card-n">01</span><h3>Commence petit</h3><p>Un axe, un dépôt minuscule, un rapport de trois lignes. Tu élargiras ensuite.</p></li>
+        <li class="card"><span class="card-n">02</span><h3>Teste tôt, teste souvent</h3><p>Un agent qui tourne à 11h vaut mieux qu'un agent parfait à 16h.</p></li>
+        <li class="card"><span class="card-n">03</span><h3>Petit modèle, petites tâches</h3><p>Sur la stack locale, qwen3.5:4b est un petit modèle : il se perd dans les consignes longues. Donne-lui une seule tâche courte à la fois (un fichier, un axe) et laisse ton code ou ton workflow enchaîner les étapes.</p></li>
+        <li class="card"><span class="card-n">04</span><h3>Surveille la mémoire</h3><p><code>ollama ps</code> te dit ce que le modèle consomme. Si la machine rame, ferme le reste : le modèle aime avoir la piste pour lui.</p></li>
+      </ol>
+      <p class="cta-row"><a class="btn" href="prise-en-main.html">Préparer ta machine →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap foot-row">
+    <p>Hackathon Epitech × onepoint · vendredi 4 décembre · 29 rue des Sablons, Paris</p>
+    <p class="foot-brand">onepoint.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
