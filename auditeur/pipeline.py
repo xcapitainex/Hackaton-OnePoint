@@ -313,6 +313,7 @@ class Auditeur:
     def __init__(self, racine: Path, nom: str, client: ClientClaude, config: Config, journal=print):
         self.racine, self.nom, self.client, self.cfg, self.log = racine, nom, client, config, journal
         self.faits_secrets: list[str] = []
+        self.rejetes: list[tuple[Constat, dict]] = []
 
     # -- étape 2 ----------------------------------------------------------------------------
     def cartographier(self, res: Resultat) -> None:
@@ -465,7 +466,30 @@ class Auditeur:
             else:
                 res.ecartes.append({"fichier": c.fichier, "ligne": c.ligne, "axe": c.axe, "titre": c.titre,
                                     "raison": d["raison"], "doublon_de": d.get("doublon_de")})
+                self.rejetes.append((c, d))
         return gardes
+
+    _REJET_FORT = re.compile(r"(?i)piège|paramétr|échapp|n'existe pas|introuvable|inexact|faux|erron|correct|hors sujet|doublon")
+
+    def _aucun_axe_vide(self, res: Resultat) -> None:
+        """Filet de sécurité : un axe qui n'a plus aucun constat après la vérification récupère jusqu'à
+        3 candidats écartés pour faible impact (jamais ceux écartés comme piège, erreur ou doublon),
+        en sévérité mineure, avec la raison de l'écart dans le champ `verification`."""
+        for axe in AXES:
+            if any(c.axe == axe for c in res.constats):
+                continue
+            repris = [(c, d) for c, d in self.rejetes if c.axe == axe and d.get("doublon_de") is None
+                      and not self._REJET_FORT.search(d.get("raison", ""))][:3]
+            if not repris:
+                res.erreurs.append(f"axe {axe} : aucun constat retenu")
+                continue
+            for c, d in repris:
+                c.severite = "mineure"
+                c.verification = f"impact faible selon le vérificateur : {d['raison']}"
+                res.constats.append(c)
+                res.ecartes = [e for e in res.ecartes if not (e["fichier"] == c.fichier and e["ligne"] == c.ligne
+                                                             and e["axe"] == axe and e["titre"] == c.titre)]
+            self.log(f"      axe {axe} vide après vérification : {len(repris)} constat(s) de faible impact repris en mineure")
 
     # -- enchaînement -----------------------------------------------------------------------
     def executer(self) -> Resultat:
@@ -542,6 +566,7 @@ class Auditeur:
                         res.constats.extend(cs)
         else:
             res.constats = bruts
+        self._aucun_axe_vide(res)
         nb = len(res.constats)
         res.constats, res.fusions = fusionner_doublons(res.constats, res.fichiers, self.deps)
         if nb != len(res.constats):
