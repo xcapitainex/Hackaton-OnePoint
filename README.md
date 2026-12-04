@@ -4,44 +4,13 @@ Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026)
 
 > **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`).
 
-Choix techniques, alternatives écartées et démarche de mise au point : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md).
-
-## Démarrage rapide
-
-Prérequis : Python ≥ 3.10, git, [Claude Code](https://claude.com/claude-code) installé et connecté (`claude` dans le PATH). Facultatifs : Pillow (dimensions des images), Node.js/npm (vulnérabilités des dépendances via `npm audit`).
-
-```bash
-./auditer.sh https://github.com/RoxaneGall/audit-00-echauffement
-```
-
-Le dépôt est cloné dans `work/depots/` (ignoré par git), le rapport écrit dans `rapports/<nom-du-dépôt>/` :
-
-- `rapport.md` : rapport lisible (synthèse, index `fichier:ligne`, constats par axe, bilan de sobriété) ;
-- `rapport.json` : mêmes constats en JSON, plus les constats écartés, la carte du dépôt, l'inventaire et les métriques.
-
-Options utiles (`./auditer.sh --help`) :
-
-```bash
-./auditer.sh ../mon-projet --modele-detection sonnet   # chemin local, modèle plus fort
-./auditer.sh <url> --sans-cache                         # run « propre » (métriques réelles)
-./auditer.sh <url> --sans-verification --sans-cartographe  # run minimal, le plus sobre
-./auditer.sh <url> --sans-npm-audit                        # sans accès au registre npm
-```
-
-Les 6 dépôts du sujet en une commande (les deux dépôts évalués d'abord, un bilan à la fin) :
-
-```bash
-./auditer-tout.sh --sans-cache                                          # tous les dépôts
-DEPOTS="audit-finale audit-05-piscine" ./auditer-tout.sh --sans-cache   # seulement les dépôts évalués
-```
-
-Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur le même dépôt avec les mêmes prompts ne coûte rien. **Pour un rendu, toujours utiliser `--sans-cache`.**
+Choix techniques, alternatives écartées et démarche de mise au point : [`docs/choix-et-demarche.md`](docs/choix-et-demarche.md). Installation et lancement : [en fin de page](#installation-et-lancement).
 
 ## Résultats et sobriété
 
 Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run par dépôt, aucun appel servi par le cache, aucune retouche) :
 
-| Dépôt | Accessibilité | Sécurité | Green IT | Total | Écartés par le vérificateur | Appels au modèle | Tokens (entrée / sortie) | Coût estimé | Durée |
+| Dépôt | Accessibilité | Sécurité | Green IT | Total | Rejetés à la vérification | Appels au modèle | Tokens (entrée / sortie) | Coût estimé | Durée |
 |---|---|---|---|---|---|---|---|---|---|
 | [audit-finale](rapports/audit-finale/rapport.md) | 17 | 26 | 13 | 56 | 9 | 45 | 397 k / 114 k | 0,33 $ | 187 s |
 | [audit-05-piscine](rapports/audit-05-piscine/rapport.md) | 3 | 7 | 4 | 14 | 3 | 38 | 346 k / 54 k | 0,16 $ | 115 s |
@@ -50,6 +19,7 @@ Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run p
 | [audit-02-api-node](rapports/audit-02-api-node/rapport.md) | 9 | 47 | 14 | 70 | 15 | 48 | 423 k / 122 k | 0,39 $ | 188 s |
 | [audit-04-spa-react](rapports/audit-04-spa-react/rapport.md) | 26 | 26 | 31 | 83 | 8 | 68 | 587 k / 130 k | 0,43 $ | 214 s |
 
+- **Rejetés à la vérification** : constats proposés par la détection, puis rejetés par le vérificateur après relecture du code, parce que c'était un faux positif, un piège (code correct qui a l'air fautif) ou un doublon. Ils n'apparaissent pas dans `rapport.md` ; `rapport.json` les liste avec la raison du rejet (`ecartes_par_le_verificateur`).
 - **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix principaux »).
 - **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
 - **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
@@ -127,7 +97,7 @@ Chaque `rapport.md` contient :
 4. **Constats par axe** : extrait du code, problème, correction applicable, référence (RGAA/WCAG, OWASP, RGESN).
 5. **Méthode et sobriété**, puis **Limites** : modèles, appels, tokens, coût et durée de chaque étape, et ce que l'audit n'a pas pu voir.
 
-`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **écartés** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire.
+`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire.
 
 ## Limites connues
 
@@ -137,3 +107,39 @@ Chaque `rapport.md` contient :
 - Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe : un défaut qui n'apparaît qu'en croisant deux fichiers (menu masqué par une media query du CSS sur une page HTML sans bouton, carte initialisée dans un conteneur masqué) peut être manqué.
 - Contrastes : calculés seulement quand les deux couleurs sont lisibles dans le même fichier ; un texte posé sur une image ou une vidéo n'est pas mesurable.
 - **Variabilité.** Deux runs sur le même dépôt ne donnent pas exactement les mêmes constats (quelques constats mineurs apparaissent ou disparaissent). Les rapports publiés viennent tous d'un seul run `--sans-cache`, sans sélection.
+
+## Installation et lancement
+
+<details>
+<summary>Prérequis, commande unique, options</summary>
+
+Prérequis : Python ≥ 3.10, git, [Claude Code](https://claude.com/claude-code) installé et connecté (`claude` dans le PATH). Facultatifs : Pillow (dimensions des images), Node.js/npm (vulnérabilités des dépendances via `npm audit`).
+
+```bash
+./auditer.sh https://github.com/RoxaneGall/audit-00-echauffement
+```
+
+Le dépôt est cloné dans `work/depots/` (ignoré par git), le rapport écrit dans `rapports/<nom-du-dépôt>/` :
+
+- `rapport.md` : rapport lisible (synthèse, index `fichier:ligne`, constats par axe, bilan de sobriété) ;
+- `rapport.json` : mêmes constats en JSON, plus les constats rejetés à la vérification, la carte du dépôt, l'inventaire et les métriques.
+
+Options utiles (`./auditer.sh --help`) :
+
+```bash
+./auditer.sh ../mon-projet --modele-detection sonnet   # chemin local, modèle plus fort
+./auditer.sh <url> --sans-cache                         # run « propre » (métriques réelles)
+./auditer.sh <url> --sans-verification --sans-cartographe  # run minimal, le plus sobre
+./auditer.sh <url> --sans-npm-audit                        # sans accès au registre npm
+```
+
+Les 6 dépôts du sujet en une commande (`audit-finale` et `audit-05-piscine` d’abord, un bilan à la fin) :
+
+```bash
+./auditer-tout.sh --sans-cache                                          # tous les dépôts
+DEPOTS="audit-finale audit-05-piscine" ./auditer-tout.sh --sans-cache   # seulement ces deux dépôts
+```
+
+Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur le même dépôt avec les mêmes prompts ne coûte rien. **Pour un rendu, toujours utiliser `--sans-cache`.**
+
+</details>
