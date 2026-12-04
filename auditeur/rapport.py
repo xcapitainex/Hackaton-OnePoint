@@ -8,12 +8,17 @@ import json
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from .indices import masquer
 from .vulnerabilites import resume as resume_dependances
 from .inventaire import en_dict, taille_lisible
 from .pipeline import AXES, LIBELLES, SEVERITES, Config, Resultat
+
+def _maintenant() -> datetime:
+    return datetime.now(ZoneInfo("Europe/Paris"))
+
 
 ICONES = {"critique": "🔴", "majeure": "🟠", "mineure": "🟡"}
 
@@ -23,7 +28,7 @@ def ecrire(res: Resultat, sortie: Path, cfg: Config, stats: dict, meta: dict) ->
     # Masquage final de tout le texte produit : aucun secret du dépôt audité ne doit être recommité ici.
     (sortie / "rapport.md").write_text(masquer(markdown(res, cfg, stats, meta)), encoding="utf-8")
     (sortie / "rapport.json").write_text(json.dumps(_masquer_tout({
-        "depot": res.depot, **meta, "genere_le": datetime.now().isoformat(timespec="seconds"),
+        "depot": res.depot, **meta, "genere_le": _maintenant().isoformat(timespec="seconds"),
         "configuration": asdict(cfg), "sobriete": stats | {"duree_totale_s": res.duree_s},
         "constats": [asdict(c) for c in res.constats], "ecartes_par_le_verificateur": res.ecartes,
         "doublons_fusionnes": res.fusions, "dependances_npm_audit": res.dependances,
@@ -60,7 +65,7 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
     compte = Counter((c.axe, c.severite) for c in res.constats)
     L = [f"# Rapport d'audit : `{res.depot}`", "",
          f"Dépôt audité : {meta.get('source', res.depot)} · commit `{meta.get('commit', '?')}` · "
-         f"généré le {datetime.now():%d/%m/%Y %H:%M} par le workflow agentique de ce dépôt, sans retouche manuelle.", ""]
+         f"généré le {_maintenant():%d/%m/%Y %H:%M} (heure de Paris) par le workflow agentique de ce dépôt, sans retouche manuelle.", ""]
     if res.carte.get("resume"):
         L += ["## L'application en bref", "", res.carte["resume"], ""]
     L += ["## Synthèse", "", "| Axe | 🔴 Critique | 🟠 Majeure | 🟡 Mineure | Total |", "|---|---|---|---|---|"]
