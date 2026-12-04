@@ -147,15 +147,11 @@ L'estimation ne compte que la génération des tokens de sortie, comme EcoLogits
 
 **Ce qu'on a essayé.** Forcer une revue point par point de la checklist fait passer `audit-finale` de 48 à 50 défauts retrouvés, mais fait signaler 2 pièges sur `audit-05-piscine` et coûte 27 % de plus. On a gardé la version précise ([essai documenté](docs/choix-et-demarche.md#2-démarche--comment-les-prompts-ont-été-mis-au-point)). Le nombre de constats ne dit pas la qualité d'un audit : un constat de plus qui tombe sur un piège retire de la valeur au rapport.
 
-## Pour aller plus loin
+**Ce qu'on ferait ensuite.**
 
-L'agent audite aujourd'hui un dépôt entier, à la demande. Il est fait pour aller plus loin :
-
-- **Sur chaque pull request.** On n'audite que les fichiers modifiés, pour quelques centimes et en moins d'une minute. Le SARIF place chaque constat en annotation sur la ligne concernée de la revue de code, et seuls les critiques bloquent la fusion. *Le cache par fichier et le SARIF existent déjà, le mode différentiel est à écrire.*
-- **Le gros modèle là où est le risque.** Le cartographe sait déjà quels fichiers sont côté serveur. Un second passage par Sonnet sur ces seuls fichiers (authentification, routes, SQL) viserait les défauts que l'agent rate aujourd'hui, sans payer le gros modèle partout.
-- **Les faits qui relient les fichiers.** Le code fournirait au modèle les requêtes SQL avec le schéma, et les éléments masqués par la CSS avec le JavaScript qui les initialise. Un premier essai a retrouvé l'index manquant sur les deux dépôts.
-- **Les règles de la maison.** Les checklists sont du Markdown : une équipe y ajoute sa charte d'accessibilité ou sa politique de dépendances, sans toucher au code. Chaque faux positif signalé devient une règle, relue et mesurée comme du code.
-- **Du constat à la correction.** Chaque constat porte déjà sa correction en une ligne. Pour les corrections sûres (`lang`, `alt`, `label`, `defer`), l'agent ouvrirait une pull request, et un humain la validerait.
+- Donner au modèle les faits qui relient les fichiers, calculés par le code : requêtes SQL du dépôt fournies avec le schéma, sélecteurs CSS masqués fournis au JavaScript qui les utilise. Un premier essai a retrouvé l'index manquant sur les deux dépôts.
+- Faire un second passage ciblé, par Sonnet, sur les seuls fichiers serveur.
+- Mesurer chaque changement sur plusieurs runs plutôt qu'un seul, pour séparer le vrai progrès de la variabilité.
 
 ## Choix et alternatives écartées
 
