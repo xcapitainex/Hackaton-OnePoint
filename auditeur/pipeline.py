@@ -164,7 +164,8 @@ def _ancrer(c: Constat, lignes: list[str]) -> None:
 # -- fusion des doublons inter-fichiers (déterministe) ------------------------------------------
 # Le vérificateur travaille fichier par fichier : il ne peut pas voir qu'une image lourde signalée
 # sur `img/logo.png` (tâche structure) et sur `index.html:13` (tâche index.html × green IT) est
-# un seul et même défaut. Ce regroupement-là est fait ici, par le code, avant la vérification.
+# un seul et même défaut. Ce regroupement-là est fait ici, par le code, après la vérification
+# (avant, seuls les poids et dimensions mesurés des images sont rattachés aux constats).
 
 NATURES_ASSET = {"image", "svg", "police", "media"}
 EXT_ASSET = EXT_IMAGES | EXT_POLICES | EXT_MEDIAS | {".svg"}
@@ -471,9 +472,16 @@ class Auditeur:
         self.carte_pistes = res.carte.get("pistes", [])
         self.roles = {_relatif(r["chemin"]): r["role"] for r in res.carte.get("roles", [])}
 
-        taches = [(f, axe, d, fn) for f in lus if self.roles.get(f.chemin) != "mort"
-                  for axe in axes_pour(f, self.roles.get(f.chemin, "front" if f.nature == "script" and not re.search(r"(server|routes?|api|db|middleware|jobs?|src/utils)", f.chemin) else "back"))
-                  for d, fn in tranches(f.lignes)]
+        # Un fichier « mort » (jamais chargé) n'a pas de défaut d'exécution, mais il reste versionné :
+        # il passe seulement à l'axe sécurité (secrets, données sensibles commités). Le fait qu'il soit
+        # mort est signalé par la tâche structure (green IT).
+        def axes_de(f: Fichier) -> tuple[str, ...]:
+            role = self.roles.get(f.chemin)
+            defaut = "front" if f.nature == "script" and not re.search(r"(server|routes?|api|db|middleware|jobs?|src/utils)", f.chemin) else "back"
+            axes = axes_pour(f, defaut if role in (None, "mort") else role)
+            return tuple(a for a in axes if a == "securite") if role == "mort" else axes
+
+        taches = [(f, axe, d, fn) for f in lus for axe in axes_de(f) for d, fn in tranches(f.lignes)]
         self.log(f"[3/5] détection : {len(taches)} tâches (fichier × axe) + structure, {self.cfg.paralleles} en parallèle")
         bruts: list[Constat] = []
         with ThreadPoolExecutor(self.cfg.paralleles) as pool:
@@ -483,7 +491,6 @@ class Auditeur:
                     bruts.extend(fu.result())
                 except ErreurLLM as e:
                     res.erreurs.append(str(e))
-        # Les fichiers « morts » restent signalés comme tels par le cartographe.
         self.log(f"      {len(bruts)} constats candidats")
         # Chaque constat est vérifié dans son propre fichier ; la fusion des doublons inter-fichiers vient
         # après, sur les constats gardés : un constat écarté ne peut pas emporter avec lui un vrai défaut.
