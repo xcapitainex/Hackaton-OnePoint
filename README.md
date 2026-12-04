@@ -37,6 +37,24 @@ DEPOTS="audit-finale audit-05-piscine" ./auditer-tout.sh --sans-cache   # seulem
 
 Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur le même dépôt avec les mêmes prompts ne coûte rien. **Pour un rendu, toujours utiliser `--sans-cache`.**
 
+## Résultats et sobriété
+
+Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run par dépôt, aucun appel servi par le cache, aucune retouche) :
+
+| Dépôt | Accessibilité | Sécurité | Green IT | Total | Écartés par le vérificateur | Appels au modèle | Tokens (entrée / sortie) | Coût estimé | Durée |
+|---|---|---|---|---|---|---|---|---|---|
+| [audit-finale](rapports/audit-finale/rapport.md) | 17 | 26 | 13 | 56 | 9 | 45 | 397 k / 114 k | 0,33 $ | 187 s |
+| [audit-05-piscine](rapports/audit-05-piscine/rapport.md) | 3 | 7 | 4 | 14 | 3 | 38 | 346 k / 54 k | 0,16 $ | 115 s |
+| [audit-00-echauffement](rapports/audit-00-echauffement/rapport.md) | 10 | 3 | 7 | 20 | 0 | 15 | 137 k / 39 k | 0,11 $ | 69 s |
+| [audit-01-vitrine](rapports/audit-01-vitrine/rapport.md) | 37 | 35 | 23 | 95 | 7 | 51 | 493 k / 153 k | 0,47 $ | 225 s |
+| [audit-02-api-node](rapports/audit-02-api-node/rapport.md) | 9 | 47 | 14 | 70 | 15 | 48 | 423 k / 122 k | 0,39 $ | 188 s |
+| [audit-04-spa-react](rapports/audit-04-spa-react/rapport.md) | 26 | 26 | 31 | 83 | 8 | 68 | 587 k / 130 k | 0,43 $ | 214 s |
+
+- **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Pourquoi ces choix »).
+- **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
+- **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
+- Le rappel mesuré contre nos corrigés internes (voir « Comment les prompts ont été mis au point ») est de l'ordre de 85 à 100 % selon le dépôt, sans constat posé sur un piège identifié.
+
 ## Architecture
 
 ```
@@ -158,9 +176,9 @@ Une règle n'est ajoutée que si elle est générale : pas de nom de fichier ni 
 
 ## Feuille de route pour l'équipe
 
-- [ ] Itérer sur `audit-01-vitrine` (accessibilité), `audit-02-api-node` (sécurité serveur), `audit-04-spa-react` (`dist/` et gros volumes).
+- [x] Itérer sur `audit-01-vitrine`, `audit-02-api-node`, `audit-04-spa-react` (corrigés internes + audit externe comparé).
 - [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
 - [x] Ajouter `npm audit --package-lock-only` pour les dépendances vulnérables.
 - [x] Évaluer `--modele-detection sonnet` contre haiku : haiku gardé par défaut (voir « Haiku ou Sonnet pour la détection ? »).
 - [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).
-- [ ] **Avant 16h30** : `./auditer.sh https://github.com/RoxaneGall/audit-finale --sans-cache` et `./auditer.sh https://github.com/RoxaneGall/audit-05-piscine --sans-cache`, puis commit et push.
+- [x] Rapports de rendu des 6 dépôts (`./auditer-tout.sh --sans-cache`), commités dans `rapports/`.
