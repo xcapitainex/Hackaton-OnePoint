@@ -44,7 +44,7 @@ Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run p
 - **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix et alternatives écartées »).
 - **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
 - **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
-- **Contrôle des résultats** : chaque dépôt a aussi été audité par un modèle plus gros, en lecture exhaustive et indépendamment de l'agent, et chaque désaccord a été tranché en relisant le code. L'agent retrouve de 82 à 100 % des défauts de ce corrigé selon le dépôt, sans constat posé sur un piège identifié ([démarche et chiffres](docs/choix-et-demarche.md)).
+- **Contrôle des résultats** : chaque dépôt a aussi été audité par un modèle plus gros, en lecture exhaustive et indépendamment de l'agent, et chaque désaccord a été tranché en relisant le code. L'agent retrouve de 82 à 100 % des défauts de ce corrigé selon le dépôt, sans constat posé sur un piège identifié ([démarche et chiffres](docs/choix-et-demarche.md)). À titre de comparaison, un audit du même dépôt `audit-05-piscine` demandé à un autre modèle (GPT) donnait 34 constats, dont 20 faux : des pièges, ou des bugs fonctionnels hors des trois axes.
 
 ## Architecture
 
@@ -168,7 +168,7 @@ Un prototype applique l'agent à une pull request, pour ne juger que ce qu'elle 
 | Précision | **Vérificateur** : un appel par fichier, qui relit le code et rejette pièges et doublons | Publier la détection brute | Il écarte de 0 à 15 constats par dépôt. |
 | Modèles | **Haiku** pour le volume, **Sonnet** pour la vérification seulement | Sonnet partout ; un modèle plus gros | Haiku trouve autant pour 2,7 fois moins cher (voir [Pourquoi un modèle léger](#pourquoi-un-modèle-léger)). |
 | Couverture | **Aucun axe vide** : jusqu'à 3 candidats écartés pour *faible impact* sont repris en mineure si un axe se vide | Accepter un axe vide | Le filet ne reprend jamais un constat écarté comme piège, erreur ou doublon. |
-| Hygiène | **Secrets masqués partout**, même recopiés par un agent dans une phrase | Masquer seulement les motifs connus | Les valeurs vues dans le dépôt audité sont retenues puis effacées de tous les rapports. |
+| Hygiène | **Secrets masqués partout**, même recopiés par un agent dans une phrase | Masquer seulement les motifs connus | Les valeurs vues dans le dépôt audité sont retenues puis effacées de tous les rapports. Ce dépôt passe gitleaks sur tout son historique sans aucune fuite. |
 | Généralité | **Règles génériques uniquement** dans les prompts | Ajuster les prompts aux dépôts d'essai | L'agent doit valoir sur un dépôt inconnu. |
 | Sorties | **Markdown, JSON et SARIF** produits depuis les mêmes données | Un seul format | Un humain lit le Markdown, un script le JSON, GitHub et les éditeurs le SARIF. |
 
@@ -228,6 +228,14 @@ Chaque `rapport.md` contient :
 <summary>Prérequis, commande unique, options</summary>
 
 Prérequis : Python ≥ 3.10, git, [Claude Code](https://claude.com/claude-code) installé et connecté (`claude` dans le PATH). Facultatifs : Pillow (dimensions des images), Node.js/npm (vulnérabilités des dépendances via `npm audit`).
+
+Installer Claude Code (macOS, Linux, WSL), puis se connecter une fois en lançant `claude` :
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Sous Windows, on peut l'installer en PowerShell avec `irm https://claude.ai/install.ps1 | iex`, puis lancer l'agent sans bash : `python -m auditeur <url>`.
 
 ```bash
 ./auditer.sh https://github.com/RoxaneGall/audit-00-echauffement
