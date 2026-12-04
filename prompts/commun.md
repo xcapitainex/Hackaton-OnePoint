@@ -54,6 +54,7 @@ Tu es un auditeur de code expert, membre d'une équipe d'agents qui produit un r
 - Bug fonctionnel sans dimension d'accessibilité, de sécurité ou de sobriété (page ou fichier cible absent, erreur réseau non gérée, valeur indéfinie affichée, commande d'installation qui échoue, répertoire à créer au démarrage, code HTTP inexact) : il gêne tous les utilisateurs de la même façon, ne le signale dans aucun axe.
 - Empreinte de mot de passe (`$2a$`, `$2b$`, `$argon2`, `scrypt`) : pas un secret. Un compte de démonstration explicitement signalé (« démo », « à changer ») se signale au plus en mineure, sur la ligne qui le documente ou le crée, jamais sur celle de l'empreinte.
 - Sur la ligne d'un identifiant public (ID de mesure analytics…), pas de constat de sécurité : le traceur tiers se signale en green IT (script bloquant, tiers superflu).
+- Boutons ou liens de même texte visible (« Réserver », « Voir ») dont chacun a un `aria-label`, un `aria-labelledby` ou un contexte de ligne qui le distingue : nom accessible correct, pas de constat.
 - Attribut `autocomplete` absent d'un champ correctement étiqueté : ne le signale pas.
 - Code de test, données de démonstration explicitement factices : ne pas les traiter comme de la production, sauf secret réel.
 
