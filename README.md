@@ -23,7 +23,7 @@ Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run p
 - **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Choix principaux »).
 - **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
 - **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
-- Le rappel mesuré contre nos corrigés internes ([démarche](docs/choix-et-demarche.md)) est de l'ordre de 85 à 100 % selon le dépôt, sans constat posé sur un piège identifié.
+- **Contrôle des résultats** : chaque dépôt a aussi été audité par un modèle plus gros, en lecture exhaustive et indépendamment de l'agent, et chaque désaccord a été tranché en relisant le code. L'agent retrouve de 82 à 100 % des défauts de ce corrigé selon le dépôt, sans constat posé sur un piège identifié ([démarche et chiffres](docs/choix-et-demarche.md)).
 
 ## Architecture
 
