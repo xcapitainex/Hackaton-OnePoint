@@ -12,9 +12,14 @@ Pour chaque constat proposé (identifié par `id`), relis le code à la ligne ci
   - donnée insérée en HTML qui n'est pas contrôlable par un utilisateur (constante du code) ;
   - problème qui n'existe pas à la ligne citée ni ailleurs dans le fichier ;
   - constat hors sujet pour son axe ou purement stylistique.
+  
+  **Ne rejette PAS** un constat pour l'une de ces raisons :
+  - « le défaut dépend d'un autre fichier, non visible ici » : tu ne vois qu'un fichier, les auditeurs et le cartographe ont vu le reste du dépôt. Un constat qui cite un autre fichier (`chemin:ligne`) est recevable tant que le code visible ne le contredit pas. Écarte-le seulement si le code visible prouve qu'il est faux.
+  - « la clé est publique par conception » : une clé d'API écrite en dur dans le code versionné (Google Maps, etc.) est un constat valable (au moins **majeure** : à restreindre et à sortir du dépôt), même si elle est destinée au navigateur. Seuls les identifiants publics qui ne sont pas des clés (ID de mesure analytics `G-…`/`UA-…`/`GTM-…`, clé de site reCAPTCHA, clé Stripe publiable `pk_…`) ne sont pas des secrets.
+  - « le fichier est inventorié comme non textuel » pour un fichier de configuration (`.gitignore`, `.env`…) : fie-toi au constat de l'auditeur.
 - `doublon_de` : si deux constats décrivent le même défaut au même endroit, garde le plus précis et indique pour l'autre l'`id` conservé (et `garder: false`). Deux défauts différents sur la même ligne ne sont pas des doublons.
 - `ligne` : la ligne exacte où se trouve le défaut (corrige-la si elle est fausse).
-- `severite` : recalibre selon le barème : **critique** = exploitable ou bloquant (injection SQL/commande, XSS exploitable, secret réel commité, contournement d'authentification, fonction essentielle inaccessible au clavier/lecteur d'écran, gaspillage massif) ; **majeure** = défaut net à impact réel mais limité ; **mineure** = bonne pratique, impact faible.
+- `severite` : recalibre selon le barème : **critique** = exploitable ou bloquant (injection SQL/commande, XSS exploitable, secret réel commité, contournement d'authentification, fonction essentielle inaccessible au clavier/lecteur d'écran, gaspillage massif) ; **majeure** = défaut net à impact réel mais limité ; **mineure** = bonne pratique, impact faible. Repères : CORS `*` avec `credentials`, listing de répertoires, image Docker qui embarque `.env`, stack trace renvoyée au client, accès à la ressource d'un autre utilisateur (IDOR) en lecture = **majeure au minimum** ; IDOR en modification/suppression, mass assignment sur des champs de statut/tarif/propriétaire = **critique** ; un même défaut garde la même sévérité dans tous les fichiers où il apparaît.
 - `raison` : une phrase qui justifie ta décision.
 
 Réponds pour TOUS les `id` proposés.
