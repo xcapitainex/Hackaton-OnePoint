@@ -1,0 +1,796 @@
+{
+  "depot": "audit-05-piscine",
+  "source": "https://github.com/RoxaneGall/audit-05-piscine",
+  "commit": "27b258a",
+  "genere_le": "2026-12-04T11:41:20+01:00",
+  "configuration": {
+    "modele_detection": "haiku",
+    "modele_verification": "sonnet",
+    "modele_cartographe": "haiku",
+    "verification": true,
+    "cartographe": true,
+    "paralleles": 6,
+    "npm_audit": true
+  },
+  "sobriete": {
+    "appels_modele": 38,
+    "appels_servis_par_cache": 0,
+    "echecs": 0,
+    "tokens_entree": 346405,
+    "tokens_sortie": 53907,
+    "cout_estime_usd": 0.1647,
+    "duree_cumulee_api_s": 266.0,
+    "par_etape": {
+      "cartographe": {
+        "appels": 1,
+        "tokens_entree": 19555,
+        "tokens_sortie": 13193,
+        "cout_usd": 0.0083,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-securite": {
+        "appels": 13,
+        "tokens_entree": 124802,
+        "tokens_sortie": 17522,
+        "cout_usd": 0.016,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-green-it": {
+        "appels": 12,
+        "tokens_entree": 111241,
+        "tokens_sortie": 9486,
+        "cout_usd": 0.0112,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-accessibilite": {
+        "appels": 4,
+        "tokens_entree": 38236,
+        "tokens_sortie": 6890,
+        "cout_usd": 0.0061,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "structure": {
+        "appels": 1,
+        "tokens_entree": 9182,
+        "tokens_sortie": 3717,
+        "cout_usd": 0.0025,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verification": {
+        "appels": 7,
+        "tokens_entree": 43389,
+        "tokens_sortie": 3099,
+        "cout_usd": 0.1205,
+        "modele": [
+          "sonnet"
+        ],
+        "modele_servi": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "duree_totale_s": 115.2
+  },
+  "constats": [
+    {
+      "axe": "accessibilite",
+      "fichier": "public/css/style.css",
+      "ligne": 20,
+      "extrait": "outline: 3px solid #f2a900;",
+      "titre": "Indicateur de focus de contraste insuffisant sur fond blanc",
+      "probleme": "La couleur d'indicateur #f2a900 contraste à environ 2,0:1 avec le fond blanc de body (variable --fond), donc sous le seuil de 3:1 exigé pour un indicateur de focus. Sur les boutons de créneaux, dessinés sur ce fond blanc, le focus clavier est peu visible.",
+      "severite": "majeure",
+      "correction": "outline: 3px solid #9a6700; (contraste d'environ 4,9:1 sur blanc) et, pour l'en-tête bleu, ajouter : .entete :focus-visible { outline-color: #fff; } (contraste d'environ 8,7:1 sur --bleu)",
+      "reference": "RGAA 10.7 / WCAG 2.2 1.4.11 Contraste non textuel, WCAG 2.4.7 Focus visible",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le contour #f2a900 a un contraste d'environ 2,0:1 avec le fond blanc, sous les 3:1 exigés pour un indicateur de focus (WCAG 1.4.11). Cette règle globale :focus-visible s'applique à tous les éléments interactifs sur fond blanc, donc l'impact est net.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "public/index.html",
+      "ligne": 68,
+      "extrait": "<img src=\"img/plan.svg\" width=\"480\" height=\"300\">",
+      "titre": "Plan d'accès sans attribut alt",
+      "probleme": "Le plan est une image porteuse d'information (localisation de la piscine) mais n'a aucun attribut alt : les lecteurs d'écran annoncent un nom de fichier ou rien, et l'utilisateur n'a pas d'équivalent textuel du plan hors de la phrase de la ligne 67, qui ne décrit ni le cheminement ni le repère visuel.",
+      "severite": "majeure",
+      "correction": "<img src=\"img/plan.svg\" alt=\"Plan d'accès : piscine au 12 avenue des Tilleuls, arrêt de bus « Piscine » des lignes 21 et 64\" width=\"480\" height=\"300\">",
+      "reference": "RGAA 4 1.1 / WCAG 2.2 1.1.1 Contenu non textuel",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "L'image du plan d'accès à la ligne 68 n'a pas d'attribut alt. Elle porte de l'information, et le texte voisin ne décrit pas le plan (WCAG 1.1.1).",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "public/js/app.js",
+      "ligne": 50,
+      "extrait": "document.getElementById(\"texte-affluence\").textContent =",
+      "titre": "Message de résultat de réservation écrasé par le rafraîchissement automatique de l'affluence",
+      "probleme": "Le message « Créneau réservé. » est écrit dans #texte-affluence, zone que chargerAffluence réécrit à chaque appel (public/js/app.js:11, et toutes les 60 secondes via public/js/app.js:58). Le résultat peut donc disparaître aussitôt, et un lecteur d'écran ne l'annonce pas de façon fiable.",
+      "severite": "mineure",
+      "correction": "Écrire le résultat dans un élément de statut dédié, distinct de l'affluence, par exemple un `<p role=\"status\">` placé au-dessus de la liste, que chargerAffluence ne réécrit jamais : `statutReservation.textContent = reponse.ok ? \"Créneau réservé.\" : \"Ce créneau n'est plus disponible.\";`",
+      "reference": "RGAA 7.5 / WCAG 4.1.3 Messages d'état",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le résultat de réservation est écrit dans la zone d'affluence (aria-live) que le polling réécrit toutes les 60 s, d'où un message pouvant être écrasé et annoncé de façon peu fiable ; défaut réel de faible impact.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 18,
+      "extrait": "\"compression\": \"1.7.5\",",
+      "titre": "Middleware compression vulnérable à un déni de service (fuite mémoire)",
+      "probleme": "La version 1.7.5 de compression est touchée par GHSA-vc2v-76pw-4v95 (versions antérieures à 1.8.2) : une fermeture prématurée de la réponse provoque une fuite mémoire exploitable en déni de service. Le paquet est aussi tiré par on-headers, dont la version résolue est vulnérable.",
+      "severite": "majeure",
+      "correction": "\"compression\": \"1.8.2\", puis npm install pour mettre à jour package-lock.json et relancer npm audit",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components / GHSA-vc2v-76pw-4v95",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "compression@1.7.5 est touchée par GHSA-vc2v-76pw-4v95 (fuite mémoire, déni de service), avis confirmé par les faits d'audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 19,
+      "extrait": "\"express\": \"",
+      "titre": "Express résolu avec des dépendances transitives vulnérables et sans lockfile",
+      "probleme": "express@4.21.2 installe, via body-parser, qs et path-to-regexp, des versions présentant des avis de sécurité connus (déni de service et ReDoS sur le traitement des requêtes). Comme le dépôt n'a pas de lockfile, chaque installation peut résoudre ces transitives différemment, et express est utilisé dans src/server.js:1, src/routes/auth.js:1 et src/routes/creneaux.js:1.",
+      "severite": "majeure",
+      "correction": "Mettre à jour express vers la dernière version 4.x (npm install express@^4.21.2 --save puis npm audit fix) et committer le fichier package-lock.json pour figer les versions transitives.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "structure",
+      "ancrage": "exact",
+      "verification": "express@4.21.2 tire body-parser, path-to-regexp et qs vulnérables, et le dépôt n'a pas de lockfile, ce que confirment les faits d'audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "scripts/initialiser.js",
+      "ligne": 7,
+      "extrait": "CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY",
+      "titre": "Table reservations sans contrainte d'unicité ni clé étrangère",
+      "probleme": "Rien en base n'empêche un même nageur de réserver deux fois le même créneau, ni de référencer un créneau ou un nageur inexistant, car creneau_id et nageur_id sont de simples INTEGER sans UNIQUE ni REFERENCES. Les contrôles éventuels dans la couche applicative ne suffisent pas à garantir l'intégrité des réservations.",
+      "severite": "majeure",
+      "correction": "CREATE TABLE IF NOT EXISTS reservations (id INTEGER PRIMARY KEY, creneau_id INTEGER NOT NULL REFERENCES creneaux(id), nageur_id INTEGER NOT NULL REFERENCES nageurs(id), UNIQUE (creneau_id, nageur_id)); puis, pour une base existante : CREATE UNIQUE INDEX IF NOT EXISTS idx_reservations_unique ON reservations(creneau_id, nageur_id);",
+      "reference": "OWASP A04:2021 Insecure Design (logique métier et intégrité des données)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "La table reservations n'a ni UNIQUE(creneau_id, nageur_id) ni REFERENCES, et le code visible le confirme : rien en base n'empêche les doublons ni les références orphelines.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/creneaux.js",
+      "ligne": 30,
+      "extrait": "db.prepare(\"INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)\")",
+      "titre": "Un même nageur peut réserver plusieurs fois le même créneau",
+      "probleme": "La transaction `reserver` décrémente places_restantes puis insère une réservation sans vérifier qu'une réservation existe déjà pour ce couple créneau/nageur. Un utilisateur authentifié peut donc répéter la requête POST /:id/reservation et consommer toutes les places d'un créneau à lui seul.",
+      "severite": "majeure",
+      "correction": "Dans la transaction, avant l'UPDATE (ligne 27) : `if (db.prepare(\"SELECT 1 FROM reservations WHERE creneau_id = ? AND nageur_id = ?\").get(creneauId, nageurId)) return false;` et, côté schéma, une contrainte `UNIQUE(creneau_id, nageur_id)` sur la table reservations.",
+      "reference": "OWASP A04:2021 Insecure Design / Logique métier et intégrité des données",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Aucun contrôle de doublon (ni UNIQUE en base, ni vérification) : un même nageur peut répéter la réservation et épuiser les places d'un créneau.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 18,
+      "extrait": "nageur && (await bcrypt.compare(motDePasse, nageur.mot_de_passe))",
+      "titre": "Énumération des comptes par temps de réponse à la connexion",
+      "probleme": "Lorsque l'e-mail n'existe pas, `nageur &&` court-circuite `bcrypt.compare`, donc la réponse 401 arrive sans le coût du hachage. Le message est identique, mais un attaquant peut déduire l'existence d'un compte en mesurant le délai, limité seulement par le limiteur de 10 requêtes par 15 minutes (ligne 8).",
+      "severite": "mineure",
+      "correction": "Comparer systématiquement avec un hachage factice quand le compte est absent : définir `const hachageFictif = bcrypt.hashSync(\"factice\", 10);` en tête de module, puis remplacer la ligne 18 par `const valide = (await bcrypt.compare(motDePasse, nageur ? nageur.mot_de_passe : hach…[masqué])) && Boolean(nageur);`",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP Authentication Cheat Sheet (messages et délais uniformes)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le court-circuit `nageur &&` évite bcrypt.compare pour un e-mail inconnu, d'où une différence de temps réelle qui permet l'énumération des comptes. Le limiteur réduit l'exploitation mais ne la supprime pas, d'où une gravité mineure.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 20,
+      "extrait": "jwt.sign({ id: nageur.id }, process.env.JWT_SECRET",
+      "titre": "Jeton de session valable 30 jours sans possibilité de révocation",
+      "probleme": "Le JWT émis à la ligne 20 reste valide 30 jours et ce fichier ne prévoit ni déconnexion ni liste de révocation : un jeton volé (il est conservé côté client en sessionStorage selon app.js) reste utilisable pendant un mois, même après un changement de mot de passe.",
+      "severite": "mineure",
+      "correction": "Réduire la durée de vie à la ligne 20 (`expiresIn: \"1h\"`) et prévoir un renouvellement, ou stocker côté serveur un état révocable lié à `nageur.id` vérifié à chaque requête authentifiée.",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP JSON Web Token for Java Cheat Sheet (expiration et révocation)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le JWT expire après 30 jours (expiresIn: \"30d\") et le code visible n'offre aucune révocation, c'est donc une mauvaise pratique réelle. Le jeton est signé et émis dans ce fichier, donc le défaut est visible ici. L'impact reste limité, d'où mineure.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/creneaux.js",
+      "ligne": 27,
+      "extrait": "UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ?",
+      "titre": "Réservation possible sur un créneau déjà passé",
+      "probleme": "L'UPDATE de la réservation ne contrôle pas que le créneau est à venir, alors que la liste GET (ligne 13, `debut >= datetime('now')`) ne l'affiche que pour les créneaux futurs. Un client qui connaît l'id d'un créneau passé peut y enregistrer une réservation et décrémenter ses places.",
+      "severite": "mineure",
+      "correction": "Ajouter la condition dans la clause WHERE : `UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0 AND debut >= datetime('now')`.",
+      "reference": "OWASP A04:2021 Insecure Design / Logique métier : action sur une ressource passée",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "L'UPDATE ne vérifie pas que le créneau est à venir, contrairement à la liste GET : on peut réserver un créneau passé.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "public/js/app.js",
+      "ligne": 58,
+      "extrait": "setInterval(chargerAffluence, 60 * 1000);",
+      "titre": "Polling de l'affluence maintenu même onglet masqué",
+      "probleme": "La minuterie relance une requête GET /api/creneaux/affluence toutes les 60 s sans test de visibilité, donc aussi lorsque l'onglet est masqué. Dans l'état du dépôt, aucun code ne met à jour affluence.presents : chaque requête renvoie la même valeur, ce qui ajoute du trafic réseau et des réveils de processeur inutiles.",
+      "severite": "majeure",
+      "correction": "let minuterie = setInterval(chargerAffluence, 60 * 1000); document.addEventListener(\"visibilitychange\", function () { if (document.hidden) { clearInterval(minuterie); } else { chargerAffluence(); minuterie = setInterval(chargerAffluence, 60 * 1000); } });",
+      "reference": "RGESN / CNUMR : limiter les requêtes réseau inutiles (polling)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "setInterval relance une requête toutes les 60 s sans test de visibilité de l'onglet ; le barème impose majeure au minimum pour un polling sans arrêt quand l'onglet est masqué.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/creneaux.js",
+      "ligne": 12,
+      "extrait": "const creneaux = db",
+      "titre": "Liste des créneaux recompilée à chaque requête",
+      "probleme": "La route de liste appelle db.prepare à chaque requête GET / ; la requête ne varie que par la colonne de tri (trois valeurs possibles dans TRI), donc elle pourrait être compilée une seule fois par colonne.",
+      "severite": "mineure",
+      "correction": "Au niveau du module, construire une fois les instructions par colonne : const REQUETES_LISTE = Object.fromEntries(Object.values(TRI).map(c => [c, db.prepare(`SELECT id, bassin, debut, fin, places_restantes FROM creneaux WHERE debut >= datetime('now') ORDER BY ${c} LIMIT ? OFFSET ?`)])); puis dans la route : const creneaux = REQUETES_LISTE[colonne].all(PAR_PAGE, page * PAR_PAGE);",
+      "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "La requête de liste est recompilée à chaque GET alors qu'il n'y a que trois variantes possibles (colonnes de TRI) qu'on pourrait préparer une fois.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/creneaux.js",
+      "ligne": 21,
+      "extrait": "const { presents, capacite } = db.prepare(\"SELECT presents, capacite FROM affluence WHERE id = 1\").get();",
+      "titre": "Requête d'affluence recompilée à chaque appel de la route",
+      "probleme": "Le gestionnaire de /affluence appelle db.prepare sur une requête constante à chaque requête HTTP, donc SQLite recompile l'instruction à chaque appel au lieu de la préparer une fois au chargement du module.",
+      "severite": "mineure",
+      "correction": "Au niveau du module, avant la route : const stmtAffluence = db.prepare(\"SELECT presents, capacite FROM affluence WHERE id = 1\"); puis dans la route : const { presents, capacite } = stmtAffluence.get();",
+      "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Requête constante préparée à chaque appel de la route au lieu d'une fois au chargement : recompilation inutile.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/creneaux.js",
+      "ligne": 27,
+      "extrait": "const maj = db.prepare(\"UPDATE creneaux SET places_restantes",
+      "titre": "Instructions de réservation recompilées à chaque réservation",
+      "probleme": "La fonction transactionnelle reserver prépare à chaque exécution les deux requêtes UPDATE (ligne 27) et INSERT (ligne 30), alors que leur texte est constant ; chaque réservation paie donc deux compilations SQL inutiles.",
+      "severite": "mineure",
+      "correction": "Hors de la transaction, au niveau du module : const majPlaces = db.prepare(\"UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0\"); const ajoutResa = db.prepare(\"INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)\"); puis dans reserver : const maj = majPlaces.run(creneauId); et ajoutResa.run(creneauId, nageurId);",
+      "reference": "RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Les deux requêtes UPDATE et INSERT, de texte constant, sont préparées à chaque réservation au lieu d'être préparées une fois.",
+      "emplacements_lies": []
+    }
+  ],
+  "ecartes_par_le_verificateur": [
+    {
+      "fichier": "scripts/initialiser.js",
+      "ligne": 12,
+      "axe": "securite",
+      "titre": "Compte de démonstration créé sans condition à l'initialisation",
+      "raison": "Il s'agit d'une donnée de démonstration signalée comme telle (commentaire ligne 1, adresse .example) avec une empreinte bcrypt, ce qui est un cas écarté.",
+      "doublon_de": null
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 18,
+      "axe": "securite",
+      "titre": "Dépendance compression en version affectée par un déni de service",
+      "raison": "Doublon du constat 0 : même avis sur compression@1.7.5 à la même ligne.",
+      "doublon_de": 0
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 19,
+      "axe": "securite",
+      "titre": "Dépendances transitives d'express vulnérables, sans lockfile pour les figer",
+      "raison": "Doublon du constat 3 : même défaut (transitives d'express vulnérables, sans lockfile) à la même ligne.",
+      "doublon_de": 3
+    }
+  ],
+  "doublons_fusionnes": [],
+  "dependances_npm_audit": {
+    "outil": "npm audit --package-lock-only (base GitHub Advisory)",
+    "statut": "ok",
+    "detail": "",
+    "duree_s": 3.7,
+    "manifestes": [
+      {
+        "manifeste": "package.json",
+        "lockfile": "résolu pour l'audit"
+      }
+    ],
+    "paquets": [
+      {
+        "manifeste": "package.json",
+        "ligne": 16,
+        "nom": "bcrypt",
+        "section": "dependencies",
+        "version_declaree": "5.1.1",
+        "version_resolue": "5.1.1",
+        "gravite": "high",
+        "vulnerabilites": [],
+        "via": [
+          "@mapbox/node-pre-gyp"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 18,
+        "nom": "compression",
+        "section": "dependencies",
+        "version_declaree": "1.7.5",
+        "version_resolue": "1.7.5",
+        "gravite": "high",
+        "vulnerabilites": [
+          {
+            "gravite": "high",
+            "titre": "compression vulnerable to Denial of Service via memory leak on premature response close",
+            "avis": "GHSA-vc2v-76pw-4v95",
+            "url": "https://github.com/advisories/GHSA-vc2v-76pw-4v95",
+            "versions_touchees": "<1.8.2"
+          }
+        ],
+        "via": [
+          "on-headers"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 19,
+        "nom": "express",
+        "section": "dependencies",
+        "version_declaree": "4.21.2",
+        "version_resolue": "4.21.2",
+        "gravite": "high",
+        "vulnerabilites": [],
+        "via": [
+          "body-parser",
+          "path-to-regexp",
+          "qs"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 25,
+        "nom": "eslint",
+        "section": "devDependencies",
+        "version_declaree": "9.17.0",
+        "version_resolue": "9.17.0",
+        "gravite": "low",
+        "vulnerabilites": [],
+        "via": [
+          "@eslint/plugin-kit"
+        ],
+        "correctif": "",
+        "deprecie": "This version is no longer supported. Please see https://eslint.org/version-support for other options."
+      }
+    ]
+  },
+  "carte": {
+    "resume": "Application Node.js/Express (CommonJS, Node ≥ 20) de la piscine des Tilleuls : une page statique d'horaires, d'affluence et de réservation de créneaux de nage, servie depuis public/, avec une API JSON sous /api/auth et /api/creneaux. La persistance repose sur SQLite via better-sqlite3 (data/piscine.db), l'authentification sur des JWT HS256 signés avec bcrypt pour les mots de passe, et le serveur écoute uniquement sur 127.0.0.1. Le README indique « projet pédagogique : ne pas déployer ». Il n'y a pas de CI dans le dépôt, et les tests (tests/creneaux.test.js) ne importent aucun code de l'application. Le code ne contient aucune insertion de créneaux ni aucune mise à jour de affluence.presents : l'affluence reste figée à 0 et la liste de créneaux est vide tant qu'on ne les seed pas à la main.",
+    "roles": [
+      {
+        "chemin": "src/server.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/auth.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/creneaux.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/middleware/authentification.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/db.js",
+        "role": "back"
+      },
+      {
+        "chemin": "scripts/initialiser.js",
+        "role": "outil"
+      },
+      {
+        "chemin": "public/js/app.js",
+        "role": "front"
+      },
+      {
+        "chemin": "public/index.html",
+        "role": "front"
+      },
+      {
+        "chemin": "public/mentions.html",
+        "role": "front"
+      },
+      {
+        "chemin": "public/css/style.css",
+        "role": "front"
+      },
+      {
+        "chemin": "public/img/logo.svg",
+        "role": "front"
+      },
+      {
+        "chemin": "public/img/vague.svg",
+        "role": "front"
+      },
+      {
+        "chemin": "public/img/plan.svg",
+        "role": "front"
+      },
+      {
+        "chemin": "package.json",
+        "role": "config"
+      },
+      {
+        "chemin": ".env.example",
+        "role": "config"
+      },
+      {
+        "chemin": ".gitignore",
+        "role": "config"
+      },
+      {
+        "chemin": "tests/creneaux.test.js",
+        "role": "test"
+      }
+    ],
+    "pistes": [
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/auth.js"
+        ],
+        "description": "Énumération d'e-mails par temps de réponse : ligne 18 `nageur && await bcrypt.compare(...)` court-circuite bcrypt quand l'e-mail n'existe pas (ligne 17), donc la réponse 401 est plus rapide pour un e-mail inconnu. Le limiteur (ligne 8 : 10 requêtes / 15 min) suit req.ip ; server.js (lignes 17-29) ne configure pas `trust proxy`, donc derrière un reverse proxy toutes les requêtes partageraient l'IP du proxy (à vérifier au déploiement)."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/creneaux.js",
+          "scripts/initialiser.js"
+        ],
+        "description": "Réservation sans garde-fous : la route POST `/:id/reservation` (ligne 34) ne vérifie pas que `debut` est dans le futur, contrairement à GET (ligne 13 `debut >= datetime('now')`) ; `reserver` (lignes 26-32) fait un UPDATE puis un INSERT sans contrôle de doublon, et la table reservations (initialiser.js ligne 7) n'a pas de UNIQUE(creneau_id, nageur_id) ; aucun limiteur n'est posé sur cette route, contrairement à /connexion."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "scripts/initialiser.js",
+          "README.md"
+        ],
+        "description": "Compte de démonstration en dur : initialiser.js ligne 1 indique « mot de passe : demo…[masqué], à changer », et les lignes 12-13 insèrent demo@tilleuls.example avec un hash bcrypt committé (INSERT OR IGNORE). Ce compte est connu de quiconque lit le dépôt ; le README (ligne 5) dit de ne pas déployer, mais rien dans le code ne l'empêche."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/auth.js",
+          "src/middleware/authentification.js",
+          "src/server.js",
+          ".env.example"
+        ],
+        "description": "Gestion des jetons : auth.js ligne 20 émet un JWT valable 30 jours (`expiresIn: \"30d\"`) sans révocation ni déconnexion ; authentification.js ligne 8 ne revérifie pas que le nageur existe encore ; server.js ligne 9 vérifie seulement la présence de JWT_SECRET, jamais sa longueur, alors que .env.example ligne 4 fournit un placeholder à remplacer."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "public/js/app.js",
+          "src/routes/auth.js",
+          "public/index.html"
+        ],
+        "description": "Parcours de connexion incomplet : app.js ligne 42 redirige vers connexion.html, absent du dépôt (l'inventaire ne le liste pas) ; app.js ne lit le jeton que dans sessionStorage (ligne 40) et ne l'écrit jamais ; aucun fichier de public/ n'appelle POST /api/auth/connexion (auth.js ligne 11). Le bouton Réserver (ligne 46) ne peut donc aboutir qu'avec un jeton posé à la main. Si un jeton est stocké en sessionStorage, il est lisible par tout script exécuté dans la page."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "public/mentions.html",
+          "scripts/initialiser.js",
+          "src/routes/auth.js"
+        ],
+        "description": "Engagement RGPD non implémenté : mentions.html ligne 13 promet la suppression des e-mails après un an d'inactivité. Aucun DELETE ni tâche planifiée n'existe dans src/ ou scripts/ ; initialiser.js ligne 12 n'insère que des nageurs, et aucune route ne gère la suppression de compte."
+      },
+      {
+        "axe": "green-it",
+        "fichiers": [
+          "src/server.js",
+          "public/index.html",
+          "public/js/app.js"
+        ],
+        "description": "Cache statique : server.js ligne 29 applique `maxAge: \"7d\"` à tout public/, y compris index.html, app.js et style.css. Les URLs sont fixes (index.html lignes 7-8 : css/style.css, js/app.js, sans hash ni version), donc après une mise à jour les navigateurs gardent des fichiers périmés pendant 7 jours."
+      },
+      {
+        "axe": "accessibilite",
+        "fichiers": [
+          "public/index.html"
+        ],
+        "description": "Image sans alternative : ligne 68 `<img src=\"img/plan.svg\" width=\"480\" height=\"300\">` n'a pas d'attribut alt, alors que le logo (ligne 14) et le séparateur (ligne 43, alt=\"\") en ont un. Le plan d'accès n'est décrit que par le texte voisin de la ligne 67 ; c'est un manquement au critère 1.1.1."
+      },
+      {
+        "axe": "accessibilite",
+        "fichiers": [
+          "public/js/app.js",
+          "public/index.html"
+        ],
+        "description": "Focus perdu et retour de réservation mal placé : chargerCreneaux vide la liste par `liste.innerHTML = \"\"` (ligne 23), appelé après chaque réservation (ligne 52), ce qui détruit le bouton qui avait le focus. Le message de résultat est écrit dans #texte-affluence (lignes 50-51), c'est-à-dire la zone d'affluence (index.html ligne 47, aria-live=\"polite\"), et non dans une zone dédiée. Le libellé dynamique du bouton (ligne 32) est construit en JavaScript. Les titres sont corrects : un h1 (index.html ligne 26) puis des h2, sans saut, et mentions.html a son propre h1 (ligne 11)."
+      },
+      {
+        "axe": "green-it",
+        "fichiers": [
+          "public/js/app.js",
+          "src/routes/creneaux.js"
+        ],
+        "description": "Polling permanent : app.js ligne 58 `setInterval(chargerAffluence, 60 * 1000)` s'exécute même lorsque l'onglet est masqué (pas de test de visibilité), et chaque réservation déclenche un rechargement complet de la liste (ligne 52). Côté serveur, la route /affluence ne renvoie que max-age=30 (creneaux.js ligne 22), ce qui est plus court que l'intervalle de 60 s, et la liste n'est mise en cache que 60 s (ligne 16)."
+      }
+    ]
+  },
+  "erreurs": [],
+  "inventaire": [
+    {
+      "chemin": ".env.example",
+      "octets": 217,
+      "nature": "env",
+      "texte": true,
+      "lignes": 5,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": ".gitignore",
+      "octets": 25,
+      "nature": "config",
+      "texte": true,
+      "lignes": 3,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "README.md",
+      "octets": 374,
+      "nature": "doc",
+      "texte": true,
+      "lignes": 22,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "documentation",
+      "lu_par_agents": false
+    },
+    {
+      "chemin": "package.json",
+      "octets": 649,
+      "nature": "config",
+      "texte": true,
+      "lignes": 27,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/css/style.css",
+      "octets": 1605,
+      "nature": "style",
+      "texte": true,
+      "lignes": 116,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/img/logo.svg",
+      "octets": 283,
+      "nature": "svg",
+      "texte": true,
+      "lignes": 1,
+      "dimensions": [
+        160,
+        40
+      ],
+      "references": [
+        "public/index.html:14"
+      ],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/img/plan.svg",
+      "octets": 551,
+      "nature": "svg",
+      "texte": true,
+      "lignes": 1,
+      "dimensions": [
+        480,
+        300
+      ],
+      "references": [
+        "public/index.html:68"
+      ],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/img/vague.svg",
+      "octets": 198,
+      "nature": "svg",
+      "texte": true,
+      "lignes": 1,
+      "dimensions": [
+        128,
+        12
+      ],
+      "references": [
+        "public/index.html:43"
+      ],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/index.html",
+      "octets": 3005,
+      "nature": "balisage",
+      "texte": true,
+      "lignes": 81,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/js/app.js",
+      "octets": 2273,
+      "nature": "script",
+      "texte": true,
+      "lignes": 58,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "public/mentions.html",
+      "octets": 623,
+      "nature": "balisage",
+      "texte": true,
+      "lignes": 17,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "scripts/initialiser.js",
+      "octets": 886,
+      "nature": "script",
+      "texte": true,
+      "lignes": 15,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/db.js",
+      "octets": 169,
+      "nature": "script",
+      "texte": true,
+      "lignes": 6,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/middleware/authentification.js",
+      "octets": 508,
+      "nature": "script",
+      "texte": true,
+      "lignes": 15,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/auth.js",
+      "octets": 1135,
+      "nature": "script",
+      "texte": true,
+      "lignes": 27,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/creneaux.js",
+      "octets": 1699,
+      "nature": "script",
+      "texte": true,
+      "lignes": 41,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/server.js",
+      "octets": 1175,
+      "nature": "script",
+      "texte": true,
+      "lignes": 41,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "tests/creneaux.test.js",
+      "octets": 397,
+      "nature": "test",
+      "texte": true,
+      "lignes": 13,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    }
+  ]
+}

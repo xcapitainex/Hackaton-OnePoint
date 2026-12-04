@@ -2,7 +2,7 @@
 
 Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026). Un workflow agentique qui, **lancé en une commande** sur n'importe quel dépôt, l'explore seul et génère un **rapport d'audit** sur trois axes : **accessibilité, sécurité, green IT**. Chaque constat est situé (`fichier:ligne`), classé par axe, avec une sévérité (critique / majeure / mineure) et une correction.
 
-> **Statut : base de travail pour l'équipe.** Le squelette tourne de bout en bout (rapport d'essai : [`rapports/audit-00-echauffement/rapport.md`](rapports/audit-00-echauffement/rapport.md)). Les rapports évalués (`audit-finale`, `audit-05-piscine`) restent à générer : voir [Feuille de route](#feuille-de-route-pour-léquipe).
+> **Rapports générés par l'agent** (une commande, sans retouche) : [`audit-finale`](rapports/audit-finale/rapport.md) · [`audit-05-piscine`](rapports/audit-05-piscine/rapport.md) · [`audit-00-echauffement`](rapports/audit-00-echauffement/rapport.md) · [`audit-01-vitrine`](rapports/audit-01-vitrine/rapport.md) · [`audit-02-api-node`](rapports/audit-02-api-node/rapport.md) · [`audit-04-spa-react`](rapports/audit-04-spa-react/rapport.md). Chacun existe aussi en JSON (`rapport.json`).
 
 📚 Contexte du hackathon : [sujet](docs/01-sujet.md) · [grille du jury](docs/02-evaluation.md) (à lire en premier) · [stack locale et référentiels](docs/03-prise-en-main-et-ressources.md) · [organisation à deux](docs/04-organisation.md) · [`CLAUDE.md`](CLAUDE.md) (règles impératives).
 
@@ -36,6 +36,24 @@ DEPOTS="audit-finale audit-05-piscine" ./auditer-tout.sh --sans-cache   # seulem
 ```
 
 Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur le même dépôt avec les mêmes prompts ne coûte rien. **Pour un rendu, toujours utiliser `--sans-cache`.**
+
+## Résultats et sobriété
+
+Rapports de rendu générés par `./auditer-tout.sh --sans-cache` (un seul run par dépôt, aucun appel servi par le cache, aucune retouche) :
+
+| Dépôt | Accessibilité | Sécurité | Green IT | Total | Écartés par le vérificateur | Appels au modèle | Tokens (entrée / sortie) | Coût estimé | Durée |
+|---|---|---|---|---|---|---|---|---|---|
+| [audit-finale](rapports/audit-finale/rapport.md) | 17 | 26 | 13 | 56 | 9 | 45 | 397 k / 114 k | 0,33 $ | 187 s |
+| [audit-05-piscine](rapports/audit-05-piscine/rapport.md) | 3 | 7 | 4 | 14 | 3 | 38 | 346 k / 54 k | 0,16 $ | 115 s |
+| [audit-00-echauffement](rapports/audit-00-echauffement/rapport.md) | 10 | 3 | 7 | 20 | 0 | 15 | 137 k / 39 k | 0,11 $ | 69 s |
+| [audit-01-vitrine](rapports/audit-01-vitrine/rapport.md) | 37 | 35 | 23 | 95 | 7 | 51 | 493 k / 153 k | 0,47 $ | 225 s |
+| [audit-02-api-node](rapports/audit-02-api-node/rapport.md) | 9 | 47 | 14 | 70 | 15 | 48 | 423 k / 122 k | 0,39 $ | 188 s |
+| [audit-04-spa-react](rapports/audit-04-spa-react/rapport.md) | 26 | 26 | 31 | 83 | 8 | 68 | 587 k / 130 k | 0,43 $ | 214 s |
+
+- **Harness** : Claude Code en mode headless (`claude -p`), un appel isolé par tâche (voir « Pourquoi ces choix »).
+- **Modèles** : Haiku pour le cartographe, la détection et la tâche structure ; Sonnet pour la vérification seulement. L'identifiant exact du modèle servi à chaque étape est enregistré dans chaque `rapport.json` (`sobriete.par_etape.*.modele_servi`).
+- **Coût** : prix catalogue calculé par Claude Code (`total_cost_usd`), soit 1,9 $ pour les six dépôts et environ 17 minutes en tout. Les tokens d'entrée comprennent les prompts système (environ 1 650 tokens fixes par appel).
+- Le rappel mesuré contre nos corrigés internes (voir « Comment les prompts ont été mis au point ») est de l'ordre de 85 à 100 % selon le dépôt, sans constat posé sur un piège identifié.
 
 ## Architecture
 
@@ -95,7 +113,10 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 - **Le code d'abord, le modèle ensuite.** Tri, poids, dimensions, dépendances et indices sont calculés par Python, gratuitement. Le modèle ne lit que ce qui en vaut la peine : pas de binaires, pas de `dist/`, pas de lockfiles.
 - **Des faits plutôt que la mémoire du modèle pour les dépendances.** `npm audit` (base GitHub Advisory) donne les vulnérabilités réelles des dépendances directes, avec leurs identifiants GHSA, à la tâche structure, à la détection sécurité du `package.json` et au vérificateur : le modèle n'invente pas de CVE et ne signale pas une dépendance saine. Il tourne en quelques secondes, en parallèle du cartographe ; sans npm ni réseau, l'audit continue sans lui (et le dit dans le rapport).
 - **Précision avant rappel.** Chaque faux positif coûte un point au jury (pièges : `alt=""` décoratif, requête paramétrée, `.env.example`…). Les pièges sont listés dans les prompts, et un vérificateur plus fort relit chaque fichier.
+- **Aucun axe vide.** Un rapport sans constat sur un axe ne serait pas exploitable. Si, après la vérification, un axe n'a plus aucun constat, le code reprend jusqu'à 3 candidats que le vérificateur avait écartés pour **faible impact** (jamais ceux écartés comme piège, erreur ou doublon), en sévérité mineure ; la raison de l'écart reste visible dans `rapport.json` (champ `verification`).
 - **Lignes fiables.** La pré-correction du jury compare fichier et ligne. Les agents doivent citer un extrait exact, et le code retrouve la vraie ligne à partir de cet extrait.
+- **Hygiène.** Les secrets trouvés sont masqués dans tous les rapports (on garde 4 caractères), y compris quand un agent les recopie dans une phrase : les valeurs vues dans le dépôt audité sont retenues par le code puis effacées partout. Les dépôts audités ne sont jamais commités (`work/` est ignoré).
+- **Faits déterministes pour ce que le modèle ne lit pas.** Un secret du code source recopié dans un bundle `dist/` ou une source map est retrouvé par Python (`indices.secrets_recopies`) et donné à la tâche structure avec sa ligne exacte, sans que la valeur ne soit jamais envoyée au modèle.
 - **Sobriété mesurée.** Haiku pour le volume, Sonnet seulement pour la vérification, appels en parallèle, cache. Appels, tokens, coût et durée sont publiés dans chaque rapport.
 
 ### Haiku ou Sonnet pour la détection ?
@@ -112,14 +133,24 @@ Mesuré sur `audit-04-spa-react` (commit `0ffb5e5`), mêmes prompts et même cod
 - **Sonnet est plus mesuré** : il regroupe davantage, gradue plus finement, et ajoute quelques angles que haiku n'a pas pris : `COPY . .` sans `.dockerignore` vu comme un risque de fuite du `.env` (haiku ne le voit qu'en green IT), icônes décoratives non masquées aux lecteurs d'écran. Il est plus rapide, car il écrit 2,2 fois moins de tokens de sortie, mais coûte **2,7 fois plus**.
 - **Choix : haiku par défaut.** Le vérificateur sonnet filtre déjà les faux positifs et les doublons de haiku. Le rappel de haiku est au moins égal, pour un coût presque trois fois plus bas, ce qui compte aussi au critère sobriété. `--modele-detection sonnet` reste disponible pour un audit ponctuel où la finesse de sévérité prime sur le coût.
 - Limite de la mesure : un seul run par modèle, sur un seul dépôt ; les sorties d'un LLM varient d'un run à l'autre.
-- **Hygiène.** Les secrets trouvés sont masqués dans tous les rapports, et les dépôts audités ne sont jamais commités (`work/` est ignoré).
+
+### Comment les prompts ont été mis au point
+
+Les checklists et les pièges des `prompts/` ont été ajustés en boucle sur les dépôts d'entraînement, avec deux contrôles indépendants de l'agent :
+
+- **Corrigés de référence.** Pour chaque dépôt, une session séparée lit tout le code et dresse la liste des défauts réels (`fichier:ligne`, axe, sévérité) et des pièges. On mesure ensuite, pour chaque rapport de l'agent, le rappel (défauts du corrigé retrouvés au même fichier, à ±1 ligne, sur le même axe) et les constats posés sur un piège. Ces corrigés servent seulement à la mesure : ils ne sont ni donnés à l'agent ni commités.
+- **Audit externe par un autre modèle** (GPT), sur `audit-01-vitrine` et `audit-02-api-node`, comparé constat par constat. Chaque écart a été vérifié dans le code : les défauts réels manqués sont devenus des points de checklist génériques (ex. menu masqué en responsive sans bouton), et nos faux positifs des pièges (ex. défauts dans du code jamais appelé, `target="_blank"` sans `noopener`, colonne de tri en liste blanche).
+
+Une règle n'est ajoutée que si elle est générale : pas de nom de fichier ni de valeur propre à un dépôt dans les prompts.
 
 ### Limites connues
 
 - Audit **statique** : contrastes estimés depuis le code, sans rendu ; pas d'exécution de l'application.
 - Vulnérabilités des dépendances : seul l'écosystème npm est couvert par une base (`npm audit`) ; ailleurs (Python, PHP…), elles viennent des connaissances du modèle. Sans lockfile dans le dépôt audité, les dépendances transitives sont résolues le jour de l'audit : un avis « par une dépendance transitive » peut ne pas concerner les versions réellement installées par le projet.
 - Les doublons inter-fichiers ne sont fusionnés que s'ils portent sur une ressource identifiable (une image et les lignes qui la citent, une dépendance et ses imports). Un même défaut décrit depuis deux fichiers sans ressource commune (ex. un jeton codé en dur puis utilisé ailleurs) peut encore sortir deux fois.
-- Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe.
+- Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe : un défaut qui n'apparaît qu'en croisant deux fichiers (menu masqué par une media query du CSS sur une page HTML sans bouton, carte initialisée dans un conteneur masqué) peut être manqué.
+- Contrastes : calculés seulement quand les deux couleurs sont lisibles dans le même fichier ; un texte posé sur une image ou une vidéo n'est pas mesurable.
+- **Variabilité.** Deux runs sur le même dépôt ne donnent pas exactement les mêmes constats (quelques constats mineurs apparaissent ou disparaissent). Les rapports publiés viennent tous d'un seul run `--sans-cache`, sans sélection.
 
 ## Contribuer (équipe)
 
@@ -145,9 +176,9 @@ Mesuré sur `audit-04-spa-react` (commit `0ffb5e5`), mêmes prompts et même cod
 
 ## Feuille de route pour l'équipe
 
-- [ ] Itérer sur `audit-01-vitrine` (accessibilité), `audit-02-api-node` (sécurité serveur), `audit-04-spa-react` (`dist/` et gros volumes).
+- [x] Itérer sur `audit-01-vitrine`, `audit-02-api-node`, `audit-04-spa-react` (corrigés internes + audit externe comparé).
 - [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
 - [x] Ajouter `npm audit --package-lock-only` pour les dépendances vulnérables.
 - [x] Évaluer `--modele-detection sonnet` contre haiku : haiku gardé par défaut (voir « Haiku ou Sonnet pour la détection ? »).
 - [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).
-- [ ] **Avant 16h30** : `./auditer.sh https://github.com/RoxaneGall/audit-finale --sans-cache` et `./auditer.sh https://github.com/RoxaneGall/audit-05-piscine --sans-cache`, puis commit et push.
+- [x] Rapports de rendu des 6 dépôts (`./auditer-tout.sh --sans-cache`), commités dans `rapports/`.

@@ -2,179 +2,130 @@
   "depot": "audit-00-echauffement",
   "source": "https://github.com/RoxaneGall/audit-00-echauffement",
   "commit": "21e195e",
-  "genere_le": "2026-12-04T08:50:31",
+  "genere_le": "2026-12-04T11:42:29+01:00",
   "configuration": {
     "modele_detection": "haiku",
     "modele_verification": "sonnet",
     "modele_cartographe": "haiku",
     "verification": true,
     "cartographe": true,
-    "paralleles": 6
+    "paralleles": 6,
+    "npm_audit": true
   },
   "sobriete": {
-    "appels_modele": 2,
-    "appels_servis_par_cache": 14,
+    "appels_modele": 15,
+    "appels_servis_par_cache": 0,
     "echecs": 0,
-    "tokens_entree": 11297,
-    "tokens_sortie": 3182,
-    "cout_estime_usd": 0.0218,
-    "duree_cumulee_api_s": 17.8,
+    "tokens_entree": 137136,
+    "tokens_sortie": 39205,
+    "cout_estime_usd": 0.1104,
+    "duree_cumulee_api_s": 183.6,
     "par_etape": {
       "cartographe": {
-        "appels": 0,
-        "tokens_entree": 0,
-        "tokens_sortie": 0,
-        "cout_usd": 0.0,
+        "appels": 1,
+        "tokens_entree": 14562,
+        "tokens_sortie": 6556,
+        "cout_usd": 0.0041,
         "modele": [
           "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
         ]
       },
       "detection-securite": {
-        "appels": 1,
-        "tokens_entree": 6888,
-        "tokens_sortie": 2382,
-        "cout_usd": 0.0019,
+        "appels": 3,
+        "tokens_entree": 29201,
+        "tokens_sortie": 4558,
+        "cout_usd": 0.004,
         "modele": [
           "haiku"
-        ]
-      },
-      "detection-accessibilite": {
-        "appels": 0,
-        "tokens_entree": 0,
-        "tokens_sortie": 0,
-        "cout_usd": 0.0,
-        "modele": [
-          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
         ]
       },
       "detection-green-it": {
-        "appels": 0,
-        "tokens_entree": 0,
-        "tokens_sortie": 0,
-        "cout_usd": 0.0,
+        "appels": 3,
+        "tokens_entree": 29411,
+        "tokens_sortie": 9266,
+        "cout_usd": 0.0066,
         "modele": [
           "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-accessibilite": {
+        "appels": 3,
+        "tokens_entree": 29020,
+        "tokens_sortie": 14151,
+        "cout_usd": 0.0092,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
         ]
       },
       "structure": {
-        "appels": 0,
-        "tokens_entree": 0,
-        "tokens_sortie": 0,
-        "cout_usd": 0.0,
+        "appels": 1,
+        "tokens_entree": 7892,
+        "tokens_sortie": 2187,
+        "cout_usd": 0.0015,
         "modele": [
           "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
         ]
       },
       "verification": {
-        "appels": 1,
-        "tokens_entree": 4409,
-        "tokens_sortie": 800,
-        "cout_usd": 0.0199,
+        "appels": 4,
+        "tokens_entree": 27050,
+        "tokens_sortie": 2487,
+        "cout_usd": 0.0851,
         "modele": [
           "sonnet"
+        ],
+        "modele_servi": [
+          "claude-sonnet-5-5"
         ]
       }
     },
-    "duree_totale_s": 20.2
+    "duree_totale_s": 68.6
   },
   "constats": [
     {
       "axe": "accessibilite",
       "fichier": "index.html",
       "ligne": 40,
-      "extrait": "<div class=\"bouton\" onclick=\"ouvrirCommande()\">Commander</div>",
-      "titre": "Action Commander inaccessible au clavier et aux technologies d'assistance",
-      "probleme": "Le bouton « Commander » est un div avec onclick : il n'est ni focusable ni activable au clavier et n'expose aucun rôle de bouton. La seule manière d'ouvrir le panneau de commande (numéro de téléphone) est donc inaccessible à ces utilisateurs.",
+      "extrait": "<div class=\"bouton\" onclick=\"ouvrirCommande()\">",
+      "titre": "Bouton de commande non accessible au clavier",
+      "probleme": "Le bouton « Commander » est un div sans rôle, non focusable (pas de tabindex) et sans gestion des touches Entrée/Espace : il est inaccessible au clavier et aux lecteurs d'écran, alors que la commande est la fonction principale de cette section. Le panneau révélé (index.html:41) n'est annoncé par aucun état aria-expanded.",
       "severite": "critique",
-      "correction": "<button type=\"button\" class=\"bouton\" onclick=\"ouvrirCommande()\">Commander</button>",
-      "reference": "RGAA 4 7.1 / WCAG 2.1.1 Clavier",
+      "correction": "<button type=\"button\" class=\"bouton\" onclick=\"ouvrirCommande()\" aria-expanded=\"false\" aria-controls=\"panneau-commande\">Commander</button>",
+      "reference": "RGAA 4 7.1 / WCAG 2.1.1 Clavier et 4.1.2 Nom, rôle, valeur",
       "source": "detection-accessibilite",
       "ancrage": "exact",
-      "verification": "Le bouton est un div avec onclick, sans rôle, sans focus et sans activation au clavier. Il bloque l'accès à la fonction de commande."
+      "verification": "Le bouton Commander est un div avec onclick, sans rôle, sans focus et sans clavier, et c'est la fonction principale de la section.",
+      "emplacements_lies": []
     },
     {
       "axe": "accessibilite",
       "fichier": "index.html",
       "ligne": 2,
       "extrait": "<html>",
-      "titre": "Page sans déclaration de langue",
-      "probleme": "L'élément <html> n'a pas d'attribut lang, donc les lecteurs d'écran ne savent pas quelle langue utiliser pour la synthèse vocale et la prononciation du contenu français.",
+      "titre": "Langue de la page non déclarée",
+      "probleme": "L'élément <html> n'a pas d'attribut lang alors que le contenu est en français : les lecteurs d'écran ne savent pas quelle langue de synthèse utiliser ni comment prononcer le texte.",
       "severite": "majeure",
       "correction": "<html lang=\"fr\">",
       "reference": "RGAA 4 8.3 / WCAG 3.1.1 Langue de la page",
       "source": "detection-accessibilite",
       "ancrage": "exact",
-      "verification": "L'élément <html> n'a pas d'attribut lang, ce qui est confirmé à la ligne 2."
-    },
-    {
-      "axe": "accessibilite",
-      "fichier": "index.html",
-      "ligne": 24,
-      "extrait": "<h4>Bienvenue</h4>",
-      "titre": "Saut de niveau de titre (h1 vers h4)",
-      "probleme": "Le titre « Bienvenue » passe directement du h1 au h4 sans h2 ni h3, ce qui casse la hiérarchie de la page. Les utilisateurs de lecteurs d'écran qui naviguent par titres perçoivent une structure erronée.",
-      "severite": "majeure",
-      "correction": "<h2>Bienvenue</h2>",
-      "reference": "RGAA 4 9.1 / WCAG 1.3.1 Information, structure et relations",
-      "source": "detection-accessibilite",
-      "ancrage": "exact",
-      "verification": "Le h1 est suivi directement d'un h4 sans h2 ni h3, ce qui casse la hiérarchie des titres."
-    },
-    {
-      "axe": "accessibilite",
-      "fichier": "index.html",
-      "ligne": 49,
-      "extrait": "<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\">",
-      "titre": "Champ e-mail de la gazette sans étiquette",
-      "probleme": "Le champ e-mail n'a ni label, ni aria-label, ni aria-labelledby : seul le placeholder sert d'indication, il disparaît à la saisie et n'est pas une étiquette fiable pour les technologies d'assistance.",
-      "severite": "majeure",
-      "correction": "<label for=\"email-gazette\">Votre adresse e-mail</label>\n<input type=\"email\" id=\"email-gazette\" name=\"email\" placeholder=\"Votre e-mail\" autocomplete=\"email\" required>",
-      "reference": "RGAA 4 11.1 / WCAG 3.3.2 Étiquettes ou instructions",
-      "source": "detection-accessibilite",
-      "ancrage": "exact",
-      "verification": "Le champ e-mail n'a ni label, ni aria-label, ni aria-labelledby. Le placeholder seul ne suffit pas comme étiquette."
-    },
-    {
-      "axe": "accessibilite",
-      "fichier": "style.css",
-      "ligne": 28,
-      "extrait": "color: #c9bfb3;",
-      "titre": "Slogan trop peu contrasté sur le fond clair",
-      "probleme": "Le slogan (texte courant en italique, hérité du fond #fffaf2 du body) a un contraste d'environ 1,7:1, très en dessous du seuil de 4,5:1. Il est difficilement lisible pour les malvoyants et en plein soleil.",
-      "severite": "majeure",
-      "correction": "color: #6b5b4b;  /* contraste ≈ 6,3:1 sur #fffaf2 */",
-      "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste (minimum)",
-      "source": "detection-accessibilite",
-      "ancrage": "exact",
-      "verification": "#c9bfb3 sur #fffaf2 donne un contraste d'environ 1,7:1, très inférieur à 4,5:1 pour du texte courant."
-    },
-    {
-      "axe": "accessibilite",
-      "fichier": "style.css",
-      "ligne": 64,
-      "extrait": "outline: none;",
-      "titre": "Indicateur de focus supprimé sur les champs et boutons",
-      "probleme": "La règle supprime le contour de focus de tous les input et button sans aucun style de remplacement dans la feuille : un utilisateur au clavier ne voit plus quel champ (dont l'e-mail de la gazette) ou quel bouton est actif.",
-      "severite": "majeure",
-      "correction": "input:focus, button:focus { outline: 2px solid #8b4513; outline-offset: 2px; }",
-      "reference": "RGAA 4 10.7 / WCAG 2.4.7 Focus visible",
-      "source": "detection-accessibilite",
-      "ancrage": "exact",
-      "verification": "outline: none sur input et button au focus, sans style de remplacement, rend le focus clavier invisible."
-    },
-    {
-      "axe": "accessibilite",
-      "fichier": "style.css",
-      "ligne": 78,
-      "extrait": "color: #d8d0c6;",
-      "titre": "Mentions de pied de page quasi illisibles",
-      "probleme": "Les mentions, en texte petit (0,8rem), ont un contraste d'environ 1,5:1 sur le fond #fffaf2 hérité : le texte est pratiquement invisible pour une grande partie des utilisateurs.",
-      "severite": "majeure",
-      "correction": "color: #6b5b4b;  /* contraste ≈ 6,3:1 sur #fffaf2 */",
-      "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste (minimum)",
-      "source": "detection-accessibilite",
-      "ancrage": "exact",
-      "verification": "#d8d0c6 sur #fffaf2 donne un contraste d'environ 1,4:1 sur du petit texte, donc quasi illisible."
+      "verification": "L'élément html n'a pas d'attribut lang alors que le contenu est en français.",
+      "emplacements_lies": []
     },
     {
       "axe": "accessibilite",
@@ -182,41 +133,134 @@
       "ligne": 13,
       "extrait": "<img src=\"img/logo.png\" class=\"logo\">",
       "titre": "Logo sans attribut alt",
-      "probleme": "L'image du logo n'a pas d'attribut alt, ce qui est un défaut. Le nom de la boutique est déjà donné par le h1 juste après, donc le logo est purement décoratif et doit avoir un alt vide.",
-      "severite": "mineure",
+      "probleme": "Le logo n'a aucun attribut alt, donc les lecteurs d'écran annoncent le nom du fichier ou un libellé générique. Le nom de la boulangerie est déjà donné par le h1 juste en dessous (index.html:14), le logo est donc décoratif et doit être marqué comme tel.",
+      "severite": "majeure",
       "correction": "<img src=\"img/logo.png\" class=\"logo\" alt=\"\">",
       "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
       "source": "detection-accessibilite",
       "ancrage": "exact",
-      "verification": "L'attribut alt est absent du logo. Le logo est redondant avec le h1, donc alt=\"\" est la correction attendue, mais l'absence totale d'alt reste un défaut."
+      "verification": "L'image du logo n'a pas d'attribut alt, ce qui est un défaut réel d'accessibilité.",
+      "emplacements_lies": []
     },
     {
       "axe": "accessibilite",
       "fichier": "index.html",
-      "ligne": 33,
-      "extrait": "<p id=\"statut-ouverture\">Chargement…</p>",
-      "titre": "Statut d'ouverture mis à jour sans annonce",
-      "probleme": "Le paragraphe affichant l'état d'ouverture de la boulangerie est remplacé dynamiquement par le script, sans aria-live ni role status. Les lecteurs d'écran ne signalent pas ce changement d'état à l'utilisateur.",
-      "severite": "mineure",
-      "correction": "<p id=\"statut-ouverture\" role=\"status\">Chargement…</p>",
-      "reference": "RGAA 4 7.5 / WCAG 4.1.3 Messages de statut",
+      "ligne": 24,
+      "extrait": "<h4>Bienvenue</h4>",
+      "titre": "Saut de niveau de titre (h1 vers h4)",
+      "probleme": "Le titre « Bienvenue » suit directement le h1 (index.html:14) en sautant les niveaux h2 et h3. Les utilisateurs de lecteurs d'écran naviguant par titres perdent la structure de la page, alors que les autres sections utilisent h2.",
+      "severite": "majeure",
+      "correction": "<h2>Bienvenue</h2>",
+      "reference": "RGAA 4 9.1 / WCAG 1.3.1 Information et relations",
       "source": "detection-accessibilite",
       "ancrage": "exact",
-      "verification": "Le paragraphe affiche « Chargement… » et sera mis à jour dynamiquement. Il n'a ni role=status ni aria-live, c'est donc une bonne pratique manquante à impact limité."
+      "verification": "Le h4 suit directement le h1, ce qui saute des niveaux, alors que les autres sections utilisent h2.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "index.html",
+      "ligne": 49,
+      "extrait": "<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\">",
+      "titre": "Champ e-mail de la newsletter sans étiquette",
+      "probleme": "Le champ n'a ni <label> associé ni aria-label ni aria-labelledby : le placeholder disparaît à la saisie et n'est pas un nom accessible fiable, donc un utilisateur de lecteur d'écran ne sait pas ce que le champ attend.",
+      "severite": "majeure",
+      "correction": "<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\" aria-label=\"Votre adresse e-mail\">",
+      "reference": "RGAA 4 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le champ e-mail n'a ni label ni aria-label, seulement un placeholder.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "style.css",
+      "ligne": 28,
+      "extrait": "color: #c9bfb3;",
+      "titre": "Slogan en gris clair à contraste insuffisant sur le fond crème",
+      "probleme": "Le texte #c9bfb3 posé sur le fond #fffaf2 (body, style.css:5) affiche un contraste d'environ 1,7:1, très en dessous du seuil de 4,5:1 pour du texte courant. Le slogan, en italique, est difficile à lire pour les malvoyants et les personnes âgées.",
+      "severite": "majeure",
+      "correction": "color: #8b4513;  /* contraste d'environ 6,8:1 sur #fffaf2 */",
+      "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste minimum",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "#c9bfb3 sur #fffaf2 donne un contraste d'environ 1,7:1, très inférieur à 4,5:1 pour du texte courant.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "style.css",
+      "ligne": 64,
+      "extrait": "outline: none;",
+      "titre": "Indicateur de focus supprimé sur les champs et les boutons",
+      "probleme": "La règle `input:focus, button:focus { outline: none; }` supprime le contour de focus sans le remplacer : un utilisateur au clavier ne voit plus quel champ de la newsletter ou quel bouton est actif.",
+      "severite": "majeure",
+      "correction": "input:focus, button:focus { outline: 3px solid #8b4513; outline-offset: 2px; }",
+      "reference": "RGAA 4 10.7 / WCAG 2.4.7 Focus visible",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "`outline: none` sur input:focus et button:focus supprime l'indicateur de focus sans remplacement, ce qui gêne la navigation au clavier.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "style.css",
+      "ligne": 78,
+      "extrait": "color: #d8d0c6;",
+      "titre": "Mentions légales en gris très clair, illisibles sur fond crème",
+      "probleme": "Le texte #d8d0c6 de .mentions, en 0,8rem, posé sur le fond #fffaf2 (body, style.css:5), n'atteint qu'un contraste d'environ 1,5:1. Le texte est quasiment invisible, et la taille réduite aggrave la gêne.",
+      "severite": "majeure",
+      "correction": "color: #5c4a3a;  /* contraste d'environ 7,2:1 sur #fffaf2 */",
+      "reference": "RGAA 4 3.2 / WCAG 1.4.3 Contraste minimum",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "#d8d0c6 sur #fffaf2 donne un contraste d'environ 1,5:1, en petite taille (0,8rem), donc quasi illisible.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "script.js",
+      "ligne": 19,
+      "extrait": "liste.textContent = \"\";",
+      "titre": "Horaires absents sans JavaScript",
+      "probleme": "La liste #liste-horaires est vidée puis remplie uniquement par afficherHoraires() : sans JavaScript, ou si le script ne s'exécute pas, les horaires d'ouverture n'apparaissent nulle part dans la page (les <li> doivent être présents dans index.html:34).",
+      "severite": "mineure",
+      "correction": "Écrire les <li> des horaires directement dans index.html:34 (Mardi au samedi : 7h00 – 20h00, Dimanche : 7h00 – 13h30, Lundi : Fermé) et ne garder dans script.js que la régénération à partir de HORAIRES, ou supprimer le vidage et ne pas toucher au contenu statique.",
+      "reference": "RGAA 4 13.1 / WCAG 1.3.1 Information et relations",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Les horaires ne sont générés que par JavaScript : sans script, la liste reste vide, défaut réel mais d'impact limité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "script.js",
+      "ligne": 46,
+      "extrait": "new google.maps.Map(document.getElementById(\"carte\"), {",
+      "titre": "Carte Google Maps sans nom accessible ni alternative textuelle",
+      "probleme": "Le conteneur #carte reçoit une carte interactive sans rôle ni libellé : un lecteur d'écran l'annonce comme un simple bloc vide, et l'adresse n'est donnée que dans le pied de page (index.html:61).",
+      "severite": "mineure",
+      "correction": "const conteneur = document.getElementById(\"carte\"); conteneur.setAttribute(\"role\", \"region\"); conteneur.setAttribute(\"aria-label\", \"Plan d'accès : Au Fournil des Lilas, Paris 19e\"); new google.maps.Map(conteneur, { center: { lat: 48.8771, lng: 2.3925 }, zoom: 16 });",
+      "reference": "RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "La carte interactive n'a ni nom accessible ni alternative textuelle ; l'adresse figure toutefois dans le pied de page.",
+      "emplacements_lies": []
     },
     {
       "axe": "securite",
       "fichier": "script.js",
       "ligne": 13,
       "extrait": "document.getElementById(\"message-accueil\").innerHTML =",
-      "titre": "XSS DOM réfléchie via le paramètre d'URL « prenom » inséré en innerHTML",
-      "probleme": "Le paramètre `prenom` de l'URL est concaténé puis écrit en innerHTML sans échappement. Un lien piégé du type index.html?prenom=<img src=x onerror=...> exécute du JavaScript arbitraire dans le contexte du site, pour qui clique sur le lien (vol de données, actions au nom de l'utilisateur, redirection).",
+      "titre": "XSS DOM : paramètre d'URL « prenom » injecté via innerHTML",
+      "probleme": "Le paramètre prenom lu depuis l'URL (script.js:11) est concaténé sans échappement (script.js:14) puis inséré en HTML brut dans #message-accueil (index.html:25) ; une URL du type ?prenom=<img src=x onerror=...> exécute du JavaScript dans l'origine du site, et le lien peut être diffusé à des clients.",
       "severite": "critique",
-      "correction": "document.getElementById(\"message-accueil\").textContent = \"Bonjour \" + prenom + \", ravi de vous revoir !\";  // et, optionnellement, limiter la longueur : prenom.slice(0, 50)",
-      "reference": "OWASP A03:2021 Injection (XSS) ; OWASP Cheat Sheet DOM based XSS Prevention",
+      "correction": "document.getElementById(\"message-accueil\").textContent = \"Bonjour \" + prenom + \", ravi de vous revoir !\";",
+      "reference": "OWASP A03:2021 Injection / CWE-79 : Cross-site Scripting (DOM-based)",
       "source": "detection-securite",
       "ancrage": "exact",
-      "verification": "Le paramètre d'URL `prenom` est concaténé dans innerHTML (lignes 13-14) sans échappement, d'où une XSS réfléchie exploitable par lien piégé."
+      "verification": "Le paramètre d'URL prenom est contrôlable par l'utilisateur et injecté via innerHTML sans échappement : XSS exploitable.",
+      "emplacements_lies": []
     },
     {
       "axe": "securite",
@@ -224,169 +268,184 @@
       "ligne": 9,
       "extrait": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>",
       "titre": "jQuery chargé depuis un CDN sans attribut integrity (SRI)",
-      "probleme": "Le script jQuery est exécuté avec les pleins droits sur la page mais sans empreinte d'intégrité : si le CDN est compromis ou la réponse altérée, du code arbitraire s'exécute sur le site et peut voler ou modifier les données saisies (formulaire de commande, e-mail de la gazette).",
+      "probleme": "Le script jQuery est chargé depuis code.jquery.com sans attribut integrity ni crossorigin : si le CDN ou le transport est compromis, un script arbitraire s'exécute dans le contexte de la page, avec accès au DOM et aux paramètres d'URL. Ce script étant tiers et versionné (jQuery 3.7.1), le hash SRI est connu et peut être ajouté.",
       "severite": "majeure",
-      "correction": "<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\" integrity=\"sha384-<empreinte officielle publiée par jQuery pour ce fichier>\" crossorigin=\"anonymous\"></script>  (remplacer la valeur par l'empreinte officielle, à copier depuis la page de téléchargement jQuery)",
-      "reference": "OWASP A08:2021 Software and Data Integrity Failures / OWASP Cheat Sheet HTML5 Security (SRI)",
+      "correction": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\" integrity=\"<hash SRI sha384 publié par jQuery pour jquery-3.7.1.js>\" crossorigin=\"anonymous\"></script>",
+      "reference": "OWASP A08:2021 Software and Data Integrity Failures / MDN Subresource Integrity",
       "source": "detection-securite",
       "ancrage": "exact",
-      "verification": "Le script tiers est chargé sans attribut integrity ni crossorigin, ce qui est confirmé dans le code."
+      "verification": "Le script tiers jQuery est chargé sans attribut integrity (SRI).",
+      "emplacements_lies": []
     },
     {
       "axe": "securite",
       "fichier": "script.js",
       "ligne": 1,
-      "extrait": "const MAPS_API_KEY = \"AIza",
-      "titre": "Clé API Google Maps committée en clair dans le code client",
-      "probleme": "La clé API Google Maps est écrite en dur dans un fichier versionné et publié, donc lisible par tout visiteur (elle est de toute façon exposée dans l'URL du script chargé en ligne 41). Sans restriction côté console Google, n'importe qui peut la réutiliser et consommer le quota ou facturer le compte du restaurant.",
+      "extrait": "const MAPS_API_KEY = \"",
+      "titre": "Clé API Google Maps écrite en dur dans le dépôt",
+      "probleme": "La clé est versionnée en clair dans script.js:1 et concaténée à l'URL du script Maps (script.js:41), donc visible de tout visiteur et de quiconque clone le dépôt. Elle peut être utilisée par un tiers pour consommer le quota et générer des frais sur le compte Google Cloud.",
       "severite": "majeure",
-      "correction": "Dans la Google Cloud Console : restreindre la clé par référent HTTP (domaine du site uniquement), limiter l'API à « Maps JavaScript API », fixer un quota/budget d'alerte, puis régénérer la clé si elle a été exposée. Sortir la valeur du dépôt ne suffit pas, car une clé Maps JS est visible côté navigateur : la restriction est la vraie protection.",
-      "reference": "OWASP A05:2021 Security Misconfiguration ; OWASP Cheat Sheet Secrets Management ; Google Maps Platform : restriction des clés d'API par référent HTTP",
+      "correction": "Supprimer la clé du fichier, la révoquer dans la console Google Cloud, en générer une nouvelle restreinte par référent HTTP (domaine de production uniquement) et la charger depuis une configuration non versionnée, par exemple : const MAPS_API_KEY = wind…[masqué]; (défini par un fichier de configuration ignoré par Git).",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / CWE-798 : identifiants en dur",
       "source": "detection-securite",
       "ancrage": "exact",
-      "verification": "La clé API Google Maps est en dur dans le code versionné et visible côté client. Une clé navigateur est publique par nature, mais sans restriction elle peut être réutilisée et facturée, donc majeure plutôt que critique."
+      "verification": "Clé d'API Google Maps en dur dans le dépôt versionné : à restreindre et à sortir du dépôt, mais pas critique.",
+      "emplacements_lies": []
     },
     {
       "axe": "green-it",
       "fichier": "index.html",
       "ligne": 20,
-      "extrait": "<img src=\"img/devanture.png\" alt=\"La devanture",
-      "titre": "Photo de devanture de 3,8 Mo chargée sur la page d'accueil",
-      "probleme": "Le fichier devanture.png pèse 3,8 Mo pour 1600×1100 px et est affiché en pleine largeur dans le hero, donc téléchargé à chaque visite de la page d'accueil. Le poids est très supérieur à ce qu'exige un affichage web et pénalise fortement le chargement et l'empreinte réseau.",
+      "extrait": "<img src=\"img/devanture.png\" alt=\"La devanture de la boulangerie",
+      "titre": "Photo de devanture de 3,8 Mo chargée en PNG sur la page d'accueil",
+      "probleme": "L'image pèse 3,8 Mo pour 1600×1100 px et s'affiche sur toute la largeur de la page (style.css:32-35). Elle est téléchargée à chaque visite de l'unique page, en PNG, sans format moderne ni `srcset`, ce qui alourdit fortement le chargement, surtout sur mobile.",
       "severite": "critique",
-      "correction": "<img src=\"img/devanture-1200.webp\" width=\"1200\" height=\"825\" alt=\"La devanture de la boulangerie, rue des Lilas\">  (exporter en WebP ou AVIF, redimensionné à la largeur d'affichage réelle, ex. 1200 px max ; ajouter un srcset pour les petits écrans)",
-      "reference": "RGESN / CNUMR BP sur le poids et le format des images (formats modernes, dimensions adaptées à l'affichage)",
-      "source": "detection-green-it",
+      "correction": "Exporter la photo en WebP (ou AVIF) redimensionnée à la largeur réellement affichée, puis référencer `<img src=\"img/devanture.webp\" width=\"1600\" height=\"1100\" alt=\"La devanture de la boulangerie, rue des Lilas\">` (avec les dimensions réelles de l'export).",
+      "reference": "RGESN 4.x / CNUMR BP : images (formats modernes, dimensionnement adapté à l'affichage)",
+      "source": "detection-green-it + fusion",
       "ancrage": "exact",
-      "verification": "Une image hero de 3,8 Mo en PNG est un gaspillage massif de bande passante à chaque visite de la page d'accueil."
-    },
-    {
-      "axe": "green-it",
-      "fichier": "script.js",
-      "ligne": 59,
-      "extrait": "setInterval(rafraichirStatut, 1000);",
-      "titre": "Polling de horaires.json toutes les secondes",
-      "probleme": "`rafraichirStatut` relance un `fetch(\"horaires.json\")` chaque seconde (lignes 27-33) pour un statut qui ne change qu'à l'ouverture ou à la fermeture, soit environ 3 600 requêtes par heure et par onglet, y compris onglet masqué. Le même fetch est aussi lancé une fois au chargement (ligne 58), juste avant ce polling.",
-      "severite": "critique",
-      "correction": "Supprimer le polling et calculer le statut côté client à partir de HORAIRES et de l'heure courante, ou, à défaut, espacer fortement la relance : `setInterval(rafraichirStatut, 5 * 60 * 1000);` en ne relançant que si `document.visibilityState === \"visible\"`.",
-      "reference": "RGESN / CNUMR BP : limiter les requêtes réseau inutiles et le polling à intervalle court",
-      "source": "detection-green-it",
-      "ancrage": "exact",
-      "verification": "setInterval relance un fetch toutes les secondes, soit environ 3 600 requêtes par heure et par onglet, pour un statut quasi statique : c'est un gaspillage massif."
-    },
-    {
-      "axe": "green-it",
-      "fichier": "img/devanture.png",
-      "ligne": 1,
-      "extrait": "devanture.png",
-      "titre": "Photo de devanture de 3,8 Mo chargée sur la page d'accueil",
-      "probleme": "img/devanture.png pèse 3,8 Mo pour des dimensions de 1600×1100, et est utilisée par index.html:20. Elle est donc téléchargée à chaque visite de la page publique, ce qui alourdit fortement la page et pénalise les mobiles et les connexions lentes.",
-      "severite": "majeure",
-      "correction": "Exporter l'image en WebP (ou AVIF) redimensionnée à la largeur d'affichage réelle (1200 px maximum), viser moins de 300 Ko, puis remplacer la balise par <picture><source type=\"image/webp\" srcset=\"img/devanture.webp\"><img src=\"img/devanture.webp\" loading=\"lazy\" width=\"1200\" height=\"825\" alt=\"...\"></picture> (adapter le alt au contenu réel de l'image).",
-      "reference": "RGESN 2024 / CNUMR BP « Images : format et poids adaptés »",
-      "source": "structure",
-      "ancrage": "fichier binaire",
-      "verification": "Le poids de 3,8 Mo pour une photo PNG de 1600×1100 est confirmé par l'inventaire, et index.html:20 la cite. C'est un vrai défaut green IT: un format WebP ou AVIF compressé la ramènerait à environ 200 Ko. L'impact est net mais limité à une seule image, donc je classe en majeure et non en critique."
-    },
-    {
-      "axe": "green-it",
-      "fichier": "img/logo.png",
-      "ligne": 1,
-      "extrait": "logo.png",
-      "titre": "Logo PNG de 775 Ko pour une affichage en vignette",
-      "probleme": "img/logo.png pèse 775,2 Ko pour 600×600 px et est utilisée par index.html:13. Ce poids est disproportionné pour un logo, qui est en général affiché bien plus petit, et il est téléchargé sur chaque page.",
-      "severite": "majeure",
-      "correction": "Si le logo est vectoriel, le fournir en SVG (quelques Ko). Sinon, le convertir en WebP ou en PNG optimisé à 2× la taille d'affichage (par exemple 300×300 px) et viser moins de 50 Ko, en adaptant la référence dans index.html:13.",
-      "reference": "RGESN 2024 / CNUMR BP « Images : format et poids adaptés »",
-      "source": "structure",
-      "ancrage": "fichier binaire",
-      "verification": "Un logo PNG de 775 Ko (600×600) est très lourd et se charge sur chaque page (cité dans index.html:13). Le défaut est réel, avec un impact limité mais net. Un SVG ou un WebP/PNG optimisé et redimensionné pèserait quelques Ko."
-    },
-    {
-      "axe": "green-it",
-      "fichier": "index.html",
-      "ligne": 13,
-      "extrait": "<img src=\"img/logo.png\" class=\"logo\">",
-      "titre": "Logo de 775 Ko servi en 600×600 alors qu'il est affiché à 120 px",
-      "probleme": "logo.png pèse 775 Ko pour 600×600 px alors qu'il est affiché à environ 120 px dans l'en-tête : plusieurs centaines de Ko sont téléchargés pour rien à chaque chargement de page. Un fichier de 240 px en WebP rendrait le même rendu net sur écrans Retina pour une fraction du poids.",
-      "severite": "majeure",
-      "correction": "<img src=\"img/logo-240.webp\" width=\"120\" height=\"120\" class=\"logo\">",
-      "reference": "RGESN / CNUMR BP sur le poids et le format des images (dimensions adaptées, format WebP/AVIF)",
-      "source": "detection-green-it",
-      "ancrage": "exact",
-      "verification": "Un logo de 775 Ko en 600×600 affiché à environ 120 px est surdimensionné et gaspille de la bande passante à chaque page."
-    },
-    {
-      "axe": "green-it",
-      "fichier": "index.html",
-      "ligne": 7,
-      "extrait": "href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@100..900&family=Lobster",
-      "titre": "Trois familles de polices et axes de graisses complets chargés en bloquant le rendu",
-      "probleme": "La feuille de style charge Playfair Display sur toute la plage 100..900, Lobster et Roboto en six graisses, depuis un service tiers et de façon bloquante dans le head, alors que le site est une vitrine simple. Le poids n'est pas mesurable ici, mais le nombre de familles et de graisses est excessif pour l'usage et ajoute une requête tierce au premier affichage.",
-      "severite": "mineure",
-      "correction": "Ne garder que les familles et graisses réellement utilisées dans style.css, par exemple : <link href=\"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap\" rel=\"stylesheet\"> (ou auto-héberger les polices en WOFF2 sous-ensemblées)",
-      "reference": "RGESN / CNUMR BP sur les polices web (limiter familles et graisses, éviter les services tiers superflus)",
-      "source": "detection-green-it",
-      "ancrage": "exact",
-      "verification": "Trois familles de polices avec de nombreuses graisses sont chargées depuis un service tiers, ce qui est excessif pour un site vitrine."
+      "verification": "Une image PNG de 3,8 Mo sur la page d'accueil, sans format moderne ni srcset, est un gaspillage massif.",
+      "emplacements_lies": [
+        "img/devanture.png"
+      ]
     },
     {
       "axe": "green-it",
       "fichier": "index.html",
       "ligne": 9,
       "extrait": "<script src=\"https://code.jquery.com/jquery-3.7.1.js\"></script>",
-      "titre": "jQuery non minifié chargé de façon bloquante dans le head",
-      "probleme": "La bibliothèque est servie en version non minifiée (jquery-3.7.1.js au lieu de .min.js) et sans defer, donc elle bloque l'analyse du HTML avant le premier affichage. Une version minifiée plus légère et un chargement différé réduiraient le transfert et le temps de blocage.",
-      "severite": "mineure",
-      "correction": "<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\" defer></script>  (et ajouter defer à <script src=\"script.js\"> pour conserver l'ordre d'exécution)",
-      "reference": "RGESN / CNUMR BP sur les scripts (version minifiée en production, chargement différé des scripts bloquants)",
+      "titre": "jQuery non minifiée et bloquante chargée dans le head pour trois appels",
+      "probleme": "La bibliothèque entière, en version non minifiée (`jquery-3.7.1.js`), est téléchargée et exécutée avant le rendu, alors que script.js n'utilise que `.text()` (script.js:31), `.removeAttr()` (script.js:36) et `.on(\"submit\")` (script.js:52), trois fonctions natives du DOM.",
+      "severite": "majeure",
+      "correction": "Supprimer cette ligne, remplacer `$(...).text(x)` par `el.textContent = x`, `.removeAttr(n)` par `el.removeAttribute(n)` et `.on(\"submit\", f)` par `form.addEventListener(\"submit\", f)`, puis charger script.js avec `<script src=\"script.js\" defer></script>`.",
+      "reference": "RGESN 4.x / CNUMR BP : bibliothèques tierces (dépendance superflue, JavaScript natif) et performance de chargement",
       "source": "detection-green-it",
       "ancrage": "exact",
-      "verification": "jQuery est chargé en version non minifiée et sans defer, ce qui bloque le rendu. C'est un défaut distinct du manque de SRI."
+      "verification": "jQuery non minifiée est chargée de façon bloquante dans le head pour trois usages seulement, remplaçables par du JavaScript natif.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "index.html",
+      "ligne": 13,
+      "extrait": "<img src=\"img/logo.png\" class=\"logo\">",
+      "titre": "Logo de 775 Ko servi en 600×600 px alors qu'il est affiché à 120 px",
+      "probleme": "Le fichier logo.png pèse 775 Ko pour une image affichée à 120 px de côté (style.css:23-25) : plus de 95 % des octets sont inutiles à l'affichage. Le PNG n'a pas de version moderne ni de dimension adaptée.",
+      "severite": "majeure",
+      "correction": "Remplacer le fichier par une version WebP de 240 px (2× la taille affichée) et écrire `<img src=\"img/logo.webp\" class=\"logo\" width=\"120\" height=\"120\" alt=\"\">` si le logo est purement décoratif, ou garder un `alt` explicite s'il porte le nom de la boulangerie.",
+      "reference": "RGESN 4.x / CNUMR BP : images (dimensionnement et format adaptés)",
+      "source": "detection-green-it + fusion",
+      "ancrage": "exact",
+      "verification": "Le logo de 775 Ko est affiché à 120 px, donc presque tous les octets sont inutiles.",
+      "emplacements_lies": [
+        "img/logo.png"
+      ]
     },
     {
       "axe": "green-it",
       "fichier": "script.js",
-      "ligne": 60,
-      "extrait": "chargerCarte();",
-      "titre": "Script Google Maps chargé systématiquement au démarrage",
-      "probleme": "`chargerCarte()` injecte le script de l'API Google Maps à chaque chargement de page, même si la carte est sous la ligne de flottaison ou si l'utilisateur ne consulte jamais le plan d'accès. Ce tiers pèse sur le temps de chargement et les requêtes sortantes.",
-      "severite": "mineure",
-      "correction": "Différer l'appel avec un IntersectionObserver sur l'élément `#carte`, par exemple : `new IntersectionObserver((entries, obs) => { if (entries[0].isIntersecting) { chargerCarte(); obs.disconnect(); } }).observe(document.getElementById(\"carte\"));`",
-      "reference": "RGESN / CNUMR BP : charger les scripts tiers et ressources lourdes uniquement à la demande",
+      "ligne": 31,
+      "extrait": "$(\"#statut-ouverture\").text(data.ouvert",
+      "titre": "jQuery non minifiée chargée pour trois appels natifs",
+      "probleme": "La bibliothèque jQuery 3.7.1 complète, en version non minifiée et bloquante dans le head (index.html:9), n'est utilisée que pour `.text()` (ligne 31), `.removeAttr()` (ligne 36) et `.on(\"submit\")` (ligne 52). Ces trois usages sont couverts nativement par le DOM, la bibliothèque alourdit donc chaque chargement de page pour un gain nul.",
+      "severite": "majeure",
+      "correction": "Remplacer par `document.getElementById(\"statut-ouverture\").textContent = data.ouvert ? \"Ouvert en ce moment\" : \"Fermé en ce moment\";`, `document.getElementById(\"panneau-commande\").removeAttribute(\"hidden\");` et `document.getElementById(\"form-newsletter\").addEventListener(\"submit\", function (e) { ... });`, puis supprimer la balise `<script>` de jQuery à index.html:9.",
+      "reference": "RGESN 4.x / CNUMR BP « limiter le recours aux bibliothèques lourdes pour un usage minime »",
       "source": "detection-green-it",
       "ancrage": "exact",
-      "verification": "Le script tiers Google Maps est chargé dès le démarrage sans chargement différé, ce qui pèse sur le chargement. L'impact est limité et le correctif est une bonne pratique (lazy-load)."
-    }
-  ],
-  "ecartes_par_le_verificateur": [
+      "verification": "jQuery non minifiée et bloquante est chargée pour trois usages que le DOM natif couvre : poids inutile.",
+      "emplacements_lies": []
+    },
     {
+      "axe": "green-it",
+      "fichier": "script.js",
+      "ligne": 59,
+      "extrait": "setInterval(rafraichirStatut, 1000);",
+      "titre": "Relance de la lecture de horaires.json toutes les secondes",
+      "probleme": "La minuterie relance fetch(\"horaires.json\") (script.js:28) chaque seconde, indéfiniment, alors que le statut d'ouverture ne change qu'aux heures d'ouverture et de fermeture. Chaque visiteur génère ainsi environ 3 600 requêtes par heure pour un fichier qui ne change pas, sans cache ni arrêt.",
+      "severite": "majeure",
+      "correction": "Supprimer la ligne 59 et ne conserver que l'appel initial `rafraichirStatut();` (ligne 58) ; si un rafraîchissement périodique est voulu, le limiter par exemple à `setInterval(rafraichirStatut, 60 * 60 * 1000);` (une fois par heure) et ajouter `cache: \"no-cache\"` à l'appel fetch de la ligne 28.",
+      "reference": "RGESN 4.x / CNUMR BP « limiter les requêtes réseau inutiles » ; RGESN « réduire les appels serveur répétés »",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Le polling toutes les secondes de horaires.json n'a ni arrêt ni cache : gaspillage réel de requêtes, majeure d'après le barème.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
       "fichier": "index.html",
-      "ligne": 4,
-      "axe": "securite",
-      "titre": "Aucune Content-Security-Policy définie pour un site servi publiquement",
-      "raison": "Une CSP se définit surtout par en-tête HTTP, hors du fichier fourni. Le lien avec un paramètre d'URL de script.js n'est pas vérifiable ici, donc le constat est spéculatif.",
-      "doublon_de": null
+      "ligne": 7,
+      "extrait": "<link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Playfair",
+      "titre": "Trois familles de polices Google Fonts avec plages de graisses larges",
+      "probleme": "La feuille charge trois familles (Playfair Display en plage variable 100–900, Lobster, Roboto en six graisses) pour un site vitrine, ce qui ajoute plusieurs requêtes et fichiers de police à chaque visite.",
+      "severite": "mineure",
+      "correction": "Ne conserver que les familles et les graisses réellement utilisées dans style.css, par exemple `family=Roboto:wght@400;700` et `family=Playfair+Display:wght@700`, en supprimant les plages `100..900` et les graisses inutilisées.",
+      "reference": "RGESN 4.x / CNUMR BP : polices web (limiter les familles et les graisses chargées)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Trois familles de polices avec de larges plages de graisses alourdissent le chargement d'un site vitrine.",
+      "emplacements_lies": []
     },
     {
-      "fichier": "style.css",
-      "ligne": 32,
       "axe": "green-it",
-      "titre": "Image de la devanture servie en 1600 px et 3.8 Mo sur chaque chargement de l'accueil",
-      "raison": "Le poids et les dimensions de l'image ne sont pas visibles dans ce fichier CSS. width: 100% n'est pas la cause du téléchargement, qui dépend du fichier référencé dans le HTML.",
-      "doublon_de": null
-    },
-    {
       "fichier": "style.css",
-      "ligne": 24,
-      "axe": "green-it",
-      "titre": "Logo de 775 Ko et 600×600 affiché à 120 px",
-      "raison": "Le poids de 775 Ko et les dimensions 600×600 de logo.png ne sont pas vérifiables dans ce CSS. Le défaut éventuel se situe dans l'asset ou le HTML, pas à cette ligne.",
-      "doublon_de": null
+      "ligne": 14,
+      "extrait": "font-family: \"Lobster\", cursive;",
+      "titre": "Troisième famille de police web pour un seul titre",
+      "probleme": "Le site charge trois familles de polices web (Roboto, Lobster, Playfair Display) alors que Lobster ne sert qu'au titre h1 de l'en-tête. Chaque famille supplémentaire ajoute une requête et des fichiers de police téléchargés pour un usage minime.",
+      "severite": "mineure",
+      "correction": "Retirer Lobster et appliquer Playfair Display au h1 : h1 { font-family: \"Playfair Display\", serif; } (ou ne charger que la graisse utilisée).",
+      "reference": "RGESN 4.x / CNUMR BP (polices web : limiter le nombre de familles et de graisses)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "La police Lobster ne sert qu'au h1, ce qui ajoute une famille de police web supplémentaire à télécharger pour un usage minime. Le défaut est réel mais de faible impact.",
+      "emplacements_lies": []
     }
   ],
+  "ecartes_par_le_verificateur": [],
+  "doublons_fusionnes": [
+    {
+      "garde": "index.html:20",
+      "axe": "green-it",
+      "titre": "Photo de devanture de 3,8 Mo chargée en PNG sur la page d'accueil",
+      "ressources": [
+        "devanture.png"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "img/devanture.png",
+          "ligne": 1,
+          "source": "structure",
+          "severite": "majeure",
+          "titre": "Photo de devanture de 3,8 Mo chargée sur la page d'accueil"
+        }
+      ]
+    },
+    {
+      "garde": "index.html:13",
+      "axe": "green-it",
+      "titre": "Logo de 775 Ko servi en 600×600 px alors qu'il est affiché à 120 px",
+      "ressources": [
+        "logo.png"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "img/logo.png",
+          "ligne": 1,
+          "source": "structure",
+          "severite": "mineure",
+          "titre": "Logo PNG de 775 Ko pour un logo de 600×600 px"
+        }
+      ]
+    }
+  ],
+  "dependances_npm_audit": {
+    "outil": "npm audit",
+    "statut": "sans manifeste npm",
+    "paquets": []
+  },
   "carte": {
-    "resume": "Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) : horaires, faux formulaire de commande, inscription à la gazette et plan d'accès. Il n'y a ni backend, ni base de données, ni CI : c'est du HTML, du CSS et du JavaScript vanilla, avec jQuery 3.7.1 chargé depuis un CDN, servi tel quel par `python -m http.server` (README:10). Les seuls points d'entrée publics sont index.html, script.js, style.css, horaires.json et les images. Le fichier script.js expose en clair une clé API Google Maps (ligne 1), et l'URL accepte un paramètre `prenom` injecté dans innerHTML (lignes 11-14). Le front lit horaires.json toutes les secondes (ligne 59).",
+    "resume": "Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) : horaires, bouton de commande, formulaire de newsletter et carte. La pile est du HTML, CSS et JavaScript sans build, avec jQuery 3.7.1 chargé depuis un CDN. Il n'y a ni backend, ni base de données, ni CI, ni tâche planifiée. Le README indique un serveur `python -m http.server 8080` et précise « projet pédagogique : ne pas déployer ». Publiquement, le dépôt expose une clé API Google Maps en dur dans script.js:1, ainsi que des ressources tierces (Google Fonts, jQuery, Maps) chargées sans intégrité.",
     "roles": [
       {
         "chemin": "index.html",
@@ -401,21 +460,22 @@
         "role": "front"
       },
       {
-        "chemin": "horaires.json",
-        "role": "config"
-      },
-      {
         "chemin": "img/separateur.svg",
         "role": "front"
+      },
+      {
+        "chemin": "horaires.json",
+        "role": "config"
       }
     ],
     "pistes": [
       {
         "axe": "securite",
         "fichiers": [
-          "script.js"
+          "script.js",
+          "index.html"
         ],
-        "description": "Clé API Google Maps codée en dur : `const MAPS_API_KEY = \"AIza…[masqué]...\"` (ligne 1), réutilisée ligne 41 pour injecter `maps.googleapis.com/maps/api/js?key=...`. Toute visite du site expose la clé ; elle doit être restreinte par référent HTTP côté console Google, ou sortie du dépôt."
+        "description": "Clé API Google Maps codée en dur : `const MAPS_API_KEY = \"AIza…[masqué]…\"` (script.js:1), concaténée dans l'URL du script chargé dynamiquement par `chargerCarte()` (script.js:40-41). Elle est donc visible de tout visiteur, et rien ne la restreint côté dépôt."
       },
       {
         "axe": "securite",
@@ -423,7 +483,7 @@
           "script.js",
           "index.html"
         ],
-        "description": "XSS DOM : le paramètre d'URL `prenom` (ligne 11) est concaténé puis écrit via `innerHTML` (lignes 13-14) dans `#message-accueil` (index.html:25). Exemple : `index.html?prenom=<img src=x onerror=alert(1)>` exécute du code. Remplacer par `textContent`."
+        "description": "XSS DOM : le paramètre d'URL `prenom` est lu par `params.get(\"prenom\")` (script.js:11), concaténé sans échappement (script.js:14) puis injecté via `innerHTML` (script.js:13) dans `#message-accueil` (index.html:25). Une URL du type `?prenom=<img src=x onerror=…>` exécute du code."
       },
       {
         "axe": "securite",
@@ -431,7 +491,7 @@
           "index.html",
           "script.js"
         ],
-        "description": "Aucune Content-Security-Policy ni en-tête de sécurité (le serveur est `python -m http.server`, README:10). Combiné à l'XSS ci-dessus, aucun filet de sécurité. Scripts tiers chargés sans SRI : jQuery (index.html:9) et l'API Maps injectée dynamiquement (script.js:41)."
+        "description": "Ressources tierces sans intégrité ni CSP : jQuery est chargé depuis code.jquery.com sans attribut `integrity` (index.html:9), Google Fonts en CSS (index.html:7), et le script Maps est injecté sans SRI (script.js:40-42). Aucune balise `Content-Security-Policy` n'est présente dans index.html."
       },
       {
         "axe": "green-it",
@@ -439,7 +499,7 @@
           "script.js",
           "horaires.json"
         ],
-        "description": "`setInterval(rafraichirStatut, 1000)` (script.js:59) refait un `fetch(\"horaires.json\")` chaque seconde (lignes 27-33), soit environ 3 600 requêtes par heure et par onglet ouvert, pour un statut qui ne change qu'à l'ouverture ou la fermeture. Un intervalle de plusieurs minutes, ou une seule lecture, suffirait."
+        "description": "Polling agressif : `setInterval(rafraichirStatut, 1000)` (script.js:59) relance `fetch(\"horaires.json\")` toutes les secondes (script.js:28), sans `cache`, sans `.catch` et sans arrêt. Le statut reste « Chargement… » (index.html:33) si la requête échoue."
       },
       {
         "axe": "green-it",
@@ -449,14 +509,31 @@
           "index.html",
           "style.css"
         ],
-        "description": "Images surdimensionnées : `devanture.png` pèse 3.8 Mo pour 1600×1100 et s'affiche en pleine largeur (index.html:20, style.css:32-35) ; `logo.png` pèse 775 Ko pour 600×600 alors qu'il est affiché à 120 px (index.html:13, style.css:23-25). Une version WebP ou redimensionnée réduirait le poids de plusieurs Mo."
+        "description": "Images surdimensionnées : devanture.png pèse 3.8 Mo pour 1600×1100 (index.html:20), affichée à 100 % de largeur (style.css:32-35). logo.png pèse 775 Ko pour 600×600 (index.html:13), affiché à 120 px (style.css:23-25). Pas de format moderne ni de `srcset`."
+      },
+      {
+        "axe": "green-it",
+        "fichiers": [
+          "index.html",
+          "script.js"
+        ],
+        "description": "Poids de chargement : jQuery 3.7.1 est la version non minifiée (`jquery-3.7.1.js`, index.html:9), bloquante dans le `<head>`, pour trois usages seulement : `.text()` (script.js:31), `.removeAttr()` (script.js:36) et `.on(\"submit\")` (script.js:52). S'y ajoutent trois familles Google Fonts (index.html:7) et le script Maps."
+      },
+      {
+        "axe": "accessibilite",
+        "fichiers": [
+          "index.html",
+          "script.js",
+          "style.css"
+        ],
+        "description": "Bouton « Commander » en `<div class=\"bouton\" onclick=\"ouvrirCommande()\">` (index.html:40) : non focusable, sans `role=\"button\"`, inactif au clavier. Le focus visible est supprimé par `input:focus, button:focus { outline: none; }` (style.css:63-65), donc aucun indicateur de focus ne reste."
       },
       {
         "axe": "accessibilite",
         "fichiers": [
           "index.html"
         ],
-        "description": "Balise `<html>` sans attribut `lang` (index.html:2) : les lecteurs d'écran ne savent pas quelle langue utiliser. Le logo `<img src=\"img/logo.png\" class=\"logo\">` (ligne 13) n'a pas d'attribut `alt`, alors que l'image de la devanture (ligne 20) en a un."
+        "description": "Images et champs sans nom accessible : le logo `<img src=\"img/logo.png\" class=\"logo\">` n'a pas d'attribut `alt` (index.html:13). Le champ e-mail de la newsletter (index.html:49) n'a pas de `<label>` ni d'`aria-label`, seulement un `placeholder`."
       },
       {
         "axe": "accessibilite",
@@ -464,23 +541,15 @@
           "index.html",
           "style.css"
         ],
-        "description": "Champ e-mail `<input type=\"email\" name=\"email\" placeholder=\"Votre e-mail\">` (index.html:49) sans `<label>` ni `aria-label`, le placeholder seul sert d'étiquette. De plus `input:focus, button:focus { outline: none; }` (style.css:63-65) supprime l'indicateur de focus clavier."
+        "description": "Saut de niveau de titre : le `h1` (index.html:14) est suivi directement du `h4` « Bienvenue » (index.html:24), sans h2 ni h3. Le style de h4 est identique à celui de h2 (style.css:19-21), ce qui masque le saut de niveau visuellement. Les sections suivantes utilisent h2 (index.html:32, 38, 47, 55)."
       },
       {
         "axe": "accessibilite",
-        "fichiers": [
-          "index.html",
-          "style.css"
-        ],
-        "description": "Le bouton « Commander » est un `<div class=\"bouton\" onclick=\"ouvrirCommande()\">` (index.html:40). Un div n'est ni focusable ni activable au clavier, et n'a pas de rôle `button`. Remplacer par `<button type=\"button\">`. Le panneau `#panneau-commande` (ligne 41) n'est révélé qu'au clic."
-      },
-      {
-        "axe": "securite",
         "fichiers": [
           "index.html",
           "script.js"
         ],
-        "description": "Le formulaire de la gazette (index.html:48-51) n'envoie rien : `script.js:52-55` annule la soumission (`preventDefault`) et affiche un `alert`. L'adresse e-mail saisie est donc perdue sans aucun traitement. À signaler aux auditeurs pour ne pas la traiter comme une donnée collectée, mais aussi pour vérifier qu'aucun backend n'est attendu."
+        "description": "Carte non accessible : `<div id=\"carte\">` (index.html:56) reçoit une carte Google Maps via `initCarte()` (script.js:45-49), sans titre, sans `role` ni texte alternatif. L'adresse n'apparaît que dans le pied de page (index.html:61). Sans JavaScript, la liste des horaires `#liste-horaires` (index.html:34) reste vide, car elle est générée par `afficherHoraires()` (script.js:17-25)."
       }
     ]
   },

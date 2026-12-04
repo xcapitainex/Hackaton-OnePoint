@@ -1,0 +1,2216 @@
+{
+  "depot": "audit-02-api-node",
+  "source": "https://github.com/RoxaneGall/audit-02-api-node",
+  "commit": "1f7f724",
+  "genere_le": "2026-12-04T11:49:23+01:00",
+  "configuration": {
+    "modele_detection": "haiku",
+    "modele_verification": "sonnet",
+    "modele_cartographe": "haiku",
+    "verification": true,
+    "cartographe": true,
+    "paralleles": 6,
+    "npm_audit": true
+  },
+  "sobriete": {
+    "appels_modele": 48,
+    "appels_servis_par_cache": 0,
+    "echecs": 0,
+    "tokens_entree": 423418,
+    "tokens_sortie": 121885,
+    "cout_estime_usd": 0.3936,
+    "duree_cumulee_api_s": 583.5,
+    "par_etape": {
+      "cartographe": {
+        "appels": 1,
+        "tokens_entree": 21317,
+        "tokens_sortie": 9545,
+        "cout_usd": 0.0069,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-green-it": {
+        "appels": 14,
+        "tokens_entree": 129356,
+        "tokens_sortie": 25832,
+        "cout_usd": 0.0203,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-securite": {
+        "appels": 16,
+        "tokens_entree": 157505,
+        "tokens_sortie": 54686,
+        "cout_usd": 0.037,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "detection-accessibilite": {
+        "appels": 1,
+        "tokens_entree": 9429,
+        "tokens_sortie": 6362,
+        "cout_usd": 0.0038,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "structure": {
+        "appels": 1,
+        "tokens_entree": 11692,
+        "tokens_sortie": 13337,
+        "cout_usd": 0.0079,
+        "modele": [
+          "haiku"
+        ],
+        "modele_servi": [
+          "claude-haiku-5-5"
+        ]
+      },
+      "verification": {
+        "appels": 15,
+        "tokens_entree": 94119,
+        "tokens_sortie": 12123,
+        "cout_usd": 0.3177,
+        "modele": [
+          "sonnet"
+        ],
+        "modele_servi": [
+          "claude-sonnet-5-5"
+        ]
+      }
+    },
+    "duree_totale_s": 188.2
+  },
+  "constats": [
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 2,
+      "extrait": "<html>",
+      "titre": "Page sans attribut lang",
+      "probleme": "Le document n'indique pas sa langue, alors que le contenu est en français : les lecteurs d'écran risquent de le prononcer avec une mauvaise langue.",
+      "severite": "majeure",
+      "correction": "<html lang=\"fr\">",
+      "reference": "RGAA 8.3 / WCAG 3.1.1 Langue de la page",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le <html> n'a pas d'attribut lang alors que le contenu est en français.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 10,
+      "extrait": "<img src=\"https://reservsalles.villebrune.example/img/logo-mairie.png\"",
+      "titre": "Logo de la mairie sans attribut alt",
+      "probleme": "Le logo, qui identifie l'expéditeur du message, n'a pas d'alternative textuelle : le lecteur d'écran annonce le nom du fichier ou rien.",
+      "severite": "majeure",
+      "correction": "<img src=\"https://reservsalles.villebrune.example/img/logo-mairie.png\" alt=\"Mairie de Villebrune\" width=\"180\">",
+      "reference": "RGAA 1.1 / WCAG 1.1.1 Contenu non textuel",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "L'image du logo n'a pas d'attribut alt, ce qui est visible dans le code.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 18,
+      "extrait": "background:#f39c12;\"></span>",
+      "titre": "Statut indiqué uniquement par une pastille de couleur",
+      "probleme": "Le statut de la demande n'est transmis que par un carré orange sans texte d'état : un utilisateur daltonien ou un lecteur d'écran n'obtient aucune information sur l'état réel.",
+      "severite": "majeure",
+      "correction": "Ajouter le libellé de l'état à côté de la pastille, par exemple « Statut de la demande : en attente de validation », en plus de la couleur.",
+      "reference": "RGAA 3.1 / WCAG 1.4.1 Utilisation de la couleur",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "La pastille de couleur n'est accompagnée d'aucun texte d'état. Le libellé « Statut de la demande » n'indique pas la valeur du statut.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 25,
+      "extrait": "<td style=\"padding:16px 24px;color:#bbbbbb;font-size:10px;\">",
+      "titre": "Texte du pied de page au contraste insuffisant",
+      "probleme": "Le gris #bbbbbb sur fond blanc donne un contraste d'environ 1,9:1 pour un texte courant, très en deçà du seuil de 4,5:1 : le texte de la mention légale est difficilement lisible.",
+      "severite": "majeure",
+      "correction": "<td style=\"padding:16px 24px;color:#767676;font-size:12px;\">",
+      "reference": "RGAA 3.2 / WCAG 1.4.3 Contraste (minimum)",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le texte #bbbbbb sur fond blanc a un contraste d'environ 1,9:1, très inférieur à 4,5:1.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 3,
+      "extrait": "<head>",
+      "titre": "Balise title absente du gabarit",
+      "probleme": "Le head ne contient aucun <title> (seul meta charset est présent), donc le message n'a pas de titre de page identifiable pour les technologies d'assistance.",
+      "severite": "mineure",
+      "correction": "<title>Réservation n°{{numero}} – ReservSalles</title>",
+      "reference": "RGAA 8.5 / WCAG 2.4.2 Titre de page",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le head ne contient aucun <title>, ce qui est visible dans le code.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 7,
+      "extrait": "<table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\"",
+      "titre": "Table de mise en page sans role presentation",
+      "probleme": "Ce tableau sert uniquement à la mise en page mais n'est pas marqué comme présentationnel, si bien que les lecteurs d'écran l'annoncent comme tableau de données.",
+      "severite": "mineure",
+      "correction": "<table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" align=\"center\">",
+      "reference": "RGAA 5.6 / WCAG 1.3.1 Information et relations",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le tableau de mise en page n'a pas de role=presentation, ce qui est visible dans le code.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 15,
+      "extrait": "<p style=\"font-size:20px;font-weight:bold;\">Réservation n°{{numero}}</p>",
+      "titre": "Titre principal stylé en paragraphe",
+      "probleme": "Le titre « Réservation n°… » est un simple paragraphe mis en forme : aucun niveau de titre n'est déclaré, donc la structure du message n'est pas accessible par navigation de titres.",
+      "severite": "mineure",
+      "correction": "<h1 style=\"font-size:20px;font-weight:bold;margin:0 0 12px;\">Réservation n°{{numero}}</h1>",
+      "reference": "RGAA 9.1 / WCAG 1.3.1 Information et relations",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le titre est un simple <p> stylé, sans balise de titre.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 21,
+      "extrait": "<a href=\"https://reservsalles.villebrune.example/mes-reservations\"",
+      "titre": "Lien au libellé peu explicite",
+      "probleme": "Le lien « cliquez ici » ne décrit pas sa destination ni son action ; il ne se comprend qu'à partir de la phrase qui le précède, et il est isolé dans la liste des liens du message.",
+      "severite": "mineure",
+      "correction": "<a href=\"https://reservsalles.villebrune.example/mes-reservations\">Suivre ou annuler ma demande de réservation</a>",
+      "reference": "RGAA 6.1 / WCAG 2.4.4 Finalité des liens",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "Le libellé « cliquez ici » n'est pas explicite hors de son contexte.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "accessibilite",
+      "fichier": "src/templates/confirmation.html",
+      "ligne": 25,
+      "extrait": "<td style=\"padding:16px 24px;color:#bbbbbb;font-size:10px;\">",
+      "titre": "Taille de police fixe très petite",
+      "probleme": "Le pied de page est fixé à 10px, taille qui rend le texte difficile à lire et limite l'agrandissement confortable par l'utilisateur.",
+      "severite": "mineure",
+      "correction": "<td style=\"padding:16px 24px;color:#767676;font-size:12px;\">",
+      "reference": "WCAG 1.4.4 Redimensionnement du texte",
+      "source": "detection-accessibilite",
+      "ancrage": "exact",
+      "verification": "La police est fixée à 10px, ce qui est trop petit. C'est un défaut distinct du contraste, sur la même ligne.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": ".env",
+      "ligne": 3,
+      "extrait": "JWT_SECRET=",
+      "titre": "Secret de signature JWT réel versionné dans le fichier .env",
+      "probleme": "Le fichier `.env` (fichier réel, non `.example`) de la racine du dépôt contient une valeur non factice de `JWT_SECRET`. Quiconque connaît ce secret peut forger un jeton JWT signé, y compris avec un rôle « admin », et accéder aux routes /api/export/* protégées par ce rôle.",
+      "severite": "critique",
+      "correction": "Retirer `.env` du dépôt (`git rm --cached .env`), ajouter `.env` à `.gitignore`, purger l'historique (git filter-repo ou BFG), régénérer `JWT_SECRET` (par exemple `openssl rand -base64 48`) et le charger depuis l'environnement ou un gestionnaire de secrets ; laisser dans `.env.example` une valeur vide ou factice.",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP Secrets Management Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le fichier .env réel versionné contient un JWT_SECRET en dur, non factice, ce qui permet de forger des jetons.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": ".env",
+      "ligne": 6,
+      "extrait": "SMTP_PASSWORD=",
+      "titre": "Mot de passe SMTP réel versionné dans le fichier .env",
+      "probleme": "Le fichier `.env` versionné contient le mot de passe réel du compte SMTP `SMTP_USER` (noreply@villebrune.example). Toute personne ayant accès au dépôt peut se connecter à ce compte et envoyer des e-mails au nom de la mairie.",
+      "severite": "critique",
+      "correction": "Retirer `.env` du dépôt, ajouter `.env` à `.gitignore`, purger l'historique git, changer immédiatement le mot de passe du compte SMTP côté serveur de messagerie et fournir `SMTP_PASSWORD` uniquement via l'environnement ou un gestionnaire de secrets.",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP Secrets Management Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le fichier .env réel versionné contient le mot de passe SMTP en clair (Mair…[masqué]), donc un secret réel commité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 20,
+      "extrait": "\"node-serialize\": \"0.0.4\",",
+      "titre": "Paquet node-serialize vulnérable à l'exécution de code, sans correctif",
+      "probleme": "node-serialize 0.0.4 est affecté par GHSA-q4v7-4rhw-9hqm (exécution de code via IIFE) et aucune version corrigée n'existe. Son unique fonction est la désérialisation, ce qui ouvre une exécution de code à distance dès qu'il traite une donnée client.",
+      "severite": "critique",
+      "correction": "Supprimer la dépendance `node-serialize` et remplacer la désérialisation par `JSON.parse` sur un schéma validé.",
+      "reference": "OWASP A08:2021 Software and Data Integrity Failures / OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite + fusion",
+      "ancrage": "exact",
+      "verification": "node-serialize 0.0.4 a un avis d'exécution de code sans correctif, confirmé par npm audit.",
+      "emplacements_lies": [
+        "src/utils/preferences.js:1"
+      ]
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/middleware/authentification.js",
+      "ligne": 8,
+      "extrait": "const charge = jwt.decode(jeton);",
+      "titre": "Signature du jeton JWT jamais vérifiée (jwt.decode au lieu de jwt.verify)",
+      "probleme": "jwt.decode lit la charge utile sans contrôler la signature : n'importe quel jeton forgé est accepté, et le champ role lu en ligne 16 par exigerAdmin peut être fixé à \"admin\" par l'attaquant. Il obtient ainsi l'accès aux routes /api/export/* réservées aux services techniques et aux routes /api/reservations/* avec une identité usurpée.",
+      "severite": "critique",
+      "correction": "Remplacer la ligne par un contrôle avec vérification de signature dans un try/catch : try { const charge = jwt.verify(jeton, process.env.JWT_SECRET, { algorithms: [\"HS256\"] }); req.utilisateur = charge; return next(); } catch (e) { return res.status(401).json({ erreur: \"Jeton invalide\" }); }",
+      "reference": "OWASP A07:2021 Identification et authentification défaillantes ; OWASP A01:2021 Contrôle d'accès défaillant",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "jwt.decode ne vérifie pas la signature. Un jeton forgé est donc accepté, et le rôle admin lu à la ligne 16 peut être falsifié, ce qui contourne l'authentification.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 8,
+      "extrait": "const SECRET = process.env.JWT_SECRET ||",
+      "titre": "Secret de signature JWT de repli codé en dur",
+      "probleme": "Si la variable JWT_SECRET est absente, le secret de signature retombe sur une valeur littérale présente dans le dépôt : quiconque la connaît peut forger un jeton valide avec le rôle admin, ce qui contourne l'authentification et l'accès à /api/export/*.",
+      "severite": "critique",
+      "correction": "const SECRET = process.env.JWT_SECRET; if (!SECRET) throw new Error(\"JWT_SECRET est requis au démarrage\");",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Un secret JWT de repli est écrit en dur dans le code versionné, donc des jetons admin peuvent être forgés si la variable d'environnement est absente.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 29,
+      "extrait": "const sql = \"SELECT * FROM utilisateurs WHERE email = '\" + email",
+      "titre": "Injection SQL dans la requête de connexion",
+      "probleme": "L'e-mail saisi est concaténé directement dans la requête SQL de /login, ce qui permet de fermer la clause WHERE (ex. ' OR '1'='1' --) et d'obtenir la session de n'importe quel compte, y compris administrateur, sans mot de passe.",
+      "severite": "critique",
+      "correction": "const sql = \"SELECT * FROM utilisateurs WHERE email = ? AND mot_de_passe = ?\";  puis db.get(sql, [email, hacher(motDePasse)], function (err, utilisateur) {",
+      "reference": "OWASP A03:2021 Injection",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "L'e-mail est concaténé dans le SQL sans paramètre, ce qui donne une injection exploitable avec contournement d'authentification.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/export.js",
+      "ligne": 23,
+      "extrait": "fs.writeFileSync(path.join(DOSSIER, nom + \".csv\"), csv);",
+      "titre": "Données personnelles de toutes les réservations publiées dans un dossier accessible sans authentification",
+      "probleme": "L'export contient les identifiants d'utilisateur, les motifs et les tarifs de toutes les réservations, écrits dans `DOSSIER` (racine/exports, ligne 9 de ce fichier). Ce dossier est exposé publiquement avec listing par `src/server.js:28`, donc n'importe qui peut lister et télécharger ces données sans jeton.",
+      "severite": "critique",
+      "correction": "Écrire l'export dans un dossier non servi (ex. `const DOSSIER_PRIVE = path.join(__dirname, \"../../data/exports\");`), le transmettre uniquement via la route authentifiée `/fichier`, et supprimer le fichier après téléchargement.",
+      "reference": "OWASP A01:2021 Broken Access Control / A05:2021 Security Misconfiguration (exposition de données personnelles)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le CSV de toutes les réservations est écrit dans /exports, qui est exposé publiquement avec listing sans authentification (server.js:28).",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/export.js",
+      "ligne": 24,
+      "extrait": "exec(\"cd \" + DOSSIER + \" && zip \" + nom",
+      "titre": "Injection de commande système via le nom d'archive",
+      "probleme": "Le paramètre `req.query.nom` (ligne 15) n'est jamais validé et est concaténé dans une commande exécutée par le shell via `exec`. Un administrateur (ou quiconque détient un jeton admin) peut injecter des séparateurs de commande (ex. `nom=x;id`) et exécuter du code arbitraire sur le serveur.",
+      "severite": "critique",
+      "correction": "const nom = /^[\\w-]{1,50}$/.test(req.query.nom || \"\") ? req.query.nom : \"reservations\";  puis remplacer exec par : execFile(\"zip\", [nom + \".zip\", nom + \".csv\"], { cwd: DOSSIER }, function (err2) { ... });",
+      "reference": "OWASP A03:2021 Injection (OS command injection)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "`nom` vient de req.query et est concaténé sans validation dans une commande `exec` passée au shell : l'injection de commande est réelle.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/export.js",
+      "ligne": 32,
+      "extrait": "const fichier = path.join(DOSSIER, req.query.nom);",
+      "titre": "Lecture arbitraire de fichiers par traversée de répertoire",
+      "probleme": "`req.query.nom` est joint à `DOSSIER` sans contrôle, puis lu avec `readFileSync` (ligne 33) et renvoyé au client. Une valeur comme `nom=../../.env` permet de lire n'importe quel fichier du serveur, y compris les fichiers de configuration et secrets.",
+      "severite": "critique",
+      "correction": "const fichier = path.resolve(DOSSIER, String(req.query.nom || \"\")); if (!fichier.startsWith(DOSSIER + path.sep)) return res.status(400).end();",
+      "reference": "OWASP A01:2021 Broken Access Control (path traversal, CWE-22)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "`path.join(DOSSIER, req.query.nom)` n'est pas contrôlé, puis le fichier est lu et renvoyé : traversée de répertoire avec lecture arbitraire.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/reservations.js",
+      "ligne": 36,
+      "extrait": "router.put(\"/:id\", function (req, res, next) {",
+      "titre": "Modification de n'importe quelle réservation sans contrôle de propriété",
+      "probleme": "La route PUT charge la réservation par son seul identifiant (ligne 37) et ne vérifie ni `utilisateur_id` ni le rôle : tout utilisateur porteur d'un jeton valide peut modifier la réservation d'un autre, y compris son motif, sa salle et ses dates.",
+      "severite": "critique",
+      "correction": "db.get(\"SELECT * FROM reservations WHERE id = ? AND utilisateur_id = ?\", [req.params.id, req.utilisateur.id], function (err, resa) { ... }) ; prévoir une branche administrateur explicite, comme l'exige src/routes/export.js:11 pour les exports.",
+      "reference": "OWASP A01:2021 Contrôle d'accès défaillant / OWASP API1:2023 Broken Object Level Authorization",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "PUT /:id charge et modifie la réservation sans vérifier propriétaire ni rôle : IDOR en modification, confirmé par le code et la piste du cartographe.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/reservations.js",
+      "ligne": 40,
+      "extrait": "const maj = Object.assign(resa, req.body);",
+      "titre": "Mass assignment : le client impose statut, tarif et propriétaire",
+      "probleme": "`Object.assign(resa, req.body)` permet au client de réécrire `statut`, `tarif` et `utilisateur_id`, champs qui devraient être réservés à l'administration ; le `UPDATE` de la ligne 42 les enregistre tels quels, ce qui permet de réassigner une réservation à un autre utilisateur ou de modifier son tarif.",
+      "severite": "critique",
+      "correction": "const { salle_id, debut, fin, motif } = req.body; const maj = { ...resa, salle_id, debut, fin, motif }; // statut, tarif et utilisateur_id non modifiables ici (modification réservée à l'administration)",
+      "reference": "OWASP API3:2023 Broken Object Property Level Authorization / OWASP A04:2021 Conception non sécurisée",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Object.assign(resa, req.body) permet d'imposer statut, tarif et utilisateur_id, enregistrés par l'UPDATE : mass assignment sur statut/tarif/propriétaire = critique.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/reservations.js",
+      "ligne": 52,
+      "extrait": "router.delete(\"/:id\", function (req, res, next) {",
+      "titre": "Suppression de n'importe quelle réservation sans contrôle de propriété",
+      "probleme": "La route DELETE supprime directement la ligne ciblée par `req.params.id` (ligne 53) sans vérifier que la réservation appartient à l'utilisateur authentifié ni qu'il est administrateur : tout porteur d'un jeton valide peut effacer les réservations des autres associations.",
+      "severite": "critique",
+      "correction": "db.run(\"DELETE FROM reservations WHERE id = ? AND utilisateur_id = ?\", [req.params.id, req.utilisateur.id], function (err) { ... }) ; puis contrôler `this.changes` et répondre 404 si aucune ligne n'est supprimée, avec une branche administrateur explicite.",
+      "reference": "OWASP A01:2021 Contrôle d'accès défaillant / OWASP API1:2023 Broken Object Level Authorization",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "DELETE /:id supprime sans contrôle de propriété ni de rôle : IDOR en suppression.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/salles.js",
+      "ligne": 25,
+      "extrait": "db.all(\"SELECT * FROM salles WHERE nom LIKE '%\" + q + \"%'\"",
+      "titre": "Injection SQL sur la recherche de salles non authentifiée",
+      "probleme": "Le paramètre `req.query.q` est concaténé directement dans la requête SQL de la route publique GET /api/salles/recherche, sans authentification ni validation. Un attaquant distant peut sortir du littéral LIKE (par exemple avec `q=%' UNION SELECT ... --`) pour lire d'autres tables, notamment les réservations, ou altérer la base.",
+      "severite": "critique",
+      "correction": "db.all(\"SELECT * FROM salles WHERE nom LIKE ?\", [\"%\" + q + \"%\"], function (err, salles) {",
+      "reference": "OWASP A03:2021 Injection (CWE-89)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le paramètre req.query.q est concaténé dans la requête SQL d'une route publique, ce qui permet une injection SQL exploitable.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 26,
+      "extrait": "app.use(preferences.lire);",
+      "titre": "Désérialisation non sûre du cookie prefs appliquée à toutes les requêtes",
+      "probleme": "Ce middleware global est exécuté avant toutes les routes et utilise, selon utils/preferences.js:7-8, node-serialize (unserialize) sur le cookie `prefs` fourni par le client : un cookie forgé permet une exécution de code à distance sur le serveur, sans authentification.",
+      "severite": "critique",
+      "correction": "Supprimer cette ligne ; si les préférences sont nécessaires, remplacer dans utils/preferences.js:7-8 `serialize.unserialize(...)` par `JSON.parse(...)` (entouré d'un try/catch) et retirer la dépendance node-serialize du manifeste.",
+      "reference": "OWASP A08:2021 Software and Data Integrity Failures (désérialisation non sûre)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le middleware global désérialise le cookie prefs contrôlé par le client avec node-serialize, ce qui permet une exécution de code à distance.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/utils/mail.js",
+      "ligne": 10,
+      "extrait": "pass: process.env.SMTP_PASSWORD ||",
+      "titre": "Mot de passe SMTP en dur en valeur de repli",
+      "probleme": "Si la variable SMTP_PASSWORD est absente, le module utilise un mot de passe SMTP littéral écrit dans le code, versionné dans le dépôt. Quiconque a accès au dépôt peut se connecter au compte d'envoi de la mairie, et une absence de configuration en production passe silencieusement avec ce secret.",
+      "severite": "critique",
+      "correction": "Supprimer le repli et échouer au démarrage : `pass: process.env.SMTP_PASSWORD,` avec `if (!process.env.SMTP_PASSWORD) throw new Error(\"SMTP_PASSWORD requis\");` en tête de module. Changer immédiatement le mot de passe SMTP exposé, car il reste dans l'historique git.",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures (identifiants codés en dur)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Mot de passe SMTP littéral en valeur de repli dans le code versionné : secret réel commité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/utils/preferences.js",
+      "ligne": 8,
+      "extrait": "req.preferences = serialize.unserialize(brut);",
+      "titre": "Désérialisation non sûre du cookie `prefs` avec node-serialize",
+      "probleme": "Le cookie `prefs`, entièrement contrôlé par le client, est décodé en base64 puis passé à `serialize.unserialize` (node-serialize 0.0.4, CVE-2017-5941) : un attaquant forge un cookie contenant une fonction sérialisée, exécutée côté serveur à la réception de la requête. Le middleware `lire` est monté globalement (`app.use(preferences.lire)`) avant toutes les routes, donc n'importe quelle requête déclenche la faille, sans authentification.",
+      "severite": "critique",
+      "correction": "Supprimer `node-serialize` et lire un JSON validé : `let p; try { p = JSON.parse(brut); } catch { p = {}; }` puis `req.preferences = { langue: typeof p.langue === \"string\" ? p.langue : \"fr\", vue: typeof p.vue === \"string\" ? p.vue : \"mois\" };` (et retirer `const serialize = require(\"node-serialize\");` ligne 1 ainsi que la dépendance du manifeste).",
+      "reference": "OWASP A08:2021 Software and Data Integrity Failures ; OWASP Deserialization Cheat Sheet ; CVE-2017-5941 (node-serialize)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le cookie `prefs` est contrôlé par le client. Il est décodé puis passé à `serialize.unserialize` (CVE-2017-5941), ce qui permet une exécution de code à distance. Le middleware est monté globalement, donc la faille est exploitable sans authentification.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "Dockerfile",
+      "ligne": 4,
+      "extrait": "COPY . .",
+      "titre": "Image construite avec tout le contexte, dont .env et data/",
+      "probleme": "COPY . . copie l'intégralité du dépôt dans l'image, y compris le fichier .env (secrets) et le dossier data/ (base SQLite), et aucun .dockerignore ne les exclut ; ces secrets restent lisibles dans les couches de l'image.",
+      "severite": "majeure",
+      "correction": "Ajouter un fichier .dockerignore à la racine contenant « .env », « .env.*», « !.env.example », « data/ », « node_modules/ » et « .git/ » avant le COPY . .",
+      "reference": "OWASP Docker Security Cheat Sheet / OWASP A05:2021 Security Misconfiguration",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "COPY . . sans .dockerignore embarque .env et data/ dans les couches de l'image (image Docker qui embarque .env = majeure).",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "Dockerfile",
+      "ligne": 8,
+      "extrait": "CMD [\"npm\", \"run\", \"dev\"]",
+      "titre": "Processus exécuté en root, aucune directive USER",
+      "probleme": "Aucune instruction USER n'est définie, donc le processus Node tourne avec les droits root dans le conteneur ; une compromission de l'application donne un accès root au conteneur et à ses volumes.",
+      "severite": "majeure",
+      "correction": "Ajouter « USER node » avant la ligne CMD (l'image node fournit l'utilisateur non privilégié « node ») et s'assurer que /app lui appartient via COPY --chown=node:node.",
+      "reference": "CIS Docker Benchmark 4.1 (utilisateur non root) / OWASP Docker Security Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Aucune directive USER : le processus tourne en root, défaut réel visible ; la ligne la plus pertinente est la CMD finale.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 12,
+      "extrait": "\"body-parser\": \"1.18.2\",",
+      "titre": "body-parser 1.18.2 affecté par des dénis de service",
+      "probleme": "La version 1.18.2 est touchée par GHSA-qwcr-r2fm-qrc7 (DoS avec encodage URL, <1.20.3) et GHSA-27r3-jxmh-p828 (DoS par octets après un corps compressé, <1.20.9), ce qui permet d'immobiliser le serveur avec des requêtes malveillantes.",
+      "severite": "majeure",
+      "correction": "Passer à `\"body-parser\": \"1.20.9\"` au minimum.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "body-parser 1.18.2 est touché par deux avis de déni de service de gravité haute, confirmés par npm audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 15,
+      "extrait": "\"express\": \"4.16.0\",",
+      "titre": "Express 4.16.0 affecté par une redirection ouverte et une XSS via redirect",
+      "probleme": "Express 4.16.0 est touché par GHSA-rv95-896h-c2vc (redirection ouverte sur URL malformées, <4.19.2) et GHSA-qw6h-vgh9-j6wx (XSS via response.redirect(), <4.20.0), avec de nombreuses dépendances transitives anciennes.",
+      "severite": "majeure",
+      "correction": "Passer à `\"express\": \"4.20.0\"` au minimum, puis valider les URL passées à `res.redirect()`.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components / OWASP A03:2021 Injection",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "express 4.16.0 est touché par des avis de redirection ouverte et de XSS via redirect, confirmés par npm audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 16,
+      "extrait": "\"jsonwebtoken\": \"8.5.0\",",
+      "titre": "jsonwebtoken 8.5.0 affecté par un contournement de vérification de signature",
+      "probleme": "La version 8.5.0 est touchée par GHSA-qwph-4952-7xr6 (contournement de la validation de signature via l'algorithme par défaut de jwt.verify, versions <9.0.0) et par GHSA-8cf7-32gw-wr33 (type de clé non restreint, versions <=8.5.1), ce qui permet de forger des jetons d'authentification.",
+      "severite": "majeure",
+      "correction": "Passer à `\"jsonwebtoken\": \"9.0.0\"` au minimum et imposer l'algorithme dans chaque appel : `jwt.verify(token, secret, { algorithms: [\"HS256\"] })`.",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite + fusion",
+      "ancrage": "exact",
+      "verification": "jsonwebtoken 8.5.0 est touché par des avis de contournement de validation de signature, confirmés par npm audit.",
+      "emplacements_lies": [
+        "src/middleware/authentification.js:1"
+      ]
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 17,
+      "extrait": "\"lodash\": \"4.17.11\",",
+      "titre": "lodash 4.17.11 affecté par pollution de prototype et injection de code",
+      "probleme": "La version 4.17.11 est touchée par GHSA-jf85-cpcp-j695 (pollution de prototype critique, <4.17.12), GHSA-35jh-r3h4-6jhm (injection de commande, <4.17.21) et GHSA-r5fr-rjxr-66jc (injection de code via _.template, <=4.17.23).",
+      "severite": "majeure",
+      "correction": "Passer à `\"lodash\": \"4.17.21\"` au minimum, puis à la première version non visée par l'avis GHSA-r5fr-rjxr-66jc.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "lodash 4.17.11 est touché par plusieurs avis de pollution de prototype et d'injection, confirmés par npm audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 18,
+      "extrait": "\"moment\": \"2.24.0\",",
+      "titre": "moment 2.24.0 affecté par un parcours de chemin et une ReDoS",
+      "probleme": "La version 2.24.0 est touchée par GHSA-8hfj-j24r-96c4 (parcours de répertoire via moment.locale, <2.29.2) et GHSA-wc69-rhjr-hc9g (expression régulière inefficace, <2.29.4).",
+      "severite": "majeure",
+      "correction": "Passer à `\"moment\": \"2.29.4\"` au minimum.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "moment 2.24.0 est touché par un avis de parcours de chemin et un avis de ReDoS, confirmés par npm audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 19,
+      "extrait": "\"morgan\": \"1.9.0\",",
+      "titre": "morgan 1.9.0 affecté par une injection de code et une falsification de journaux",
+      "probleme": "La version 1.9.0 est touchée par GHSA-gwg9-rgvj-4h5j (injection de code, critique, <1.9.1) et par plusieurs avis de falsification de journaux (GHSA-9f6g-j8ch-79g4, <1.12.1), exploitables via les en-têtes et l'utilisateur distant.",
+      "severite": "majeure",
+      "correction": "Passer à `\"morgan\": \"1.12.1\"` au minimum.",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components / OWASP A09:2021 Security Logging and Monitoring Failures",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "morgan 1.9.0 est touché par un avis d'injection de code et plusieurs avis de falsification de journaux, confirmés par npm audit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 21,
+      "extrait": "\"nodemailer\": \"6.4.2\",",
+      "titre": "nodemailer 6.4.2 affecté par injection de commande et dénis de service",
+      "probleme": "La version 6.4.2 est touchée par GHSA-48ww-j4fc-435p (injection de commande, <6.4.16), GHSA-v53p-9fqp-m79j (backtracking quadratique dans addressparser, <=10.0.5) et plusieurs autres avis de gravité haute, dont une lecture de fichiers arbitraires via l'option raw.",
+      "severite": "majeure",
+      "correction": "Passer à `\"nodemailer\": \"10.0.6\"` au minimum, soit la première version non visée par GHSA-v53p-9fqp-m79j, puis valider les adresses e-mail saisies.",
+      "reference": "OWASP A03:2021 Injection / OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite + fusion",
+      "ancrage": "exact",
+      "verification": "nodemailer 6.4.2 est touché par de nombreux avis, dont une injection de commande, confirmés par npm audit.",
+      "emplacements_lies": [
+        "src/utils/mail.js:3"
+      ]
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 23,
+      "extrait": "\"request\": \"2.88.0\",",
+      "titre": "Paquet request déprécié et affecté par une SSRF",
+      "probleme": "request 2.88.0 est touché par GHSA-p8p7-x288-28g6 (Server-Side Request Forgery, <=2.88.2), et son auteur l'a déclaré déprécié ; aucune correction n'est publiée sur cette branche.",
+      "severite": "majeure",
+      "correction": "Supprimer `request` et utiliser le client HTTP natif (`fetch`) ou un client maintenu, avec une liste blanche d'hôtes pour toute URL construite à partir de données.",
+      "reference": "OWASP A10:2021 Server-Side Request Forgery / OWASP A06:2021 Vulnerable and Outdated Components",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "request 2.88.0 est déprécié et touché par un avis de SSRF, sans correctif sur cette branche.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 24,
+      "extrait": "\"serve-index\": \"1.9.1\",",
+      "titre": "Listing de répertoire activé sur /exports, exposé publiquement",
+      "probleme": "serve-index sert uniquement à afficher le listing d'un dossier ; d'après l'inventaire, le dossier statique /exports est exposé sans authentification avec ce listing, ce qui rend lisibles par tous les exports produits par l'API.",
+      "severite": "majeure",
+      "correction": "Retirer `serve-index` et ne pas exposer /exports en statique public ; servir les exports uniquement via une route authentifiée qui vérifie le rôle admin.",
+      "reference": "OWASP A01:2021 Broken Access Control / OWASP A05:2021 Security Misconfiguration",
+      "source": "detection-securite + fusion",
+      "ancrage": "exact",
+      "verification": "serve-index sert à lister le contenu de /exports, exposé sans authentification d'après l'inventaire : c'est un listing de répertoire public.",
+      "emplacements_lies": [
+        "src/server.js:8"
+      ]
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 11,
+      "extrait": "return crypto.createHash(\"md5\").update(motDePasse).digest(\"hex\");",
+      "titre": "Mots de passe hachés en MD5 sans sel",
+      "probleme": "MD5 est rapide et sans sel : une base de comptes volée se craque hors ligne très facilement, et les mots de passe identiques ont la même empreinte.",
+      "severite": "majeure",
+      "correction": "Remplacer MD5 par un hachage lent et salé (bcrypt, argon2 ou scrypt) : par exemple bcrypt.hashSync(motDePasse, 12), puis vérifier avec bcrypt.compareSync après avoir lu le compte par e-mail, au lieu de comparer les empreintes dans le SQL.",
+      "reference": "OWASP A02:2021 Cryptographic Failures / OWASP Password Storage Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "MD5 sans sel est inadapté au stockage des mots de passe, et le défaut est visible dans le code.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 21,
+      "extrait": "mail.bienvenue({ id: this.lastID, email, association, motDePasse });",
+      "titre": "Mot de passe en clair transmis au module d'envoi d'e-mails",
+      "probleme": "Le mot de passe saisi à l'inscription est passé en clair à mail.bienvenue alors qu'un e-mail de bienvenue n'en a pas besoin : la donnée sensible sort de la route d'authentification et peut être journalisée ou transmise avec le message.",
+      "severite": "majeure",
+      "correction": "mail.bienvenue({ id: this.lastID, email, association });",
+      "reference": "OWASP Authentication Cheat Sheet (secrets non journalisés) / RGPD art. 32",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le mot de passe en clair est transmis à mail.bienvenue, et le cartographe indique qu'il y est journalisé.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 27,
+      "extrait": "router.post(\"/login\", function (req, res, next) {",
+      "titre": "Route de connexion sans limitation des tentatives",
+      "probleme": "Rien ne borne le nombre d'essais sur /login : un attaquant peut tester des mots de passe en force brute sur un compte sans être freiné.",
+      "severite": "majeure",
+      "correction": "Ajouter un limiteur de débit (ex. express-rate-limit) sur la route : router.post(\"/login\", limiteConnexion, function (req, res, next) {",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP Authentication Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "La définition de la route de connexion ne contient aucun limiteur de débit, donc la force brute n'est pas freinée.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 34,
+      "extrait": "res.status(401).json({ erreur: existe ? \"Mot de passe incorrect\"",
+      "titre": "Énumération des comptes via les messages de connexion",
+      "probleme": "Le message distingue « Mot de passe incorrect » de « Aucun compte pour cet e-mail » : un attaquant peut savoir quelles adresses ont un compte, ce qui prépare le ciblage par force brute ou hameçonnage.",
+      "severite": "majeure",
+      "correction": "Renvoyer un message unique : res.status(401).json({ erreur: \"E-mail ou mot de passe incorrect\" }); et supprimer la requête de vérification d'existence (lignes 33-35).",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Les deux messages d'erreur distincts permettent d'énumérer les comptes.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 38,
+      "extrait": "const jeton = jwt.sign({ id: utilisateur.id, email",
+      "titre": "Jeton JWT émis sans expiration",
+      "probleme": "Le jeton signé avec jwt.sign ne porte aucun champ exp : une fois émis, il reste valable indéfiniment, même après changement de mot de passe ou de rôle.",
+      "severite": "majeure",
+      "correction": "const jeton = jwt.sign({ id: utilisateur.id, email: utilisateur.email, role: utilisateur.role }, SECRET, { expiresIn: \"2h\" });",
+      "reference": "OWASP A07:2021 Identification and Authentication Failures / OWASP JWT Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "jwt.sign est appelé sans expiresIn, donc le jeton ne expire jamais.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 39,
+      "extrait": "res.json({ jeton, utilisateur });",
+      "titre": "Hash du mot de passe renvoyé dans la réponse de connexion",
+      "probleme": "La réponse renvoie la ligne complète de la table utilisateurs, donc la colonne mot_de_passe (empreinte MD5) est exposée au client.",
+      "severite": "majeure",
+      "correction": "const { mot_de_passe, ...publique } = utilisateur; res.json({ jeton, utilisateur: publique });",
+      "reference": "OWASP A02:2021 Cryptographic Failures / OWASP API3:2019 Excessive Data Exposure",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "La ligne complète de l'utilisateur, avec l'empreinte du mot de passe, est renvoyée au client.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/auth.js",
+      "ligne": 43,
+      "extrait": "router.post(\"/mot-de-passe-oublie\", function (req, res) {",
+      "titre": "Jeton de réinitialisation jamais stocké ni vérifié, sans limitation",
+      "probleme": "Le jeton généré à la ligne 44 n'est ni enregistré en base ni rattaché à un compte, et aucune route ne le vérifie : la réinitialisation ne peut pas être sécurisée, et la route envoie des e-mails sans limite à n'importe quelle adresse.",
+      "severite": "majeure",
+      "correction": "Stocker en base un hachage du jeton avec une date d'expiration associée à l'utilisateur, créer la route de confirmation qui vérifie ce hachage et l'expiration avant de changer le mot de passe, et appliquer un limiteur de débit à cette route.",
+      "reference": "OWASP Forgot Password Cheat Sheet / OWASP A07:2021 Identification and Authentication Failures",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le jeton de réinitialisation n'est ni stocké ni vérifiable, et la définition de la route n'a pas de limiteur de débit.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/export.js",
+      "ligne": 21,
+      "extrait": "csv = csv + [l.id, l.salle_id, l.utilisateur_id, l.debut, l.fin, l.motif",
+      "titre": "Injection CSV : cellules non neutralisées et séparateur non échappé",
+      "probleme": "Le champ `motif`, saisi par l'utilisateur, est écrit tel quel dans le CSV. Une valeur commençant par `=`, `+`, `-` ou `@` (ex. `=HYPERLINK(...)`) est interprétée comme une formule à l'ouverture du tableur par l'administrateur, et un `;` dans le motif décale les colonnes.",
+      "severite": "majeure",
+      "correction": "const cellule = function (v) { const s = String(v == null ? \"\" : v); return /^[=+\\-@]/.test(s) ? \"'\" + s : s.replace(/;/g, \",\"); }; puis : csv = csv + [l.id, l.salle_id, l.utilisateur_id, l.debut, l.fin, l.motif, l.statut, l.tarif].map(cellule).join(\";\") + \"\\n\";",
+      "reference": "OWASP CSV Injection (Cheat Sheet « CSV Injection ») / OWASP A03:2021 Injection",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le motif saisi par l'utilisateur est écrit tel quel dans le CSV, sans neutralisation des préfixes de formule ni échappement du séparateur.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/export.js",
+      "ligne": 23,
+      "extrait": "fs.writeFileSync(path.join(DOSSIER, nom + \".csv\"), csv);",
+      "titre": "Écriture de fichier hors du dossier d'export par traversée de répertoire",
+      "probleme": "`nom` (ligne 15, non validé) est joint à `DOSSIER` avant l'écriture : `nom=../../fichier` écrit un fichier `.csv` à un emplacement arbitraire du serveur, avec le contenu des réservations.",
+      "severite": "majeure",
+      "correction": "Valider `nom` avec une liste blanche de caractères (ex. `/^[\\w-]{1,50}$/`) avant la ligne 23, ou utiliser `path.basename(nom)` et vérifier que le chemin résolu reste dans DOSSIER.",
+      "reference": "OWASP A01:2021 Broken Access Control (CWE-22 path traversal)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "`nom` non validé est joint au chemin d'écriture, donc le fichier .csv peut être écrit hors du dossier d'export.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/routes/reservations.js",
+      "ligne": 12,
+      "extrait": "db.get(\"SELECT * FROM reservations WHERE id = ?\", [req.params.id]",
+      "titre": "Lecture de n'importe quelle réservation (IDOR) avec données personnelles exposées",
+      "probleme": "`SELECT *` renvoie toute réservation demandée par identifiant sans contrôle de propriété : un utilisateur authentifié peut lire le motif, les dates, le tarif et `utilisateur_id` des réservations d'autres associations en incrémentant l'identifiant.",
+      "severite": "majeure",
+      "correction": "db.get(\"SELECT id, salle_id, debut, fin, motif, statut, tarif FROM reservations WHERE id = ? AND utilisateur_id = ?\", [req.params.id, req.utilisateur.id], function (err, resa) { ... }) ; branche administrateur explicite si nécessaire.",
+      "reference": "OWASP A01:2021 Contrôle d'accès défaillant / OWASP API1:2023 Broken Object Level Authorization",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "GET /:id renvoie toute réservation sans contrôle de propriété : IDOR en lecture, majeure.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 21,
+      "extrait": "app.use(cors({ origin: \"*\", credentials: true }));",
+      "titre": "CORS ouvert à toutes les origines avec credentials",
+      "probleme": "Le réglage origin \"*\" combiné à credentials: true autorise toute origine à appeler l'API avec les identifiants de l'utilisateur ; la configuration est incohérente et trop permissive pour une API de données personnelles.",
+      "severite": "majeure",
+      "correction": "Remplacer par une liste blanche explicite : `app.use(cors({ origin: [\"https://reservsalles.exemple.fr\"], credentials: true }));` (ou retirer credentials si l'authentification se fait uniquement par en-tête Bearer).",
+      "reference": "OWASP A05:2021 Security Misconfiguration (CORS)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "CORS avec origin \"*\" et credentials: true est une configuration permissive et incohérente.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 28,
+      "extrait": "app.use(\"/exports\", express.static(path.join(__dirname, \"../exports\")))",
+      "titre": "Dossier des exports publiquement accessible avec listing, contournant le jeton admin",
+      "probleme": "Le dossier exports est servi sans authentification avec serveIndex : n'importe qui liste et télécharge les fichiers générés par /api/export (réservations, données des associations), alors que cette route exige un jeton admin.",
+      "severite": "majeure",
+      "correction": "Supprimer la ligne 28 et ne servir les fichiers d'export que via la route /api/export protégée par le jeton admin (routes/export.js), sans serveIndex.",
+      "reference": "OWASP A01:2021 Broken Access Control",
+      "source": "detection-securite",
+      "ancrage": "corrigé",
+      "verification": "/exports est servi avec listing et sans authentification, alors que les routes d'export exigent un jeton admin ; c'est un listing de répertoire exposant des données (majeure).",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 41,
+      "extrait": "res.status(500).json({ erreur: err.message, pile: err.stack });",
+      "titre": "Pile d'appels et message d'erreur renvoyés au client",
+      "probleme": "Le gestionnaire d'erreurs renvoie err.stack au client, ce qui révèle chemins de fichiers, structure interne et versions des dépendances, facilitant l'attaque.",
+      "severite": "majeure",
+      "correction": "`res.status(500).json({ erreur: \"Erreur interne du serveur\" });` (le détail reste dans le console.error de la ligne 40).",
+      "reference": "OWASP A05:2021 Security Misconfiguration / OWASP A09:2021 (fuite d'informations)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "err.stack est renvoyé au client, ce qui divulgue des détails internes.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/utils/mail.js",
+      "ligne": 20,
+      "extrait": "console.log(\"Nouveau compte :\", JSON.stringify(utilisateur));",
+      "titre": "Objet utilisateur entier journalisé dans la console",
+      "probleme": "La fonction écrit dans les journaux l'intégralité de l'objet `utilisateur` (e-mail, association et tout autre champ transmis par l'appelant), donc des données personnelles, et tout champ sensible ajouté par l'appelant (mot de passe en clair) se retrouve dans les logs.",
+      "severite": "majeure",
+      "correction": "Ne journaliser que l'événement, sans données personnelles : `console.log(\"Nouveau compte créé\");`",
+      "reference": "OWASP A09:2021 Security Logging and Monitoring Failures / RGPD art. 32 (données personnelles journalisées)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "L'objet utilisateur est journalisé en entier, et auth.js y passe motDePasse en clair : fuite de données personnelles et de mot de passe dans les logs.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": ".gitignore",
+      "ligne": 2,
+      "extrait": "data/",
+      "titre": "Fichier .env absent du .gitignore",
+      "probleme": "Le .gitignore n'exclut que node_modules/ et data/ : un fichier .env créé à partir de .env.example (qui porte les secrets de l'application, notamment la clé JWT) peut être ajouté au dépôt par un simple git add . et versionné.",
+      "severite": "mineure",
+      "correction": "Ajouter une ligne « .env » à la fin du fichier .gitignore (ligne 3), en conservant .env.example versionné.",
+      "reference": "OWASP A05:2021 Security Misconfiguration / OWASP Cheat Sheet Secrets Management",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Le .gitignore n'exclut ni .env ni ses variantes, donc un .env créé depuis .env.example peut être versionné par erreur. C'est une bonne pratique manquante et elle est bien décrite.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "Dockerfile",
+      "ligne": 1,
+      "extrait": "FROM node:latest",
+      "titre": "Image de base non épinglée (tag latest)",
+      "probleme": "Le tag latest change à chaque nouvelle version de Node, ce qui rend le build non reproductible et peut introduire silencieusement une version majeure non testée, sans aucune version fixe pour l'audit.",
+      "severite": "mineure",
+      "correction": "Remplacer par une version précise et de préférence épinglée par digest, par exemple « FROM node:<version LTS fixée>-alpine@sha256:<digest> ».",
+      "reference": "CIS Docker Benchmark 4.7 (images de base épinglées) / OWASP Docker Security Cheat Sheet",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Tag node:latest non épinglé, build non reproductible : bonne pratique réelle.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "Dockerfile",
+      "ligne": 8,
+      "extrait": "CMD [\"npm\", \"run\", \"dev\"]",
+      "titre": "Conteneur lancé avec la commande de développement (nodemon)",
+      "probleme": "CMD démarre « npm run dev », donc nodemon (outil de développement, surveillance des fichiers) en production ; le serveur n'est pas lancé directement par node et l'image installe les devDependencies via « npm install » ligne 5.",
+      "severite": "mineure",
+      "correction": "Remplacer par « CMD [\"node\", \"server.js\"] » et installer sans devDependencies avec « RUN npm install --omit=dev » à la ligne 5.",
+      "reference": "OWASP A05:2021 Security Misconfiguration / Docker Best Practices (processus de production)",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Image exécutée avec nodemon/devDependencies en production : mauvaise pratique réelle mais d'impact limité côté sécurité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "package.json",
+      "ligne": 11,
+      "extrait": "\"dependencies\": {",
+      "titre": "Absence de lockfile : versions transitives non figées",
+      "probleme": "Les dépendances sont épinglées en version exacte, mais le dépôt ne contient pas de package-lock.json ; les dépendances transitives (cookie, qs, send, update-notifier, node-pre-gyp) sont donc résolues à l'installation et peuvent différer entre environnements, et le Dockerfile repose sur `node:latest`.",
+      "severite": "mineure",
+      "correction": "Générer et versionner `package-lock.json` avec `npm install --package-lock-only`, puis installer avec `npm ci` dans le Dockerfile et épingler l'image Node (ex. `node:<version LTS>`).",
+      "reference": "OWASP A06:2021 Vulnerable and Outdated Components / OWASP A08:2021 Software and Data Integrity Failures",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Il n'y a pas de lockfile, donc les dépendances transitives ne sont pas figées. C'est une bonne pratique manquante, d'impact limité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 19,
+      "extrait": "const app = express();",
+      "titre": "En-têtes de sécurité absents (helmet) sur une application exposée",
+      "probleme": "L'application écoute publiquement sur 0.0.0.0 sans en-têtes de sécurité (CSP, X-Content-Type-Options, X-Frame-Options) et sans désactivation de X-Powered-By, ce qui expose la pile technique et laisse les protections navigateur inactives.",
+      "severite": "mineure",
+      "correction": "Ajouter `app.disable(\"x-powered-by\");` juste après la ligne 19 et utiliser le middleware helmet (`app.use(require(\"helmet\")());`, dépendance à ajouter au manifeste).",
+      "reference": "OWASP Cheat Sheet HTTP Headers / OWASP A05:2021 Security Misconfiguration",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Aucun helmet ni désactivation de X-Powered-By n'apparaît dans le fichier ; c'est une absence de durcissement.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "securite",
+      "fichier": "src/server.js",
+      "ligne": 23,
+      "extrait": "app.use(bodyParser.json({ limit: \"50mb\" }));",
+      "titre": "Limite de taille des corps JSON à 50 Mo sur des routes publiques",
+      "probleme": "Les routes /api/auth et /api/salles sont accessibles sans authentification et acceptent des corps de 50 Mo (idem ligne 24 pour urlencoded), ce qui permet d'épuiser la mémoire du serveur avec peu de requêtes.",
+      "severite": "mineure",
+      "correction": "`app.use(bodyParser.json({ limit: \"1mb\" }));` et `app.use(bodyParser.urlencoded({ extended: true, limit: \"1mb\" }));`",
+      "reference": "OWASP A05:2021 Security Misconfiguration / OWASP API4:2023 Unrestricted Resource Consumption",
+      "source": "detection-securite",
+      "ancrage": "exact",
+      "verification": "Une limite de 50 Mo pour les corps JSON et urlencoded est excessive sur des routes publiques, ce qui facilite l'épuisement de la mémoire ; c'est une bonne pratique non respectée.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/jobs/rappels.js",
+      "ligne": 7,
+      "extrait": "db.all(\"SELECT * FROM reservations\", function (err, resas) {",
+      "titre": "Lecture de toutes les réservations à chaque cycle, sans filtre",
+      "probleme": "La requête charge l'intégralité de la table `reservations` (y compris les réservations passées et celles dont le rappel est déjà envoyé), puis filtre en mémoire dans la boucle. Le volume lu croît avec l'historique et le travail est refait à chaque passage.",
+      "severite": "majeure",
+      "correction": "db.all(\"SELECT r.*, u.email FROM reservations r JOIN utilisateurs u ON u.id = r.utilisateur_id WHERE r.rappel_envoye = 0\", function (err, resas) {",
+      "reference": "RGESN / CNUMR BP (traitements serveur : filtrer en base plutôt qu'en mémoire)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "SELECT * sans filtre sur toute la table à chaque cycle, alors que le filtrage par date et rappel_envoye pourrait se faire en SQL.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/jobs/rappels.js",
+      "ligne": 23,
+      "extrait": "setInterval(verifier, 10 * 1000);",
+      "titre": "Vérification des rappels relancée toutes les 10 secondes",
+      "probleme": "Chaque exécution relit toute la table des réservations et interroge les utilisateurs, soit environ 8 640 cycles par jour, alors qu'un rappel « la veille » n'a pas besoin d'une fréquence aussi élevée. La charge CPU, disque et base est multipliée sans bénéfice pour l'utilisateur.",
+      "severite": "majeure",
+      "correction": "setInterval(verifier, 15 * 60 * 1000);  // le filtre rappel_envoye = 0 évite les doublons ; une vérification toutes les 15 min suffit pour un rappel « la veille »",
+      "reference": "RGESN / CNUMR BP (requêtes réseau et traitements serveur inutiles, fréquence de tâche planifiée)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Un cycle toutes les 10 s relit la table et interroge les utilisateurs pour un rappel à 24 h, ce qui est un gaspillage réel de charge (polling fréquent).",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/export.js",
+      "ligne": 16,
+      "extrait": "db.all(\"SELECT * FROM reservations\", function (err, lignes) {",
+      "titre": "Export qui charge toutes les réservations en mémoire avec SELECT *",
+      "probleme": "La route charge l'intégralité de la table `reservations` avec `SELECT *` dans un tableau, puis construit tout le CSV en mémoire, alors que le CSV n'utilise que 8 colonnes. La mémoire et le temps de traitement croissent avec le nombre total de réservations à chaque appel de l'export.",
+      "severite": "majeure",
+      "correction": "Sélectionner seulement les colonnes utilisées et traiter ligne par ligne en flux : `db.each(\"SELECT id, salle_id, utilisateur_id, debut, fin, motif, statut, tarif FROM reservations\", function (err, l) { if (!err) flux.write([l.id, l.salle_id, l.utilisateur_id, l.debut, l.fin, l.motif, l.statut, l.tarif].join(\";\") + \"\\n\"); }, function () { flux.end(); })` avec `flux = fs.createWriteStream(path.join(DOSSIER, nom + \".csv\"))`.",
+      "reference": "RGESN - Bonnes pratiques CNUMR : traitement de données par lots ou en flux, requêtes limitées aux données utiles",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "`SELECT *` charge toute la table en mémoire, sans pagination ni flux, alors que seules 8 colonnes servent.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/export.js",
+      "ligne": 23,
+      "extrait": "fs.writeFileSync(path.join(DOSSIER, nom + \".csv\"), csv);",
+      "titre": "Écriture synchrone du CSV dans le gestionnaire de route",
+      "probleme": "`fs.writeFileSync` bloque la boucle d'événements Node.js pendant toute l'écriture du fichier, donc toutes les autres requêtes de l'API attendent. Le coût croît avec la taille de l'export.",
+      "severite": "majeure",
+      "correction": "Rendre le gestionnaire `async` et écrire de façon non bloquante : `await fs.promises.writeFile(path.join(DOSSIER, nom + \".csv\"), csv);`",
+      "reference": "RGESN - Bonnes pratiques CNUMR : traitements serveur non bloquants (pas d'E/S synchrone dans une route)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "`writeFileSync` dans un gestionnaire de route bloque la boucle d'événements pendant l'écriture.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/export.js",
+      "ligne": 33,
+      "extrait": "const contenu = fs.readFileSync(fichier);",
+      "titre": "Fichier d'export lu entièrement en mémoire de façon synchrone à chaque téléchargement",
+      "probleme": "`readFileSync` bloque la boucle d'événements, puis `res.send` garde tout le fichier en mémoire avant envoi, à chaque requête. Pour un export volumineux, cela consomme de la RAM et bloque les autres requêtes, alors que le fichier peut être envoyé en flux.",
+      "severite": "majeure",
+      "correction": "Envoyer le fichier en flux sans le charger en mémoire : `res.sendFile(fichier)` (ou `fs.createReadStream(fichier).pipe(res)`), en remplaçant les lignes 33-34.",
+      "reference": "RGESN - Bonnes pratiques CNUMR : envoi de fichiers en flux, pas de lecture synchrone bloquante",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "`readFileSync` suivi de `res.send` bloque la boucle d'événements et garde tout le fichier en mémoire, alors qu'un envoi en flux est possible.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/salles.js",
+      "ligne": 14,
+      "extrait": "db.all(\"SELECT * FROM reservations WHERE salle_id = \" + salle.id, function",
+      "titre": "Une requête de réservations par salle (N+1) à chaque appel de la liste",
+      "probleme": "La route ouvre une requête SQL par salle dans une boucle (lignes 13 à 19) : une liste de N salles coûte N+1 allers-retours vers SQLite, et chaque requête ramène tout l'historique des réservations sans filtre de date ni LIMIT. Le coût croît avec le nombre de salles et de réservations à chaque appel de GET /api/salles.",
+      "severite": "majeure",
+      "correction": "Charger les salles et leurs réservations en une seule requête puis regrouper en mémoire : db.all(\"SELECT * FROM reservations\", function (err, toutes) { if (err) return next(err); const parSalle = {}; toutes.forEach(r => (parSalle[r.salle_id] = parSalle[r.salle_id] || []).push(r)); salles.forEach(s => s.reservations = parSalle[s.id] || []); res.json(salles.slice().sort((a, b) => a.nom.localeCompare(b.nom))); }); en imbriquant ce bloc dans la requête sur salles. Ajouter aussi CREATE INDEX idx_reservations_salle ON reservations(salle_id) si la table n'en a pas.",
+      "reference": "RGESN / CNUMR BP (traitements serveur : requêtes en boucle, N+1)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Une requête par salle dans une boucle (N+1) sans filtre ni limite : le défaut est réel et visible aux lignes 13-19.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/server.js",
+      "ligne": 19,
+      "extrait": "const app = express();",
+      "titre": "Compression HTTP (gzip/brotli) absente de l'application",
+      "probleme": "Aucun middleware de compression n'est monté dans src/server.js : les réponses JSON de /api/reservations, /api/salles et /api/export partent non compressées, ce qui alourdit chaque transfert réseau et la consommation énergétique côté serveur et client.",
+      "severite": "majeure",
+      "correction": "const compression = require(\"compression\");  // puis, après app.use(cors(...)) à la ligne 21 : app.use(compression());",
+      "reference": "RGESN 4.x / CNUMR BP : compression des transferts (gzip/brotli) activée",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Aucun middleware de compression n'est monté, donc les réponses JSON partent non compressées.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "Dockerfile",
+      "ligne": 5,
+      "extrait": "RUN npm install",
+      "titre": "Dépendances de développement installées dans l'image de production",
+      "probleme": "`npm install` installe aussi les devDependencies, alors que l'image exécute l'application (ligne 8) : l'image est plus lourde et embarque des outils inutiles à l'exécution. Le `COPY . .` de la ligne 4, placé avant l'installation, invalide en outre le cache Docker de cette couche à chaque modification de fichier source.",
+      "severite": "mineure",
+      "correction": "Copier d'abord `package*.json`, puis `RUN npm install --omit=dev --no-audit --no-fund` (avec `ENV NODE_ENV=production`), et seulement ensuite `COPY . .`.",
+      "reference": "RGESN 4.x / CNUMR BP (infrastructure : image Docker allégée) ; Docker Best practices (multi-stage, ordre des couches)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "npm install installe les devDependencies dans l'image finale et COPY . . avant l'installation invalide le cache : surcoût réel mais limité.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "package.json",
+      "ligne": 22,
+      "extrait": "\"nodemon\": \"2.0.2\",",
+      "titre": "Outil de développement nodemon installé en dépendance de production",
+      "probleme": "nodemon, un outil de rechargement à chaud, est déclaré dans \"dependencies\" et non dans \"devDependencies\" : il est donc installé dans toute installation de production. Le Dockerfile lance en plus `npm run dev` (script à la ligne 8, qui exécute nodemon), ce qui fait tourner en permanence un processus qui surveille le système de fichiers, alors que `npm start` (ligne 7) suffit.",
+      "severite": "mineure",
+      "correction": "Déplacer la ligne dans un bloc \"devDependencies\" : \"devDependencies\": { \"nodemon\": \"2.0.2\" }, puis installer en production avec `npm ci --omit=dev` et lancer `npm start` dans le Dockerfile.",
+      "reference": "RGESN / CNUMR BP : sobriété logicielle (dépendances de développement exclues de la production)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "nodemon est un outil de développement déclaré en dependencies, et le Dockerfile lance npm run dev, ce qui alourdit l'image et le runtime.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/jobs/rappels.js",
+      "ligne": 10,
+      "extrait": "db.get(\"SELECT * FROM utilisateurs WHERE id = ?\", [resa.utilisateur_id]",
+      "titre": "Requête utilisateur exécutée pour chaque réservation (N+1)",
+      "probleme": "Une requête `db.get` est lancée pour chaque réservation de la boucle, soit N requêtes pour N réservations à chaque cycle de 10 s, y compris pour celles hors fenêtre de 24 h. La jointure avec la table `utilisateurs` retourne le même résultat en une seule requête.",
+      "severite": "mineure",
+      "correction": "Supprimer ce db.get et utiliser le champ `u.email` renvoyé par la requête jointe de la ligne 7 : mail.rappel(resa.email, resa);",
+      "reference": "RGESN / CNUMR BP (requête N+1 : une requête par enregistrement au lieu d'une jointure)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Requête N+1 réelle sur les utilisateurs dans la boucle, remplaçable par une jointure et un filtre préalable. L'impact propre est plus limité que celui des deux autres constats.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/reservations.js",
+      "ligne": 2,
+      "extrait": "const moment = require(\"moment\");",
+      "titre": "Bibliothèque moment chargée pour trois opérations natives",
+      "probleme": "Le module n'utilise moment que pour parser deux dates, calculer leur écart en heures (`diff`) et produire un ISO (`toISOString`), tout ce que `Date` fait nativement. La dépendance alourdit l'installation et la mémoire du processus pour un usage minime.",
+      "severite": "mineure",
+      "correction": "Supprimer `const moment = require(\"moment\");` et remplacer les lignes 20-22 par `const debut = new Date(req.body.debut); const fin = new Date(req.body.fin); if ((fin - debut) / 3600000 > 72) {` (puis `debut.toISOString()` et `fin.toISOString()` en ligne 27 restent inchangés), en ajoutant un contrôle `isNaN(debut)` / `isNaN(fin)` pour rejeter les dates invalides avant l'INSERT.",
+      "reference": "RGESN 4.x / CNUMR BP (dépendances superflues)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "moment est une dépendance lourde et déprécié, utilisée pour des opérations réalisables avec Date ; défaut réel de faible impact, gardé en mineure.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/routes/salles.js",
+      "ligne": 2,
+      "extrait": "const _ = require(\"lodash\");",
+      "titre": "Bibliothèque lodash chargée pour une seule fonction",
+      "probleme": "lodash n'est utilisé qu'à la ligne 17 pour un unique _.sortBy(salles, \"nom\") ; la dépendance entière est chargée et installée pour un besoin couvert nativement par JavaScript.",
+      "severite": "mineure",
+      "correction": "Supprimer la ligne 2 et remplacer la ligne 17 par : res.json(salles.slice().sort((a, b) => a.nom.localeCompare(b.nom)));",
+      "reference": "RGESN / CNUMR BP (dépendances superflues)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "lodash n'est utilisé que pour un seul sortBy, remplaçable par Array.sort natif : dépendance superflue, défaut réel à faible impact.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/server.js",
+      "ligne": 28,
+      "extrait": "app.use(\"/exports\", express.static(path.join(__dirname, \"../exports\")))",
+      "titre": "Cache HTTP désactivé sur le dossier statique /exports",
+      "probleme": "express.static est utilisé sans option de cache : la valeur par défaut (maxAge à 0) fait revalider chaque fichier exporté à chaque téléchargement, alors que ces fichiers sont servis en lecture seule.",
+      "severite": "mineure",
+      "correction": "app.use(\"/exports\", express.static(path.join(__dirname, \"../exports\"), { maxAge: \"1h\", etag: true }), serveIndex(path.join(__dirname, \"../exports\")));",
+      "reference": "RGESN 6.x / CNUMR BP : cache HTTP des ressources statiques",
+      "source": "detection-green-it",
+      "ancrage": "corrigé",
+      "verification": "express.static est utilisé sans option de cache (maxAge à 0), donc chaque fichier est revalidé à chaque requête ; l'impact est faible.",
+      "emplacements_lies": []
+    },
+    {
+      "axe": "green-it",
+      "fichier": "src/utils/mail.js",
+      "ligne": 26,
+      "extrait": "const modele = fs.readFileSync(path.join(__dirname, \"../templates/",
+      "titre": "Gabarit de confirmation relu sur disque à chaque envoi",
+      "probleme": "La fonction confirmation() lit le fichier ../templates/confirmation.html de façon synchrone à chaque appel, donc à chaque réservation enregistrée, alors que le contenu est constant. Chaque lecture bloque la boucle d'événements Node.js et sollicite le disque sans raison.",
+      "severite": "mineure",
+      "correction": "Lire le gabarit une seule fois au chargement du module, hors de la fonction : `const modele = fs.readFileSync(path.join(__dirname, \"../templates/confirmation.html\"), \"utf8\");` puis, dans confirmation(), ne garder que `const html = modele.replace(/{{numero}}/g, idReservation);`.",
+      "reference": "RGESN 4.x / CNUMR BP sobriété côté serveur (traitements non bloquants, mise en cache des ressources constantes)",
+      "source": "detection-green-it",
+      "ancrage": "exact",
+      "verification": "Le gabarit constant est relu en synchrone sur disque à chaque confirmation. Il suffirait de le charger une fois.",
+      "emplacements_lies": []
+    }
+  ],
+  "ecartes_par_le_verificateur": [
+    {
+      "fichier": "Dockerfile",
+      "ligne": 1,
+      "axe": "green-it",
+      "titre": "Image de base non épinglée et complète (node:latest)",
+      "raison": "Le tag latest non épinglé est déjà couvert par le constat 3 (même ligne) ; ici on reprend le même défaut côté green IT sans gain distinct démontré.",
+      "doublon_de": null
+    },
+    {
+      "fichier": "Dockerfile",
+      "ligne": 8,
+      "axe": "green-it",
+      "titre": "Image de production lancée avec le script de développement",
+      "raison": "Même défaut que le constat 1 (CMD npm run dev, ligne 8) ; l'aspect ressources est secondaire.",
+      "doublon_de": 1
+    },
+    {
+      "fichier": ".gitignore",
+      "ligne": 1,
+      "axe": "securite",
+      "titre": "Fichier .env non exclu par .gitignore",
+      "raison": "Même défaut que le constat 0 (.env absent du .gitignore), à une ligne d'écart. Il affirme en plus qu'un .env est présent dans le dépôt, ce que le fichier fourni ne montre pas. Je garde le constat 0, plus précis.",
+      "doublon_de": 0
+    },
+    {
+      "fichier": "src/db.js",
+      "ligne": 27,
+      "axe": "securite",
+      "titre": "Table des réservations sans clés étrangères ni contrainte anti-doublon",
+      "raison": "Il s'agit d'un défaut d'intégrité des données ou d'un défaut fonctionnel (clés étrangères, double réservation). Il n'a pas de dimension de sécurité démontrée, donc il est hors sujet pour l'axe sécurité.",
+      "doublon_de": null
+    },
+    {
+      "fichier": "src/routes/reservations.js",
+      "ligne": 22,
+      "axe": "securite",
+      "titre": "Contrôle de durée contournable : fin antérieure au début acceptée",
+      "raison": "Il s'agit d'un défaut de validation métier sans réel enjeu de sécurité, hors sujet pour l'axe ; les requêtes restent paramétrées.",
+      "doublon_de": null
+    },
+    {
+      "fichier": "src/routes/auth.js",
+      "ligne": 39,
+      "axe": "green-it",
+      "titre": "Réponse de connexion renvoyant toutes les colonnes de l'utilisateur",
+      "raison": "C'est le même défaut que le constat 6 (réponse qui renvoie toute la ligne utilisateur, à la ligne 39), et le constat 6 le décrit mieux sous l'angle sécurité.",
+      "doublon_de": 6
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 15,
+      "axe": "securite",
+      "titre": "express 4.16.0 affecté par une redirection ouverte et un XSS via redirect",
+      "raison": "Même défaut qu'au constat 2 sur la même ligne.",
+      "doublon_de": 2
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 12,
+      "axe": "securite",
+      "titre": "body-parser 1.18.2 affecté par des dénis de service",
+      "raison": "Même défaut qu'au constat 4 sur la même ligne.",
+      "doublon_de": 4
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 17,
+      "axe": "securite",
+      "titre": "lodash 4.17.11 avec pollution de prototype et injection de code",
+      "raison": "Même défaut qu'au constat 6 sur la même ligne.",
+      "doublon_de": 6
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 18,
+      "axe": "securite",
+      "titre": "moment 2.24.0 avec traversée de chemin et ReDoS, pour un usage de dates simple",
+      "raison": "Même défaut qu'au constat 8 sur la même ligne.",
+      "doublon_de": 8
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 19,
+      "axe": "securite",
+      "titre": "morgan 1.9.0 avec injection de code et falsification des journaux",
+      "raison": "Même défaut qu'au constat 10 sur la même ligne.",
+      "doublon_de": 10
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 22,
+      "axe": "securite",
+      "titre": "Outil de développement nodemon installé en dépendance de production",
+      "raison": "Défaut de packaging (nodemon en dependencies) mieux traité par le constat green IT 18, sur la même ligne.",
+      "doublon_de": 18
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 23,
+      "axe": "securite",
+      "titre": "Dépendance request inutilisée, dépréciée et vulnérable à la SSRF",
+      "raison": "Même défaut qu'au constat 14 sur la même ligne.",
+      "doublon_de": 14
+    },
+    {
+      "fichier": "package.json",
+      "ligne": 22,
+      "axe": "green-it",
+      "titre": "Outil de développement nodemon déclaré en dependencies",
+      "raison": "Même défaut qu'au constat 18 sur la même ligne.",
+      "doublon_de": 18
+    },
+    {
+      "fichier": "src/utils/mail.js",
+      "ligne": 7,
+      "axe": "securite",
+      "titre": "Transport SMTP sans TLS imposé, identifiants potentiellement envoyés en clair",
+      "raison": "Constat spéculatif : nodemailer sur le port 587 négocie STARTTLS quand le serveur l'annonce, et l'attaque supposée demande un homme du milieu. Aucun défaut démontré dans le code.",
+      "doublon_de": null
+    }
+  ],
+  "doublons_fusionnes": [
+    {
+      "garde": "package.json:20",
+      "axe": "securite",
+      "titre": "Paquet node-serialize vulnérable à l'exécution de code, sans correctif",
+      "ressources": [
+        "node-serialize"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "src/utils/preferences.js",
+          "ligne": 1,
+          "source": "structure",
+          "severite": "critique",
+          "titre": "Dépendance node-serialize sans correctif et exécution de code à la désérialisation"
+        }
+      ]
+    },
+    {
+      "garde": "package.json:16",
+      "axe": "securite",
+      "titre": "jsonwebtoken 8.5.0 affecté par un contournement de vérification de signature",
+      "ressources": [
+        "jsonwebtoken"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "src/middleware/authentification.js",
+          "ligne": 1,
+          "source": "structure",
+          "severite": "majeure",
+          "titre": "jsonwebtoken 8.5.0 vulnérable à la contournement de signature"
+        }
+      ]
+    },
+    {
+      "garde": "package.json:21",
+      "axe": "securite",
+      "titre": "nodemailer 6.4.2 affecté par injection de commande et dénis de service",
+      "ressources": [
+        "nodemailer"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "src/utils/mail.js",
+          "ligne": 3,
+          "source": "structure",
+          "severite": "majeure",
+          "titre": "nodemailer 6.4.2 affecté par des injections de commandes et des DoS"
+        }
+      ]
+    },
+    {
+      "garde": "package.json:24",
+      "axe": "securite",
+      "titre": "Listing de répertoire activé sur /exports, exposé publiquement",
+      "ressources": [
+        "serve-index"
+      ],
+      "fusionnes": [
+        {
+          "fichier": "src/server.js",
+          "ligne": 8,
+          "source": "structure",
+          "severite": "majeure",
+          "titre": "Listing public du dossier /exports exposant les exports"
+        }
+      ]
+    }
+  ],
+  "dependances_npm_audit": {
+    "outil": "npm audit --package-lock-only (base GitHub Advisory)",
+    "statut": "ok",
+    "detail": "",
+    "duree_s": 6.2,
+    "manifestes": [
+      {
+        "manifeste": "package.json",
+        "lockfile": "résolu pour l'audit"
+      }
+    ],
+    "paquets": [
+      {
+        "manifeste": "package.json",
+        "ligne": 12,
+        "nom": "body-parser",
+        "section": "dependencies",
+        "version_declaree": "1.18.2",
+        "version_resolue": "1.18.2",
+        "gravite": "high",
+        "vulnerabilites": [
+          {
+            "gravite": "high",
+            "titre": "body-parser vulnerable to denial of service when url encoding is enabled",
+            "avis": "GHSA-qwcr-r2fm-qrc7",
+            "url": "https://github.com/advisories/GHSA-qwcr-r2fm-qrc7",
+            "versions_touchees": "<1.20.3"
+          },
+          {
+            "gravite": "high",
+            "titre": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+            "avis": "GHSA-27r3-jxmh-p828",
+            "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+            "versions_touchees": "<1.20.9"
+          },
+          {
+            "gravite": "low",
+            "titre": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+            "avis": "GHSA-v422-hmwv-36x6",
+            "url": "https://github.com/advisories/GHSA-v422-hmwv-36x6",
+            "versions_touchees": "<1.20.6"
+          }
+        ],
+        "via": [
+          "qs"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 13,
+        "nom": "cookie-parser",
+        "section": "dependencies",
+        "version_declaree": "1.4.3",
+        "version_resolue": "1.4.3",
+        "gravite": "low",
+        "vulnerabilites": [],
+        "via": [
+          "cookie"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 15,
+        "nom": "express",
+        "section": "dependencies",
+        "version_declaree": "4.16.0",
+        "version_resolue": "4.16.0",
+        "gravite": "high",
+        "vulnerabilites": [
+          {
+            "gravite": "moderate",
+            "titre": "Express.js Open Redirect in malformed URLs",
+            "avis": "GHSA-rv95-896h-c2vc",
+            "url": "https://github.com/advisories/GHSA-rv95-896h-c2vc",
+            "versions_touchees": "<4.19.2"
+          },
+          {
+            "gravite": "low",
+            "titre": "express vulnerable to XSS via response.redirect()",
+            "avis": "GHSA-qw6h-vgh9-j6wx",
+            "url": "https://github.com/advisories/GHSA-qw6h-vgh9-j6wx",
+            "versions_touchees": "<4.20.0"
+          }
+        ],
+        "via": [
+          "body-parser",
+          "cookie",
+          "path-to-regexp",
+          "qs",
+          "send",
+          "serve-static"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 16,
+        "nom": "jsonwebtoken",
+        "section": "dependencies",
+        "version_declaree": "8.5.0",
+        "version_resolue": "8.5.0",
+        "gravite": "high",
+        "vulnerabilites": [
+          {
+            "gravite": "high",
+            "titre": "jsonwebtoken unrestricted key type could lead to legacy keys usage ",
+            "avis": "GHSA-8cf7-32gw-wr33",
+            "url": "https://github.com/advisories/GHSA-8cf7-32gw-wr33",
+            "versions_touchees": "<=8.5.1"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC",
+            "avis": "GHSA-hjrf-2m68-5959",
+            "url": "https://github.com/advisories/GHSA-hjrf-2m68-5959",
+            "versions_touchees": "<=8.5.1"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()",
+            "avis": "GHSA-qwph-4952-7xr6",
+            "url": "https://github.com/advisories/GHSA-qwph-4952-7xr6",
+            "versions_touchees": "<9.0.0"
+          }
+        ],
+        "via": [],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 17,
+        "nom": "lodash",
+        "section": "dependencies",
+        "version_declaree": "4.17.11",
+        "version_resolue": "4.17.11",
+        "gravite": "critical",
+        "vulnerabilites": [
+          {
+            "gravite": "critical",
+            "titre": "Prototype Pollution in lodash",
+            "avis": "GHSA-jf85-cpcp-j695",
+            "url": "https://github.com/advisories/GHSA-jf85-cpcp-j695",
+            "versions_touchees": "<4.17.12"
+          },
+          {
+            "gravite": "high",
+            "titre": "Command Injection in lodash",
+            "avis": "GHSA-35jh-r3h4-6jhm",
+            "url": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+            "versions_touchees": "<4.17.21"
+          },
+          {
+            "gravite": "high",
+            "titre": "Prototype Pollution in lodash",
+            "avis": "GHSA-p6mc-m468-83gw",
+            "url": "https://github.com/advisories/GHSA-p6mc-m468-83gw",
+            "versions_touchees": ">=3.7.0 <4.17.19"
+          },
+          {
+            "gravite": "high",
+            "titre": "lodash vulnerable to Code Injection via `_.template` imports key names",
+            "avis": "GHSA-r5fr-rjxr-66jc",
+            "url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+            "versions_touchees": ">=4.0.0 <=4.17.23"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Regular Expression Denial of Service (ReDoS) in lodash",
+            "avis": "GHSA-29mw-wpgm-hmr9",
+            "url": "https://github.com/advisories/GHSA-29mw-wpgm-hmr9",
+            "versions_touchees": ">=4.0.0 <4.17.21"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+            "avis": "GHSA-xxjr-mmjv-4gpg",
+            "url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg",
+            "versions_touchees": ">=4.0.0 <=4.17.22"
+          }
+        ],
+        "via": [],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 18,
+        "nom": "moment",
+        "section": "dependencies",
+        "version_declaree": "2.24.0",
+        "version_resolue": "2.24.0",
+        "gravite": "high",
+        "vulnerabilites": [
+          {
+            "gravite": "high",
+            "titre": "Path Traversal: 'dir/../../filename' in moment.locale",
+            "avis": "GHSA-8hfj-j24r-96c4",
+            "url": "https://github.com/advisories/GHSA-8hfj-j24r-96c4",
+            "versions_touchees": "<2.29.2"
+          },
+          {
+            "gravite": "high",
+            "titre": "Moment.js vulnerable to Inefficient Regular Expression Complexity",
+            "avis": "GHSA-wc69-rhjr-hc9g",
+            "url": "https://github.com/advisories/GHSA-wc69-rhjr-hc9g",
+            "versions_touchees": ">=2.18.0 <2.29.4"
+          }
+        ],
+        "via": [],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 19,
+        "nom": "morgan",
+        "section": "dependencies",
+        "version_declaree": "1.9.0",
+        "version_resolue": "1.9.0",
+        "gravite": "critical",
+        "vulnerabilites": [
+          {
+            "gravite": "critical",
+            "titre": "Code Injection in morgan",
+            "avis": "GHSA-gwg9-rgvj-4h5j",
+            "url": "https://github.com/advisories/GHSA-gwg9-rgvj-4h5j",
+            "versions_touchees": "<1.9.1"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "morgan vulnerable to Log Forging via unneutralized control characters in :remote-user",
+            "avis": "GHSA-4vj7-5mj6-jm8m",
+            "url": "https://github.com/advisories/GHSA-4vj7-5mj6-jm8m",
+            "versions_touchees": ">=1.2.0 <=1.10.1"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "morgan vulnerable to Log Forging via unescaped Unicode line separators",
+            "avis": "GHSA-jxfw-x594-9x9m",
+            "url": "https://github.com/advisories/GHSA-jxfw-x594-9x9m",
+            "versions_touchees": "<1.12.0"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "morgan vulnerable to Log Injection via unescaped double quote in quoted log fields",
+            "avis": "GHSA-9f6g-j8ch-79g4",
+            "url": "https://github.com/advisories/GHSA-9f6g-j8ch-79g4",
+            "versions_touchees": "<1.12.1"
+          }
+        ],
+        "via": [
+          "on-headers"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 20,
+        "nom": "node-serialize",
+        "section": "dependencies",
+        "version_declaree": "0.0.4",
+        "version_resolue": "0.0.4",
+        "gravite": "critical",
+        "vulnerabilites": [
+          {
+            "gravite": "critical",
+            "titre": "Code Execution through IIFE in node-serialize",
+            "avis": "GHSA-q4v7-4rhw-9hqm",
+            "url": "https://github.com/advisories/GHSA-q4v7-4rhw-9hqm",
+            "versions_touchees": "<=0.0.4"
+          }
+        ],
+        "via": [],
+        "correctif": "aucune version corrigée publiée",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 21,
+        "nom": "nodemailer",
+        "section": "dependencies",
+        "version_declaree": "6.4.2",
+        "version_resolue": "6.4.2",
+        "gravite": "critical",
+        "vulnerabilites": [
+          {
+            "gravite": "critical",
+            "titre": "Command injection in nodemailer",
+            "avis": "GHSA-48ww-j4fc-435p",
+            "url": "https://github.com/advisories/GHSA-48ww-j4fc-435p",
+            "versions_touchees": "<6.4.16"
+          },
+          {
+            "gravite": "high",
+            "titre": "Nodemailer’s addressparser is vulnerable to DoS caused by recursive calls",
+            "avis": "GHSA-rcmh-qjqh-p98v",
+            "url": "https://github.com/advisories/GHSA-rcmh-qjqh-p98v",
+            "versions_touchees": ">=3.0.0 <=7.0.10"
+          },
+          {
+            "gravite": "high",
+            "titre": "Nodemailer: Message-level raw option bypasses disableFileAccess/disableUrlAccess, enabling arbitrary file read and full-response SSRF in the delivered message",
+            "avis": "GHSA-p6gq-j5cr-w38f",
+            "url": "https://github.com/advisories/GHSA-p6gq-j5cr-w38f",
+            "versions_touchees": "<=9.0.0"
+          },
+          {
+            "gravite": "high",
+            "titre": "Nodemailer: Quadratic (O(n²)) time complexity in addressparser allows remote denial of service via a crafted address list",
+            "avis": "GHSA-2x7j-588g-ccc2",
+            "url": "https://github.com/advisories/GHSA-2x7j-588g-ccc2",
+            "versions_touchees": "<9.1.0"
+          },
+          {
+            "gravite": "high",
+            "titre": "Nodemailer: Quadratic backtracking in the addressparser free-text fallback allows remote denial of service",
+            "avis": "GHSA-v53p-9fqp-m79j",
+            "url": "https://github.com/advisories/GHSA-v53p-9fqp-m79j",
+            "versions_touchees": "<=10.0.5"
+          },
+          {
+            "gravite": "high",
+            "titre": "Nodemailer: Improper TLS Certificate Validation in OAuth2 Token Fetch Enables Credential Interception",
+            "avis": "GHSA-r7g4-qg5f-qqm2",
+            "url": "https://github.com/advisories/GHSA-r7g4-qg5f-qqm2",
+            "versions_touchees": "<=8.0.7"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Header injection in nodemailer",
+            "avis": "GHSA-hwqf-gcqm-7353",
+            "url": "https://github.com/advisories/GHSA-hwqf-gcqm-7353",
+            "versions_touchees": "<6.6.1"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "nodemailer ReDoS when trying to send a specially crafted email",
+            "avis": "GHSA-9h6g-pr28-7cqp",
+            "url": "https://github.com/advisories/GHSA-9h6g-pr28-7cqp",
+            "versions_touchees": "<=6.9.8"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Email to an unintended domain can occur due to Interpretation Conflict",
+            "avis": "GHSA-mm7p-fcc7-pg87",
+            "url": "https://github.com/advisories/GHSA-mm7p-fcc7-pg87",
+            "versions_touchees": "<7.0.7"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer Vulnerable to SMTP Command Injection via CRLF in Transport name Option (EHLO/HELO) ",
+            "avis": "GHSA-vvjj-xcjg-gr5g",
+            "url": "https://github.com/advisories/GHSA-vvjj-xcjg-gr5g",
+            "versions_touchees": "<=8.0.4"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: CRLF injection in Nodemailer List-* header comments allows arbitrary message header injection",
+            "avis": "GHSA-268h-hp4c-crq3",
+            "url": "https://github.com/advisories/GHSA-268h-hp4c-crq3",
+            "versions_touchees": "<=8.0.8"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer jsonTransport bypasses disableFileAccess and disableUrlAccess during message normalization",
+            "avis": "GHSA-wqvq-jvpq-h66f",
+            "url": "https://github.com/advisories/GHSA-wqvq-jvpq-h66f",
+            "versions_touchees": "<=8.0.8"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: resolveContent() on a MailMessage bypasses disableFileAccess/disableUrlAccess when called with the legacy signature",
+            "avis": "GHSA-8m3c-c648-2xjj",
+            "url": "https://github.com/advisories/GHSA-8m3c-c648-2xjj",
+            "versions_touchees": "<=9.1.0"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: IDN/Punycode domain allow-list bypass leads to email delivery to an attacker-controlled domain",
+            "avis": "GHSA-wmmp-3585-3rmp",
+            "url": "https://github.com/advisories/GHSA-wmmp-3585-3rmp",
+            "versions_touchees": "<9.1.0"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Process-global DNS cache reuses TLS `servername` across transports, enabling cross-tenant SMTP credential disclosure",
+            "avis": "GHSA-6vj9-mwq6-2f5v",
+            "url": "https://github.com/advisories/GHSA-6vj9-mwq6-2f5v",
+            "versions_touchees": ">=5.0.0 <10.0.2"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Nested structured recipient arrays bypass the parser depth limit and cause stack exhaustion DoS",
+            "avis": "GHSA-8vvx-rff5-p5rq",
+            "url": "https://github.com/advisories/GHSA-8vvx-rff5-p5rq",
+            "versions_touchees": "<10.0.2"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Quadratic (O(n^2)) DKIM header unfolding lets a large folded header cause remote denial of service during signing",
+            "avis": "GHSA-39m8-27wv-hr27",
+            "url": "https://github.com/advisories/GHSA-39m8-27wv-hr27",
+            "versions_touchees": ">=3.0.0 <=10.0.9"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: A nested comment ends early in addressparser, releasing the rest of the comment as a recipient",
+            "avis": "GHSA-8c8m-p3m8-cjg8",
+            "url": "https://github.com/advisories/GHSA-8c8m-p3m8-cjg8",
+            "versions_touchees": ">=3.0.0 <10.1.4"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: A \";\" inside a quoted string or comment ends an address group early in addressparser, turning display text into a recipient",
+            "avis": "GHSA-m943-m63m-w62w",
+            "url": "https://github.com/advisories/GHSA-m943-m63m-w62w",
+            "versions_touchees": ">=3.0.0 <10.1.4"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: A \">\" inside a quoted local part ends an angle-addr early in addressparser, delivering to a domain the header does not name",
+            "avis": "GHSA-85x2-q946-cp5h",
+            "url": "https://github.com/advisories/GHSA-85x2-q946-cp5h",
+            "versions_touchees": ">=3.0.0 <10.1.4"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Quadratic backtracking in SMTP AUTH mechanism detection regexes allows pre-auth remote denial of service",
+            "avis": "GHSA-4ffr-jq9g-5ffx",
+            "url": "https://github.com/advisories/GHSA-4ffr-jq9g-5ffx",
+            "versions_touchees": ">=3.0.0 <=10.0.12"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: RFC 5322 comment inside an angle-bracket address is never stripped",
+            "avis": "GHSA-g73g-hqqh-jr95",
+            "url": "https://github.com/advisories/GHSA-g73g-hqqh-jr95",
+            "versions_touchees": ">=3.0.0 <=10.0.12"
+          },
+          {
+            "gravite": "moderate",
+            "titre": "Nodemailer: Quadratic (O(n^2)) SMTP client reply parsing lets a malicious server or MITM cause a pre-auth remote denial of service",
+            "avis": "GHSA-4g23-2xm8-66gc",
+            "url": "https://github.com/advisories/GHSA-4g23-2xm8-66gc",
+            "versions_touchees": ">=3.0.0 <=10.0.9"
+          },
+          {
+            "gravite": "low",
+            "titre": "Nodemailer has SMTP command injection due to unsanitized `envelope.size` parameter",
+            "avis": "GHSA-c7w3-x93f-qmm8",
+            "url": "https://github.com/advisories/GHSA-c7w3-x93f-qmm8",
+            "versions_touchees": "<8.0.4"
+          }
+        ],
+        "via": [],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 22,
+        "nom": "nodemon",
+        "section": "dependencies",
+        "version_declaree": "2.0.2",
+        "version_resolue": "2.0.2",
+        "gravite": "moderate",
+        "vulnerabilites": [],
+        "via": [
+          "update-notifier"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 23,
+        "nom": "request",
+        "section": "dependencies",
+        "version_declaree": "2.88.0",
+        "version_resolue": "2.88.0",
+        "gravite": "critical",
+        "vulnerabilites": [
+          {
+            "gravite": "moderate",
+            "titre": "Server-Side Request Forgery in Request",
+            "avis": "GHSA-p8p7-x288-28g6",
+            "url": "https://github.com/advisories/GHSA-p8p7-x288-28g6",
+            "versions_touchees": "<=2.88.2"
+          }
+        ],
+        "via": [
+          "form-data",
+          "qs",
+          "tough-cookie",
+          "uuid"
+        ],
+        "correctif": "",
+        "deprecie": "request has been deprecated, see https://github.com/request/request/issues/3142"
+      },
+      {
+        "manifeste": "package.json",
+        "ligne": 25,
+        "nom": "sqlite3",
+        "section": "dependencies",
+        "version_declaree": "4.0.6",
+        "version_resolue": "4.0.6",
+        "gravite": "high",
+        "vulnerabilites": [],
+        "via": [
+          "node-pre-gyp",
+          "request"
+        ],
+        "correctif": "",
+        "deprecie": ""
+      }
+    ]
+  },
+  "carte": {
+    "resume": "L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réservation des salles municipales de Villebrune, pour les associations et les services techniques. Elle utilise SQLite (sqlite3, fichier créé au démarrage), JWT (jsonwebtoken), nodemailer pour les e-mails, et un job de rappel toutes les 10 secondes ; il n'y a aucun code front, aucune vue HTML ni test, et la CI est absente (seul un Dockerfile `node:latest` lance `npm run dev`). Routes exposées publiquement : /api/auth/*, /api/salles/* (sans authentification), /api/sante, et le dossier statique /exports avec listing ; les routes /api/reservations/* exigent seulement un jeton et /api/export/* exigent un jeton « admin ». Le README indique « Projet pédagogique : ne pas déployer ». Je n'ai pas ouvert `.env` (seulement `.env.example`) pour ne pas exposer de secrets.",
+    "roles": [
+      {
+        "chemin": ".env",
+        "role": "config"
+      },
+      {
+        "chemin": ".env.example",
+        "role": "config"
+      },
+      {
+        "chemin": ".gitignore",
+        "role": "config"
+      },
+      {
+        "chemin": "Dockerfile",
+        "role": "config"
+      },
+      {
+        "chemin": "package.json",
+        "role": "config"
+      },
+      {
+        "chemin": "src/server.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/db.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/jobs/rappels.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/middleware/authentification.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/auth.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/export.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/reservations.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/routes/salles.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/utils/mail.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/utils/preferences.js",
+        "role": "back"
+      },
+      {
+        "chemin": "src/templates/confirmation.html",
+        "role": "front"
+      }
+    ],
+    "pistes": [
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/auth.js"
+        ],
+        "description": "Injection SQL au login : auth.js:29 concatène `email` et le hash MD5 dans la requête (`WHERE email = '\" + email + \"'`). Énumération de comptes : auth.js:33-34 renvoie « Mot de passe incorrect » ou « Aucun compte pour cet e-mail ». Le login renvoie la ligne complète `utilisateur` (auth.js:39), donc le hash MD5 (auth.js:11). Reset incomplet : auth.js:43-46 génère un jeton jamais stocké ni vérifié, sans limitation de débit."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/middleware/authentification.js",
+          "src/routes/auth.js",
+          "src/routes/export.js"
+        ],
+        "description": "JWT non vérifié : authentification.js:8 utilise `jwt.decode` (pas `jwt.verify`), donc n'importe quel jeton forgé est accepté. `req.utilisateur.role === \"admin\"` (authentification.js:16, utilisé par export.js:11 via `router.use(authentifier, exigerAdmin)`) peut donc être falsifié. Secret faible : auth.js:8 utilise `reservsalles-secret` par défaut, et .env.example:3 contient `JWT_SECRET=a-re…[masqué]`."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/utils/preferences.js",
+          "src/server.js"
+        ],
+        "description": "Désérialisation non sûre : preferences.js:7-8 décode le cookie `prefs` (base64) puis appelle `serialize.unserialize` (node-serialize 0.0.4) sur une donnée contrôlée par le client. Le middleware est appliqué globalement à chaque requête par server.js:26 (`app.use(preferences.lire)`), avant toutes les routes : risque d'exécution de code à distance. `ecrire` (preferences.js:13-15) n'est jamais appelé."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/export.js",
+          "src/server.js"
+        ],
+        "description": "Injection de commande et chemin : export.js:24 insère `nom` (req.query.nom) dans `exec(\"cd \" + DOSSIER + \" && zip \" + nom ...)`. export.js:23 écrit `nom + \".csv\"` sans contrôle. export.js:32-33 fait `path.join(DOSSIER, req.query.nom)` puis `readFileSync` (traversée de répertoire). server.js:28 expose publiquement /exports avec serveIndex (listing sans authentification)."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/salles.js"
+        ],
+        "description": "Injection SQL non authentifiée : sall…[masqué] `\"SELECT * FROM salles WHERE nom LIKE '%\" + q + \"%'\"` avec `q` issu de `req.query.q` (route /api/salles/recherche, sans authentification, car salles.js ne contient aucun middleware). salles.js:14 concatène aussi `salle.id` dans une requête (moins critique, valeur entière issue de la base)."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/routes/reservations.js"
+        ],
+        "description": "Contrôle d'accès par propriété absent : reservations.js:11 (GET /:id), :36-50 (PUT /:id) et :52-57 (DELETE /:id) n'ont que `router.use(authentifier)` (reservations.js:9), sans vérifier `utilisateur_id` ni le rôle. PUT fait `Object.assign(resa, req.body)` (reservations.js:40) : un utilisateur peut modifier `statut`, `tarif` ou `utilisateur_id` d'une réservation qui ne lui appartient pas. Incohérence avec export.js:11 qui exige admin."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "src/utils/mail.js",
+          "src/routes/auth.js",
+          "src/server.js",
+          "Dockerfile",
+          ".env.example"
+        ],
+        "description": "Secrets et fuites : mail.js:10 contient un mot de passe SMTP en dur (`\"Mair…[masqué]\"`) en repli. mail.js:20 `console.log` le contenu de l'utilisateur, et auth.js:21 y passe `motDePasse` en clair à `mail.bienvenue` : mot de passe journalisé. server.js:41 renvoie `pile: err.stack` au client. server.js:21 `cors({ origin: \"*\", credentials: true })`. Dockerfile:4 `COPY . .` sans .dockerignore (le .env et data/ entrent dans l'image) ; Dockerfile:8 lance nodemon (`npm run dev`) ; Dockerfile:1 `node:latest` non épinglé."
+      },
+      {
+        "axe": "securite",
+        "fichiers": [
+          "package.json"
+        ],
+        "description": "Dépendances anciennes et épinglées : package.json:12-25 fixe express 4.16.0, jsonwebtoken 8.5.0, node-serialize 0.0.4, body-parser 1.18.2, cookie-parser 1.4.3, cors 2.8.4, request 2.88.0 (déprécié), sqlite3 4.0.6, nodemailer 6.4.2. nodemon (package.json:22) est en dépendances de production. Les CVE associées restent à vérifier par l'auditeur sécurité."
+      },
+      {
+        "axe": "green-it",
+        "fichiers": [
+          "src/jobs/rappels.js",
+          "src/routes/salles.js",
+          "src/utils/mail.js"
+        ],
+        "description": "Charge inutile : rappels.js:23 exécute `verifier` toutes les 10 s ; rappels.js:7 charge toute la table `SELECT * FROM reservations`, puis rappels.js:10 fait une requête utilisateur par réservation (N+1), sans index ni filtre sur `rappel_envoye`. salles.js:13-19 fait une requête `reservations` par salle (N+1). mail.js:26 relit le gabarit HTML avec readFileSync à chaque confirmation."
+      },
+      {
+        "axe": "accessibilite",
+        "fichiers": [
+          "src/templates/confirmation.html"
+        ],
+        "description": "Seul gabarit HTML du dépôt (e-mail, pas de vue web) : confirmation.html:2 `<html>` sans attribut `lang` ; :10 `<img>` sans attribut `alt` (logo) ; :15 le titre « Réservation n°{{numero}} » est un `<p>` stylé, sans niveau de titre (aucun h1) ; :18-19 le statut est indiqué uniquement par un carré de couleur orange (`#f39c12`) sans libellé d'état. Il n'existe aucune vue ni composant front à auditer."
+      }
+    ]
+  },
+  "erreurs": [],
+  "inventaire": [
+    {
+      "chemin": ".env",
+      "octets": 230,
+      "nature": "env",
+      "texte": true,
+      "lignes": 7,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": ".env.example",
+      "octets": 114,
+      "nature": "env",
+      "texte": true,
+      "lignes": 7,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": ".gitignore",
+      "octets": 20,
+      "nature": "config",
+      "texte": true,
+      "lignes": 2,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "Dockerfile",
+      "octets": 95,
+      "nature": "config",
+      "texte": true,
+      "lignes": 8,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "README.md",
+      "octets": 1162,
+      "nature": "doc",
+      "texte": true,
+      "lignes": 37,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "documentation",
+      "lu_par_agents": false
+    },
+    {
+      "chemin": "package.json",
+      "octets": 697,
+      "nature": "config",
+      "texte": true,
+      "lignes": 27,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/db.js",
+      "octets": 1137,
+      "nature": "script",
+      "texte": true,
+      "lignes": 42,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/jobs/rappels.js",
+      "octets": 875,
+      "nature": "script",
+      "texte": true,
+      "lignes": 26,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/middleware/authentification.js",
+      "octets": 638,
+      "nature": "script",
+      "texte": true,
+      "lignes": 20,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/auth.js",
+      "octets": 1828,
+      "nature": "script",
+      "texte": true,
+      "lignes": 49,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/export.js",
+      "octets": 1332,
+      "nature": "script",
+      "texte": true,
+      "lignes": 37,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/reservations.js",
+      "octets": 2074,
+      "nature": "script",
+      "texte": true,
+      "lignes": 59,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/routes/salles.js",
+      "octets": 1221,
+      "nature": "script",
+      "texte": true,
+      "lignes": 39,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/server.js",
+      "octets": 1618,
+      "nature": "script",
+      "texte": true,
+      "lignes": 50,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/templates/confirmation.html",
+      "octets": 1141,
+      "nature": "balisage",
+      "texte": true,
+      "lignes": 31,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/utils/mail.js",
+      "octets": 1638,
+      "nature": "script",
+      "texte": true,
+      "lignes": 42,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    },
+    {
+      "chemin": "src/utils/preferences.js",
+      "octets": 541,
+      "nature": "script",
+      "texte": true,
+      "lignes": 17,
+      "dimensions": null,
+      "references": [],
+      "raison_exclusion": "",
+      "lu_par_agents": true
+    }
+  ]
+}

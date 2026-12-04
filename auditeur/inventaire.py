@@ -180,6 +180,17 @@ def _relier_references(racine: Path, fichiers: list[Fichier]) -> None:
             for i, l in enumerate(lignes, 1):
                 if nom in l and len(a.references) < 8:
                     a.references.append(f"{src.chemin}:{i}")
+    # Chemin construit dynamiquement (`/img/avatars/<%= t.avatar %>`, `${dossier}/…`) : la ligne qui cite
+    # le dossier suivi d'une expression compte comme référence de chaque asset de ce dossier.
+    sans_reference = [a for a in assets if not a.references and "/" in a.chemin]
+    for src in sources:
+        lignes = lire_texte(racine / src.chemin).splitlines()
+        for a in sans_reference:
+            dossier = a.chemin.rsplit("/", 1)[0].split("/", 1)[-1] + "/"  # sans le dossier racine (public/, static/)
+            for i, l in enumerate(lignes, 1):
+                j = l.find(dossier)
+                if j >= 0 and re.match(r"\s*(<%|\$\{|\{\{|[\"'`]\s*\+)", l[j + len(dossier):]) and len(a.references) < 8:
+                    a.references.append(f"{src.chemin}:{i}")
 
 
 def tranches(nb_lignes: int) -> list[tuple[int, int]]:

@@ -164,7 +164,8 @@ def _ancrer(c: Constat, lignes: list[str]) -> None:
 # -- fusion des doublons inter-fichiers (déterministe) ------------------------------------------
 # Le vérificateur travaille fichier par fichier : il ne peut pas voir qu'une image lourde signalée
 # sur `img/logo.png` (tâche structure) et sur `index.html:13` (tâche index.html × green IT) est
-# un seul et même défaut. Ce regroupement-là est fait ici, par le code, avant la vérification.
+# un seul et même défaut. Ce regroupement-là est fait ici, par le code, après la vérification
+# (avant, seuls les poids et dimensions mesurés des images sont rattachés aux constats).
 
 NATURES_ASSET = {"image", "svg", "police", "media"}
 EXT_ASSET = EXT_IMAGES | EXT_POLICES | EXT_MEDIAS | {".svg"}
@@ -273,6 +274,9 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
                 c = constats[i]
                 if c.fichier not in fichiers_asset:
                     c.emplacements_lies = sorted(set(c.emplacements_lies) | set(fichiers_asset))
+                else:  # constat posé sur l'asset lui-même : il nomme aussi les lignes qui le chargent
+                    cites = sorted({l for r in rs if r.asset and c.fichier in r.fichiers for l in r.lignes})[:4]
+                    c.emplacements_lies = sorted(set(c.emplacements_lies) | set(cites), key=lambda e: (":" in e, e))
                 sortie.append(c)
             continue
         preferees = {l for r in rs for l in r.preferees}
@@ -308,6 +312,8 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
 class Auditeur:
     def __init__(self, racine: Path, nom: str, client: ClientClaude, config: Config, journal=print):
         self.racine, self.nom, self.client, self.cfg, self.log = racine, nom, client, config, journal
+        self.faits_secrets: list[str] = []
+        self.rejetes: list[tuple[Constat, dict]] = []
 
     # -- étape 2 ----------------------------------------------------------------------------
     def cartographier(self, res: Resultat) -> None:
@@ -376,6 +382,8 @@ class Auditeur:
             "Dépendances déclarées (manifeste:ligne, nom, version, usages trouvés dans le code) :",
             *[f"- {d['manifeste']}:{d['ligne']} {d['nom']}@{d['version']} ({d['section']}) — {d['nb_usages']} usage(s) {', '.join(d['usages'])}" for d in deps],
             *self._faits_dependances(),
+            *(["", "Secrets du code source retrouvés dans des fichiers générés ou publiés (faits vérifiés par le code) :",
+                *[f"- {x}" for x in self.faits_secrets]] if self.faits_secrets else []),
             "", *[f"Contenu de `{f.chemin}` :\n{numeroter(lire_texte(self.racine / f.chemin))}" for f in confs],
         ])
         sortie = self.client.appeler(etape="structure", modele=self.cfg.modele_detection,
@@ -388,6 +396,8 @@ class Auditeur:
             f = chemins.get(fichier)
             if f and f.texte and f.lu_par_agents:
                 _ancrer(k, lire_texte(self.racine / fichier).splitlines())
+            elif f and f.texte and 1 <= k.ligne <= max(f.lignes, 1):
+                k.ancrage = "fait déterministe"  # fichier texte non lu (bundle…) : ligne donnée par les faits
             elif f:
                 k.ligne, k.ancrage = 1, "fichier binaire"
             else:
@@ -405,6 +415,9 @@ class Auditeur:
             chemins = {c.fichier for c in constats}
             contexte = "(fichiers non lus ligne à ligne : faits de l'inventaire)\n" + \
                 resume_inventaire([x for x in res.fichiers if x.chemin in chemins])
+            if self.faits_secrets:
+                contexte += "\n\nSecrets retrouvés dans des fichiers générés (faits vérifiés par le code) :\n" + \
+                    "\n".join(f"- {x}" for x in self.faits_secrets)
             fichier = "plusieurs fichiers non textuels ou non lus ligne à ligne (voir chaque constat)"
         elif f and f.texte and f.lu_par_agents:
             contexte = numeroter(lire_texte(self.racine / fichier))
@@ -423,6 +436,12 @@ class Auditeur:
         faits = [x for x in res.fichiers if x.chemin in lies]
         if faits:
             contexte = f"Faits de l'inventaire sur les fichiers liés :\n{resume_inventaire(faits)}\n\n{contexte}"
+        # Pistes transverses du cartographe sur ce fichier : ce que le fichier seul ne montre pas
+        # (route jamais déclarée, valeur jamais lue par la vue…), pour ne pas rejeter un vrai défaut transverse.
+        pistes = [p for p in self.carte_pistes if f is not None and fichier in p.get("fichiers", [])]
+        if pistes:
+            contexte = "Pistes du cartographe (exploration de tout le dépôt) :\n" + \
+                "\n".join(f"- [{p['axe']}] {ind.masquer(p['description'])}" for p in pistes) + "\n\n" + contexte
         message = f"Dépôt : {self.nom}\nFichier : `{fichier}`\n\nConstats proposés :\n{propositions}\n\nContenu :\n{contexte}"
         sortie = self.client.appeler(etape="verification", modele=self.cfg.modele_verification,
                                      systeme=_prompt("verificateur"), message=message, schema=SCHEMA_VERIF)
@@ -438,10 +457,39 @@ class Auditeur:
                 if d["ligne"] != c.ligne and f and f.texte:
                     c.ligne, c.ancrage = d["ligne"], "corrigé par le vérificateur"
                 gardes.append(c)
+            elif isinstance(d.get("doublon_de"), int) and 0 <= d["doublon_de"] < len(constats) \
+                    and abs(constats[d["doublon_de"]].ligne - c.ligne) > 2:
+                # « doublon » d'un constat posé sur une autre ligne : c'est une autre occurrence du même
+                # type de défaut (deux onglets, deux champs…), pas le même défaut. On la garde.
+                c.verification = f"occurrence distincte gardée (proposée comme doublon : {d['raison']})"
+                gardes.append(c)
             else:
                 res.ecartes.append({"fichier": c.fichier, "ligne": c.ligne, "axe": c.axe, "titre": c.titre,
                                     "raison": d["raison"], "doublon_de": d.get("doublon_de")})
+                self.rejetes.append((c, d))
         return gardes
+
+    _REJET_FORT = re.compile(r"(?i)piège|paramétr|échapp|n'existe pas|introuvable|inexact|faux|erron|correct|hors sujet|doublon")
+
+    def _aucun_axe_vide(self, res: Resultat) -> None:
+        """Filet de sécurité : un axe qui n'a plus aucun constat après la vérification récupère jusqu'à
+        3 candidats écartés pour faible impact (jamais ceux écartés comme piège, erreur ou doublon),
+        en sévérité mineure, avec la raison de l'écart dans le champ `verification`."""
+        for axe in AXES:
+            if any(c.axe == axe for c in res.constats):
+                continue
+            repris = [(c, d) for c, d in self.rejetes if c.axe == axe and d.get("doublon_de") is None
+                      and not self._REJET_FORT.search(d.get("raison", ""))][:3]
+            if not repris:
+                res.erreurs.append(f"axe {axe} : aucun constat retenu")
+                continue
+            for c, d in repris:
+                c.severite = "mineure"
+                c.verification = f"impact faible selon le vérificateur : {d['raison']}"
+                res.constats.append(c)
+                res.ecartes = [e for e in res.ecartes if not (e["fichier"] == c.fichier and e["ligne"] == c.ligne
+                                                             and e["axe"] == axe and e["titre"] == c.titre)]
+            self.log(f"      axe {axe} vide après vérification : {len(repris)} constat(s) de faible impact repris en mineure")
 
     # -- enchaînement -----------------------------------------------------------------------
     def executer(self) -> Resultat:
@@ -470,10 +518,24 @@ class Auditeur:
         self.carte_resume = ind.masquer(res.carte.get("resume", ""))
         self.carte_pistes = res.carte.get("pistes", [])
         self.roles = {_relatif(r["chemin"]): r["role"] for r in res.carte.get("roles", [])}
+        # Secrets du code source recopiés dans un fichier généré (bundle, source map) : fait déterministe,
+        # car les agents ne lisent pas ces fichiers ligne à ligne. Les valeurs ne quittent jamais Python.
+        textes = lambda fs: {f.chemin: lire_texte(self.racine / f.chemin) for f in fs}
+        self.faits_secrets = ind.secrets_recopies(
+            textes(lus), textes([f for f in res.fichiers if f.texte and not f.lu_par_agents and f.nature != "lockfile"]))
+        if self.faits_secrets:
+            self.log(f"      {len(self.faits_secrets)} secret(s) du code retrouvé(s) dans des fichiers générés")
 
-        taches = [(f, axe, d, fn) for f in lus if self.roles.get(f.chemin) != "mort"
-                  for axe in axes_pour(f, self.roles.get(f.chemin, "front" if f.nature == "script" and not re.search(r"(server|routes?|api|db|middleware|jobs?|src/utils)", f.chemin) else "back"))
-                  for d, fn in tranches(f.lignes)]
+        # Un fichier « mort » (jamais chargé) n'a pas de défaut d'exécution, mais il reste versionné :
+        # il passe seulement à l'axe sécurité (secrets, données sensibles commités). Le fait qu'il soit
+        # mort est signalé par la tâche structure (green IT).
+        def axes_de(f: Fichier) -> tuple[str, ...]:
+            role = self.roles.get(f.chemin)
+            defaut = "front" if f.nature == "script" and not re.search(r"(server|routes?|api|db|middleware|jobs?|src/utils)", f.chemin) else "back"
+            axes = axes_pour(f, defaut if role in (None, "mort") else role)
+            return tuple(a for a in axes if a == "securite") if role == "mort" else axes
+
+        taches = [(f, axe, d, fn) for f in lus for axe in axes_de(f) for d, fn in tranches(f.lignes)]
         self.log(f"[3/5] détection : {len(taches)} tâches (fichier × axe) + structure, {self.cfg.paralleles} en parallèle")
         bruts: list[Constat] = []
         with ThreadPoolExecutor(self.cfg.paralleles) as pool:
@@ -483,7 +545,6 @@ class Auditeur:
                     bruts.extend(fu.result())
                 except ErreurLLM as e:
                     res.erreurs.append(str(e))
-        # Les fichiers « morts » restent signalés comme tels par le cartographe.
         self.log(f"      {len(bruts)} constats candidats")
         # Chaque constat est vérifié dans son propre fichier ; la fusion des doublons inter-fichiers vient
         # après, sur les constats gardés : un constat écarté ne peut pas emporter avec lui un vrai défaut.
@@ -505,10 +566,24 @@ class Auditeur:
                         res.constats.extend(cs)
         else:
             res.constats = bruts
+        self._aucun_axe_vide(res)
         nb = len(res.constats)
         res.constats, res.fusions = fusionner_doublons(res.constats, res.fichiers, self.deps)
         if nb != len(res.constats):
             self.log(f"      doublons inter-fichiers fusionnés : {nb - len(res.constats)}")
+
+        # Un nom de fichier cité sans son dossier (« initialiser.js:7 ») est complété par son chemin
+        # depuis la racine quand il est unique dans l'inventaire : la citation reste exploitable.
+        par_nom: dict[str, list[str]] = {}
+        for x in res.fichiers:
+            par_nom.setdefault(x.chemin.rsplit("/", 1)[-1], []).append(x.chemin)
+
+        def completer(texte: str) -> str:
+            return re.sub(r"(?<![\w/.-])([\w.-]+\.[A-Za-z]{1,5}):(\d+)",
+                          lambda m: f"{par_nom[m.group(1)][0]}:{m.group(2)}" if len(par_nom.get(m.group(1), [])) == 1 else m.group(0),
+                          texte or "")
+        for c in res.constats:
+            c.probleme, c.correction = completer(c.probleme), completer(c.correction)
 
         for c in res.constats:  # jamais de secret en clair dans nos rapports
             for champ in ("extrait", "titre", "probleme", "correction", "verification"):

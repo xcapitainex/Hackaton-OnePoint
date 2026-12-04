@@ -203,9 +203,44 @@ def masquer(texte: str) -> str:
 
     def _remplacer(m: re.Match) -> str:
         valeur = m.group(2)
+        if re.search(r"[{}()\[\]]", valeur):  # expression de code (JSX `key={…}`, appel), pas une valeur littérale
+            return m.group(0)
         if "masqué" in valeur or valeur.startswith(("process.env", "os.environ", "${", "<", "env(")) or valeur.lower() in {"true", "false", "null", "none", "undefined"}:
             return m.group(0)
         if not re.search(r"\d", valeur) and len(valeur) < 12 and valeur.isidentifier():
             return m.group(0)  # probablement un nom de variable, pas une valeur
         return m.group(1) + _caviarder(valeur)
     return _AFFECTATION.sub(_remplacer, texte)
+
+
+def lignes_secretes(texte: str) -> dict[str, int]:
+    """Valeurs secrètes du texte (celles qu'`enregistrer_secrets` retiendrait) → 1re ligne où chacune apparaît.
+    Les valeurs ne servent qu'à des comparaisons internes : elles ne sont jamais envoyées au modèle."""
+    avant = set(_SECRETS_VUS)
+    enregistrer_secrets(texte)
+    with _VERROU_SECRETS:
+        valeurs = (_SECRETS_VUS - avant) | {v for v in avant if v in texte}
+    out: dict[str, int] = {}
+    for n, ligne in enumerate(texte.splitlines(), 1):
+        for v in valeurs:
+            if v not in out and v in ligne:
+                out[v] = n
+    return out
+
+
+def secrets_recopies(sources: dict[str, str], cibles: dict[str, str]) -> list[str]:
+    """Faits déterministes : un secret écrit dans un fichier source (`src/config.js:8`) se retrouve
+    dans un fichier généré ou non lu par les agents (bundle `dist/…js`, source map). Renvoie des phrases
+    « cible:ligne contient la valeur secrète de source:ligne », sans jamais citer la valeur."""
+    origine: dict[str, str] = {}
+    for chemin, texte in sources.items():
+        for v, n in lignes_secretes(texte).items():
+            origine.setdefault(v, f"{chemin}:{n}")
+    faits = []
+    for chemin, texte in cibles.items():
+        lignes = texte.splitlines()
+        for v, src in origine.items():
+            n = next((i for i, l in enumerate(lignes, 1) if v in l), None)
+            if n:
+                faits.append(f"`{chemin}:{n}` contient en clair la valeur secrète définie en `{src}` (fichier publié/généré).")
+    return faits
