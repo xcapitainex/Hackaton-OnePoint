@@ -27,6 +27,13 @@ Options utiles (`./auditer.sh --help`) :
 ./auditer.sh <url> --sans-verification --sans-cartographe  # run minimal, le plus sobre
 ```
 
+Les 6 dépôts du sujet en une commande (les deux dépôts évalués d'abord, un bilan à la fin) :
+
+```bash
+./auditer-tout.sh --sans-cache                                          # tous les dépôts
+DEPOTS="audit-finale audit-05-piscine" ./auditer-tout.sh --sans-cache   # seulement les dépôts évalués
+```
+
 Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur le même dépôt avec les mêmes prompts ne coûte rien. **Pour un rendu, toujours utiliser `--sans-cache`.**
 
 ## Architecture
@@ -68,6 +75,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 | Fichier | Rôle |
 |---|---|
 | [`auditer.sh`](auditer.sh) | La commande unique |
+| [`auditer-tout.sh`](auditer-tout.sh) | Lance `auditer.sh` sur les 6 dépôts du sujet, continue si l'un échoue, affiche le bilan (constats, appels, tokens, coût, durée) ; journaux dans `work/journaux/` |
 | [`auditeur/__main__.py`](auditeur/__main__.py) | CLI : clonage, options, écriture du rapport |
 | [`auditeur/inventaire.py`](auditeur/inventaire.py) | Étape 1 : tri des fichiers, découpage en tranches, dépendances du `package.json` |
 | [`auditeur/indices.py`](auditeur/indices.py) | Détecteurs regex (pistes pour les agents, pas des constats) + **masquage des secrets** |
