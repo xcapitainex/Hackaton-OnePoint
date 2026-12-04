@@ -97,6 +97,21 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 - **Précision avant rappel.** Chaque faux positif coûte un point au jury (pièges : `alt=""` décoratif, requête paramétrée, `.env.example`…). Les pièges sont listés dans les prompts, et un vérificateur plus fort relit chaque fichier.
 - **Lignes fiables.** La pré-correction du jury compare fichier et ligne. Les agents doivent citer un extrait exact, et le code retrouve la vraie ligne à partir de cet extrait.
 - **Sobriété mesurée.** Haiku pour le volume, Sonnet seulement pour la vérification, appels en parallèle, cache. Appels, tokens, coût et durée sont publiés dans chaque rapport.
+
+### Haiku ou Sonnet pour la détection ?
+
+Mesuré sur `audit-04-spa-react` (commit `0ffb5e5`), mêmes prompts et même code, `--sans-cache`, un run chacun ; seul `--modele-detection` change (cartographe haiku et vérificateur sonnet dans les deux cas) :
+
+| Détection | Constats retenus (a11y / sécu / green) | Critiques | Écartés par le vérificateur | Appels | Tokens (entrée / sortie) | Coût estimé | Durée |
+|---|---|---|---|---|---|---|---|
+| **haiku** (défaut) | 89 (24 / 36 / 29) | 18 | 13 | 69 | 457 k / 132 k | **0,46 $** | 205 s |
+| sonnet | 83 (23 / 32 / 28) | 11 | 16 | 69 | 470 k / 59 k | 1,26 $ | 142 s |
+
+- **Même noyau.** 68 constats identiques (fichier, ligne, axe). Les deux runs relèvent les défauts majeurs du dépôt : JWT admin dans `src/config.js` et le bundle, `pull_request_target` qui exécute le code de la PR avec les secrets, identifiants FTP dans les logs, dépendances vulnérables (avis GHSA fournis par `npm audit`), images de plusieurs Mo, `dist/` versionné. Une bonne part du reste est le même défaut cité sur une ligne voisine.
+- **Haiku trouve plus** : CSP absente, traceurs tiers (`index.html:8-10`) signalés un par un, absence de `permissions` dans la CI, `caption` manquante, nouvel onglet non annoncé. Il est aussi plus redondant (même défaut de CI sur deux lignes) et classe plus volontiers en critique.
+- **Sonnet est plus mesuré** : il regroupe davantage, gradue plus finement, et ajoute quelques angles que haiku n'a pas pris : `COPY . .` sans `.dockerignore` vu comme un risque de fuite du `.env` (haiku ne le voit qu'en green IT), icônes décoratives non masquées aux lecteurs d'écran. Il est plus rapide, car il écrit 2,2 fois moins de tokens de sortie, mais coûte **2,7 fois plus**.
+- **Choix : haiku par défaut.** Le vérificateur sonnet filtre déjà les faux positifs et les doublons de haiku. Le rappel de haiku est au moins égal, pour un coût presque trois fois plus bas, ce qui compte aussi au critère sobriété. `--modele-detection sonnet` reste disponible pour un audit ponctuel où la finesse de sévérité prime sur le coût.
+- Limite de la mesure : un seul run par modèle, sur un seul dépôt ; les sorties d'un LLM varient d'un run à l'autre.
 - **Hygiène.** Les secrets trouvés sont masqués dans tous les rapports, et les dépôts audités ne sont jamais commités (`work/` est ignoré).
 
 ### Limites connues
@@ -133,6 +148,6 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 - [ ] Itérer sur `audit-01-vitrine` (accessibilité), `audit-02-api-node` (sécurité serveur), `audit-04-spa-react` (`dist/` et gros volumes).
 - [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
 - [x] Ajouter `npm audit --package-lock-only` pour les dépendances vulnérables.
-- [ ] Évaluer `--modele-detection sonnet` contre haiku (qualité vs sobriété), et noter le choix ici.
+- [x] Évaluer `--modele-detection sonnet` contre haiku : haiku gardé par défaut (voir « Haiku ou Sonnet pour la détection ? »).
 - [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).
 - [ ] **Avant 16h30** : `./auditer.sh https://github.com/RoxaneGall/audit-finale --sans-cache` et `./auditer.sh https://github.com/RoxaneGall/audit-05-piscine --sans-cache`, puis commit et push.
