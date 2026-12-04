@@ -11,6 +11,7 @@ rapports, pour ne pas recommiter dans notre dépôt les secrets trouvés.
 from __future__ import annotations
 
 import re
+import threading
 
 # --- Détecteurs (axe, nature de fichier concernée, motif, libellé) -----------------------------
 _BALISAGE = {"balisage"}
@@ -105,6 +106,7 @@ def _ligne_de(texte: str, position: int) -> int:
 
 def indices(texte: str, nature: str, axe: str) -> list[str]:
     """Liste « Lnn : libellé — `extrait` » pour un fichier et un axe."""
+    enregistrer_secrets(texte)
     res: list[str] = []
     lignes = texte.splitlines()
     for ax, natures, motif, libelle in DETECTEURS:
@@ -152,10 +154,50 @@ def _caviarder(valeur: str) -> str:
     return valeur[:4] + "…[masqué]" if len(valeur) > 6 else "[masqué]"
 
 
+# Valeurs secrètes vues dans le dépôt audité. indices() les enregistre en lisant chaque fichier ;
+# masquer() les masque ensuite partout où un agent les recopie, même dans une phrase
+# (« un mot de passe de repli codé en dur ("…") ») où rien n'indique un nom de variable.
+_SECRETS_VUS: set[str] = set()
+_VERROU_SECRETS = threading.Lock()
+_LIGNE_SENSIBLE = re.compile(r"(?i)secret|passw|pwd|\bpass\b|api[_-]?key|apikey|token|private[_-]?key|access[_-]?key|"
+                             r"\bjwt|credential|\bauth\b|smtp|\bdsn\b|\bkey\b|key\s*[:=]|"
+                             r"mot.?de.?passe|motdepasse|\bmdp\b|\bcl[ée]s?\b|jeton")
+_LITTERAL = re.compile(r"[\"'`]([^\"'`\s]{8,})[\"'`]")
+_FACTICES = re.compile(r"(?i)change.?me|remplacer|replace|example|exemple|your|votre|xxx|placeholder|dummy|\*{3}|<|\$\{")
+
+
+def _semble_secret(v: str) -> bool:
+    """Valeur assez longue et assez « aléatoire » pour être un secret, et pas une valeur factice."""
+    if len(v) < 8 or "masqué" in v or _FACTICES.search(v) or v.startswith(("process.env", "os.environ", "http", "./", "/")) \
+            or re.search(r"[()\[\]{}]", v):  # du code entre deux chaînes, pas une valeur
+        return False
+    return (bool(re.search(r"\d", v)) and bool(re.search(r"[A-Za-z]", v))) or len(v) >= 20
+
+
+def enregistrer_secrets(texte: str) -> None:
+    """Retient les valeurs secrètes d'un fichier du dépôt audité (pour les masquer dans les rapports)."""
+    trouves = set()
+    for motif in _SECRETS:
+        trouves.update(m.group(0) for m in motif.finditer(texte))
+    for ligne in texte.splitlines():
+        if not _LIGNE_SENSIBLE.search(ligne):
+            continue
+        trouves.update(m.group(2) for m in _AFFECTATION.finditer(ligne) if _semble_secret(m.group(2)))
+        trouves.update(m.group(1) for m in _LITTERAL.finditer(ligne) if _semble_secret(m.group(1)))
+    if trouves:
+        with _VERROU_SECRETS:
+            _SECRETS_VUS.update(trouves)
+
+
 def masquer(texte: str) -> str:
     """Masque les valeurs ressemblant à des secrets (on garde les 4 premiers caractères)."""
     if not texte:
         return texte
+    with _VERROU_SECRETS:
+        connus = sorted(_SECRETS_VUS, key=len, reverse=True)
+    for valeur in connus:
+        if valeur in texte:
+            texte = texte.replace(valeur, _caviarder(valeur))
     for motif in _SECRETS:
         texte = motif.sub(lambda m: _caviarder(m.group(0)), texte)
 
