@@ -309,6 +309,7 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
 class Auditeur:
     def __init__(self, racine: Path, nom: str, client: ClientClaude, config: Config, journal=print):
         self.racine, self.nom, self.client, self.cfg, self.log = racine, nom, client, config, journal
+        self.faits_secrets: list[str] = []
 
     # -- étape 2 ----------------------------------------------------------------------------
     def cartographier(self, res: Resultat) -> None:
@@ -377,6 +378,8 @@ class Auditeur:
             "Dépendances déclarées (manifeste:ligne, nom, version, usages trouvés dans le code) :",
             *[f"- {d['manifeste']}:{d['ligne']} {d['nom']}@{d['version']} ({d['section']}) — {d['nb_usages']} usage(s) {', '.join(d['usages'])}" for d in deps],
             *self._faits_dependances(),
+            *(["", "Secrets du code source retrouvés dans des fichiers générés ou publiés (faits vérifiés par le code) :",
+                *[f"- {x}" for x in self.faits_secrets]] if self.faits_secrets else []),
             "", *[f"Contenu de `{f.chemin}` :\n{numeroter(lire_texte(self.racine / f.chemin))}" for f in confs],
         ])
         sortie = self.client.appeler(etape="structure", modele=self.cfg.modele_detection,
@@ -389,6 +392,8 @@ class Auditeur:
             f = chemins.get(fichier)
             if f and f.texte and f.lu_par_agents:
                 _ancrer(k, lire_texte(self.racine / fichier).splitlines())
+            elif f and f.texte and 1 <= k.ligne <= max(f.lignes, 1):
+                k.ancrage = "fait déterministe"  # fichier texte non lu (bundle…) : ligne donnée par les faits
             elif f:
                 k.ligne, k.ancrage = 1, "fichier binaire"
             else:
@@ -406,6 +411,9 @@ class Auditeur:
             chemins = {c.fichier for c in constats}
             contexte = "(fichiers non lus ligne à ligne : faits de l'inventaire)\n" + \
                 resume_inventaire([x for x in res.fichiers if x.chemin in chemins])
+            if self.faits_secrets:
+                contexte += "\n\nSecrets retrouvés dans des fichiers générés (faits vérifiés par le code) :\n" + \
+                    "\n".join(f"- {x}" for x in self.faits_secrets)
             fichier = "plusieurs fichiers non textuels ou non lus ligne à ligne (voir chaque constat)"
         elif f and f.texte and f.lu_par_agents:
             contexte = numeroter(lire_texte(self.racine / fichier))
@@ -471,6 +479,13 @@ class Auditeur:
         self.carte_resume = ind.masquer(res.carte.get("resume", ""))
         self.carte_pistes = res.carte.get("pistes", [])
         self.roles = {_relatif(r["chemin"]): r["role"] for r in res.carte.get("roles", [])}
+        # Secrets du code source recopiés dans un fichier généré (bundle, source map) : fait déterministe,
+        # car les agents ne lisent pas ces fichiers ligne à ligne. Les valeurs ne quittent jamais Python.
+        textes = lambda fs: {f.chemin: lire_texte(self.racine / f.chemin) for f in fs}
+        self.faits_secrets = ind.secrets_recopies(
+            textes(lus), textes([f for f in res.fichiers if f.texte and not f.lu_par_agents and f.nature != "lockfile"]))
+        if self.faits_secrets:
+            self.log(f"      {len(self.faits_secrets)} secret(s) du code retrouvé(s) dans des fichiers générés")
 
         # Un fichier « mort » (jamais chargé) n'a pas de défaut d'exécution, mais il reste versionné :
         # il passe seulement à l'axe sécurité (secrets, données sensibles commités). Le fait qu'il soit
