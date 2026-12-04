@@ -435,6 +435,12 @@ class Auditeur:
         faits = [x for x in res.fichiers if x.chemin in lies]
         if faits:
             contexte = f"Faits de l'inventaire sur les fichiers liés :\n{resume_inventaire(faits)}\n\n{contexte}"
+        # Pistes transverses du cartographe sur ce fichier : ce que le fichier seul ne montre pas
+        # (route jamais déclarée, valeur jamais lue par la vue…), pour ne pas rejeter un vrai défaut transverse.
+        pistes = [p for p in self.carte_pistes if f is not None and fichier in p.get("fichiers", [])]
+        if pistes:
+            contexte = "Pistes du cartographe (exploration de tout le dépôt) :\n" + \
+                "\n".join(f"- [{p['axe']}] {ind.masquer(p['description'])}" for p in pistes) + "\n\n" + contexte
         message = f"Dépôt : {self.nom}\nFichier : `{fichier}`\n\nConstats proposés :\n{propositions}\n\nContenu :\n{contexte}"
         sortie = self.client.appeler(etape="verification", modele=self.cfg.modele_verification,
                                      systeme=_prompt("verificateur"), message=message, schema=SCHEMA_VERIF)

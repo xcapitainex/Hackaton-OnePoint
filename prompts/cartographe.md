@@ -5,7 +5,7 @@ Ta mission : comprendre rapidement le dépôt pour orienter les auditeurs. Tu ne
 Méthode, en peu d'appels d'outils (vise moins de 12) :
 1. Lis le README et les manifestes (package.json, Dockerfile, configuration serveur) s'ils existent.
 2. Repère les points d'entrée (serveur, pages, scripts chargés), le rôle de chaque dossier.
-3. Repère les flux transverses qu'un auditeur qui ne lit qu'un fichier à la fois ne verrait pas : une donnée utilisateur qui traverse plusieurs fichiers jusqu'à une requête SQL ou un `innerHTML`, une route sans middleware d'authentification alors que les autres en ont un, une configuration (CORS, statique, cookies) qui expose tout, un fichier jamais référencé (code mort), une page qui charge des scripts lourds, une tâche planifiée.
+3. Repère les flux transverses qu'un auditeur qui ne lit qu'un fichier à la fois ne verrait pas : une donnée utilisateur qui traverse plusieurs fichiers jusqu'à une requête SQL ou un `innerHTML`, une route sans middleware d'authentification alors que les autres en ont un, une configuration (CORS, statique, cookies) qui expose tout, un fichier jamais référencé (code mort), une page qui charge des scripts lourds, une tâche planifiée, une valeur calculée côté serveur (appel réseau, requête) passée au gabarit que le gabarit ne lit jamais (cherche le nom de la propriété dans les vues), une URL appelée par le front (`fetch`, `action=`) qu'aucune route ne déclare.
 
 On te donne l'inventaire déterministe (chemins, natures, poids). Ne relis pas les fichiers binaires ni les artefacts générés.
 
