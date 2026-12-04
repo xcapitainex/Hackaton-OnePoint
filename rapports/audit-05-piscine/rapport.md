@@ -172,6 +172,7 @@ Application Node.js/Express (CommonJS, Node ≥ 20) de la piscine des Tilleuls :
 
 - Fichiers inventoriés : 18 ; lus ligne à ligne par les agents : 17 ; exclus (binaires, générés, lockfiles) : 1.
 - Modèles : détection `haiku`, cartographe `haiku`, vérification `sonnet` (via Claude Code headless).
+- Prompts : versionnés dans le dossier `prompts/` du dépôt de l'agent (cartographe ; détection = règles communes et pièges + checklist de l'axe ; structure ; vérificateur).
 - Appels au modèle : 38 (+ 0 servis par le cache), tokens : [masqué] en entrée / 53907 en sortie, coût estimé : 0.1647 $.
 - Durée totale : 115.2 s.
 - Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le cite, ou depuis le manifeste et l'import d'une dépendance) : 0.

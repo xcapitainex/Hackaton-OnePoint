@@ -865,6 +865,7 @@ Application React 18 / Vite 5 (SPA « Agenda des assos », Maison des associatio
 
 - Fichiers inventoriés : 39 ; lus ligne à ligne par les agents : 19 ; exclus (binaires, générés, lockfiles) : 20.
 - Modèles : détection `haiku`, cartographe `haiku`, vérification `sonnet` (via Claude Code headless).
+- Prompts : versionnés dans le dossier `prompts/` du dépôt de l'agent (cartographe ; détection = règles communes et pièges + checklist de l'axe ; structure ; vérificateur).
 - Appels au modèle : 68 (+ 0 servis par le cache), tokens : [masqué] en entrée / 130412 en sortie, coût estimé : 0.4324 $.
 - Durée totale : 214.3 s.
 - Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le cite, ou depuis le manifeste et l'import d'une dépendance) : 4.

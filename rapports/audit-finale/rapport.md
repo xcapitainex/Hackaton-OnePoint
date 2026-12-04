@@ -593,6 +593,7 @@ Covoit'Campus est une application Node.js/Express (EJS, SQLite via sqlite3, sess
 
 - Fichiers inventoriés : 19 ; lus ligne à ligne par les agents : 14 ; exclus (binaires, générés, lockfiles) : 5.
 - Modèles : détection `haiku`, cartographe `haiku`, vérification `sonnet` (via Claude Code headless).
+- Prompts : versionnés dans le dossier `prompts/` du dépôt de l'agent (cartographe ; détection = règles communes et pièges + checklist de l'axe ; structure ; vérificateur).
 - Appels au modèle : 45 (+ 0 servis par le cache), tokens : [masqué] en entrée / 113941 en sortie, coût estimé : 0.3302 $.
 - Durée totale : 187.1 s.
 - Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le cite, ou depuis le manifeste et l'import d'une dépendance) : 5.

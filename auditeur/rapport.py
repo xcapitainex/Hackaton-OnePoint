@@ -118,6 +118,8 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict, genere_le: dat
           f"exclus (binaires, générés, lockfiles) : {len(res.fichiers) - len(lus)}.",
           f"- Modèles : détection `{cfg.modele_detection}`, cartographe `{cfg.modele_cartographe}`, "
           f"vérification `{cfg.modele_verification if cfg.verification else 'désactivée'}` (via Claude Code headless).",
+          "- Prompts : versionnés dans le dossier `prompts/` du dépôt de l'agent (cartographe ; détection = règles "
+          "communes et pièges + checklist de l'axe ; structure ; vérificateur).",
           f"- Appels au modèle : {s['appels_modele']} (+ {s['appels_servis_par_cache']} servis par le cache), "
           f"tokens : {s['tokens_entree']} en entrée / {s['tokens_sortie']} en sortie, coût estimé : {s['cout_estime_usd']} $.",
           f"- Durée totale : {res.duree_s} s.",
