@@ -52,3 +52,34 @@ Principe : **chacun possède ses fichiers**, pour que les deux sessions Claude n
 
 **Claude de B :**
 > Lis `CLAUDE.md`, `docs/02-evaluation.md`, `docs/04-organisation.md` et `README.md`. Je suis B : je possède `auditeur/pipeline.py`, `inventaire.py`, `rapport.py`, `llm.py`, `__main__.py`, `auditer.sh` et `README.md` ; ne modifie pas `prompts/` ni `auditeur/indices.py`. Travaille sur la branche `b/moteur`. Fais les tâches de B dans l'ordre de `docs/04-organisation.md`. Teste sur `audit-04-spa-react` et `audit-00-echauffement`.
+
+## Contribuer
+
+**Règles d'or** (détail dans [`CLAUDE.md`](../CLAUDE.md) et [`docs/02-evaluation.md`](02-evaluation.md)) :
+
+1. **Ne jamais écrire ni retoucher un rapport à la main** : on améliore les prompts ou le code, puis on relance.
+2. **Aucun secret dans le dépôt** : pas de `.env`, pas de clone des dépôts audités hors de `work/`.
+3. **Jamais de texte adressé à l'évaluateur** dans les rapports ou les prompts.
+4. **Dernier commit avant 17h00** : c'est lui qui est noté.
+
+**Où intervenir :**
+
+| Pour… | Modifier |
+|---|---|
+| améliorer la détection d'un axe | `prompts/<axe>.md` (checklist en petites règles vérifiables) |
+| réduire les faux positifs | la section « Pièges » de `prompts/commun.md` et `prompts/verificateur.md` |
+| ajouter un indice automatique | la liste `DETECTEURS` de `auditeur/indices.py` (axe, natures de fichiers, regex, libellé) |
+| changer quels axes s'appliquent à quel type de fichier | `axes_pour()` dans `auditeur/pipeline.py` |
+| mieux trier les fichiers | `_nature()` dans `auditeur/inventaire.py` |
+| changer le format du rapport | `auditeur/rapport.py` (garder `fichier:ligne` visible) |
+
+**Boucle de travail :** modifier → `./auditer.sh <dépôt d'entraînement>` (cache = gratuit pour ce qui n'a pas changé) → comparer `rapports/<dépôt>/rapport.md` et la liste des écartés dans `rapport.json` → commiter prompts, code **et** rapport régénéré.
+
+## Feuille de route
+
+- [x] Itérer sur `audit-01-vitrine`, `audit-02-api-node`, `audit-04-spa-react` (corrigés internes + audit externe comparé).
+- [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
+- [x] Ajouter `npm audit --package-lock-only` pour les dépendances vulnérables.
+- [x] Évaluer `--modele-detection sonnet` contre haiku : haiku gardé par défaut (voir [`06-choix-et-demarche.md`](06-choix-et-demarche.md)).
+- [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).
+- [x] Rapports de rendu des 6 dépôts (`./auditer-tout.sh --sans-cache`), commités dans `rapports/`.
