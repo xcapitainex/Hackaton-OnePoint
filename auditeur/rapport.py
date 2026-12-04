@@ -11,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .indices import masquer
+from .vulnerabilites import resume as resume_dependances
 from .inventaire import en_dict, taille_lisible
 from .pipeline import AXES, LIBELLES, SEVERITES, Config, Resultat
 
@@ -25,7 +26,7 @@ def ecrire(res: Resultat, sortie: Path, cfg: Config, stats: dict, meta: dict) ->
         "depot": res.depot, **meta, "genere_le": datetime.now().isoformat(timespec="seconds"),
         "configuration": asdict(cfg), "sobriete": stats | {"duree_totale_s": res.duree_s},
         "constats": [asdict(c) for c in res.constats], "ecartes_par_le_verificateur": res.ecartes,
-        "doublons_fusionnes": res.fusions,
+        "doublons_fusionnes": res.fusions, "dependances_npm_audit": res.dependances,
         "carte": res.carte, "erreurs": res.erreurs, "inventaire": en_dict(res.fichiers),
     }), ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -99,7 +100,8 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
           f"- Durée totale : {res.duree_s} s.",
           f"- Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le "
           f"cite, ou depuis le manifeste et l'import d'une dépendance) : {sum(len(f['fusionnes']) for f in res.fusions)}.",
-          f"- Constats candidats écartés par le vérificateur (faux positifs probables, doublons) : {len(res.ecartes)}.", ""]
+          f"- Constats candidats écartés par le vérificateur (faux positifs probables, doublons) : {len(res.ecartes)}.",
+          f"- Dépendances : {resume_dependances(res.dependances)}" if res.dependances else "", ""]
     exclus = [f for f in res.fichiers if not f.lu_par_agents]
     if exclus:
         L += ["<details><summary>Fichiers non lus ligne à ligne</summary>", ""]
@@ -109,6 +111,7 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
         L += ["### Erreurs pendant l'exécution", ""] + [f"- {e}" for e in res.erreurs] + [""]
     L += ["## Limites", "",
           "Audit statique automatisé : les contrastes sont estimés depuis le code, sans rendu ; les vulnérabilités des "
-          "dépendances viennent des connaissances du modèle, sans base CVE ; le comportement à l'exécution n'est pas testé. "
-          "Les constats sont à valider par un humain avant correction.", ""]
+          "dépendances npm viennent de `npm audit` (base GitHub Advisory) quand il est disponible, sinon des connaissances "
+          "du modèle ; sans lockfile dans le dépôt, les dépendances transitives sont résolues le jour de l'audit ; "
+          "le comportement à l'exécution n'est pas testé. Les constats sont à valider par un humain avant correction.", ""]
     return "\n".join(x for x in L if x is not None)

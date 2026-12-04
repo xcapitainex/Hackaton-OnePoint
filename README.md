@@ -8,7 +8,7 @@ Rendu d'équipe du **Hackathon Epitech × onepoint** (vendredi 4 décembre 2026)
 
 ## Démarrage rapide
 
-Prérequis : Python ≥ 3.10, git, [Claude Code](https://claude.com/claude-code) installé et connecté (`claude` dans le PATH). Pillow est facultatif (dimensions des images).
+Prérequis : Python ≥ 3.10, git, [Claude Code](https://claude.com/claude-code) installé et connecté (`claude` dans le PATH). Facultatifs : Pillow (dimensions des images), Node.js/npm (vulnérabilités des dépendances via `npm audit`).
 
 ```bash
 ./auditer.sh https://github.com/RoxaneGall/audit-00-echauffement
@@ -25,6 +25,7 @@ Options utiles (`./auditer.sh --help`) :
 ./auditer.sh ../mon-projet --modele-detection sonnet   # chemin local, modèle plus fort
 ./auditer.sh <url> --sans-cache                         # run « propre » (métriques réelles)
 ./auditer.sh <url> --sans-verification --sans-cartographe  # run minimal, le plus sobre
+./auditer.sh <url> --sans-npm-audit                        # sans accès au registre npm
 ```
 
 Les 6 dépôts du sujet en une commande (les deux dépôts évalués d'abord, un bilan à la fin) :
@@ -43,7 +44,9 @@ Les réponses du modèle sont mises en cache dans `work/cache/` : relancer sur l
 dépôt ───▶  │ 1. inventaire (Python, déterministe)                             │
             │    tri : balisage / style / script / config / env / test /       │
             │    généré (dist/, .map, .min.js) / lockfile / binaire ;          │
-            │    poids, lignes, dimensions des images, qui cite chaque asset   │
+            │    poids, lignes, dimensions des images, qui cite chaque asset ; │
+            │    npm audit --package-lock-only : vulnérabilités et paquets     │
+            │    dépréciés des dépendances directes (base GitHub Advisory)     │
             └──────────────┬───────────────────────────────────────────────────┘
                            ▼
             ┌──────────────────────────────────────────────────────────────────┐
@@ -62,11 +65,11 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
             ┌──────────────────────────────────────────────────────────────────┐
             │ 4. ancrage (déterministe) : l'extrait cité est recherché dans le │
             │    fichier pour corriger le numéro de ligne                      │
-            │    fusion (déterministe) : un même défaut vu depuis deux fichiers│
-            │    (image + ligne qui la cite, manifeste + import) → 1 constat   │
             │ 5. vérification (agent sonnet, 1 appel par fichier lu + 1 pour   │
             │    tous les fichiers non lus) : élimine pièges et doublons,      │
             │    recalibre la sévérité                                         │
+            │    puis fusion (déterministe) des doublons inter-fichiers :      │
+            │    image + ligne qui la cite, manifeste + import → 1 constat     │
             └──────────────┬───────────────────────────────────────────────────┘
                            ▼
               6. rapport.md + rapport.json (secrets masqués partout)
@@ -78,6 +81,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 | [`auditer-tout.sh`](auditer-tout.sh) | Lance `auditer.sh` sur les 6 dépôts du sujet, continue si l'un échoue, affiche le bilan (constats, appels, tokens, coût, durée) ; journaux dans `work/journaux/` |
 | [`auditeur/__main__.py`](auditeur/__main__.py) | CLI : clonage, options, écriture du rapport |
 | [`auditeur/inventaire.py`](auditeur/inventaire.py) | Étape 1 : tri des fichiers, découpage en tranches, dépendances du `package.json` |
+| [`auditeur/vulnerabilites.py`](auditeur/vulnerabilites.py) | Étape 1 : `npm audit --package-lock-only --json` (lockfile du dépôt, ou résolu dans un dossier temporaire sans rien installer) ; vulnérabilités et dépréciations des dépendances directes, avec leur ligne dans le manifeste |
 | [`auditeur/indices.py`](auditeur/indices.py) | Détecteurs regex (pistes pour les agents, pas des constats) + **masquage des secrets** |
 | [`auditeur/pipeline.py`](auditeur/pipeline.py) | Orchestration des étapes 2 à 5, schémas JSON des sorties, choix des axes par fichier, fusion des doublons inter-fichiers |
 | [`auditeur/llm.py`](auditeur/llm.py) | Appel de `claude -p` (prompt système dédié, sortie JSON validée par schéma, cache, métriques) |
@@ -89,6 +93,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 - **Claude Code en mode headless comme harness.** Il tourne partout où l'équipe a Claude Code, sans clé d'API à gérer. Chaque appel est isolé : prompt système dédié (le prompt par défaut de Claude Code n'est pas envoyé), ni MCP ni réglages utilisateur, sortie validée par un **JSON Schema**. Surcoût mesuré : environ 1 650 tokens par appel.
 - **Petites tâches vérifiables.** Un fichier × un axe × une checklist courte, plutôt qu'un « audite ce dépôt » : c'est le conseil de l'orga, et c'est ce qui donne des constats précis et localisés.
 - **Le code d'abord, le modèle ensuite.** Tri, poids, dimensions, dépendances et indices sont calculés par Python, gratuitement. Le modèle ne lit que ce qui en vaut la peine : pas de binaires, pas de `dist/`, pas de lockfiles.
+- **Des faits plutôt que la mémoire du modèle pour les dépendances.** `npm audit` (base GitHub Advisory) donne les vulnérabilités réelles des dépendances directes, avec leurs identifiants GHSA, à la tâche structure, à la détection sécurité du `package.json` et au vérificateur : le modèle n'invente pas de CVE et ne signale pas une dépendance saine. Il tourne en quelques secondes, en parallèle du cartographe ; sans npm ni réseau, l'audit continue sans lui (et le dit dans le rapport).
 - **Précision avant rappel.** Chaque faux positif coûte un point au jury (pièges : `alt=""` décoratif, requête paramétrée, `.env.example`…). Les pièges sont listés dans les prompts, et un vérificateur plus fort relit chaque fichier.
 - **Lignes fiables.** La pré-correction du jury compare fichier et ligne. Les agents doivent citer un extrait exact, et le code retrouve la vraie ligne à partir de cet extrait.
 - **Sobriété mesurée.** Haiku pour le volume, Sonnet seulement pour la vérification, appels en parallèle, cache. Appels, tokens, coût et durée sont publiés dans chaque rapport.
@@ -97,7 +102,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 ### Limites connues
 
 - Audit **statique** : contrastes estimés depuis le code, sans rendu ; pas d'exécution de l'application.
-- Les CVE des dépendances viennent des connaissances du modèle, sans base de vulnérabilités (pas de `npm audit`).
+- Vulnérabilités des dépendances : seul l'écosystème npm est couvert par une base (`npm audit`) ; ailleurs (Python, PHP…), elles viennent des connaissances du modèle. Sans lockfile dans le dépôt audité, les dépendances transitives sont résolues le jour de l'audit : un avis « par une dépendance transitive » peut ne pas concerner les versions réellement installées par le projet.
 - Les doublons inter-fichiers ne sont fusionnés que s'ils portent sur une ressource identifiable (une image et les lignes qui la citent, une dépendance et ses imports). Un même défaut décrit depuis deux fichiers sans ressource commune (ex. un jeton codé en dur puis utilisé ailleurs) peut encore sortir deux fois.
 - Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe.
 
@@ -127,7 +132,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 
 - [ ] Itérer sur `audit-01-vitrine` (accessibilité), `audit-02-api-node` (sécurité serveur), `audit-04-spa-react` (`dist/` et gros volumes).
 - [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
-- [ ] Ajouter `npm audit --package-lock-only` (ou osv) pour les dépendances vulnérables.
+- [x] Ajouter `npm audit --package-lock-only` pour les dépendances vulnérables.
 - [ ] Évaluer `--modele-detection sonnet` contre haiku (qualité vs sobriété), et noter le choix ici.
 - [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).
 - [ ] **Avant 16h30** : `./auditer.sh https://github.com/RoxaneGall/audit-finale --sans-cache` et `./auditer.sh https://github.com/RoxaneGall/audit-05-piscine --sans-cache`, puis commit et push.

@@ -4,13 +4,15 @@
   2. cartographe  (agent, outils lecture seule) : rôle des fichiers, pistes transverses
   3. détection    (agents, sans outils) : 1 appel = 1 fichier (ou tranche) × 1 axe
      + structure  (agent) : assets lourds, artefacts commités, dépendances
+  1 bis. npm audit (déterministe, en parallèle du cartographe) : vulnérabilités et
+                  paquets dépréciés des dépendances directes, donnés comme faits aux agents
   4. ancrage      (déterministe) : l'extrait cité est recherché dans le fichier
                   pour corriger le numéro de ligne ; secrets masqués
+  5. vérification (agent) : 1 appel par fichier lu (+ 1 pour tous les fichiers non lus),
+                  élimine faux positifs et doublons, recalibre la sévérité
      fusion       (déterministe) : un même défaut vu depuis deux fichiers (image lourde
                   vue depuis l'asset et depuis la ligne qui la cite, dépendance vue depuis
                   le manifeste et depuis son import) devient un seul constat
-  5. vérification (agent) : 1 appel par fichier, élimine faux positifs et doublons,
-                  recalibre la sévérité
   6. rapport      (déterministe) : Markdown + JSON
 """
 from __future__ import annotations
@@ -22,6 +24,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import indices as ind
+from . import vulnerabilites as vuln
 from .inventaire import (EXT_IMAGES, EXT_MEDIAS, EXT_POLICES, Fichier, dependances_package_json, inventorier,
                          lire_texte, numeroter, resume_inventaire, tranches)
 from .llm import ClientClaude, ErreurLLM
@@ -74,6 +77,7 @@ class Config:
     verification: bool = True
     cartographe: bool = True
     paralleles: int = 6
+    npm_audit: bool = True
 
 
 @dataclass
@@ -102,6 +106,7 @@ class Resultat:
     constats: list[Constat] = field(default_factory=list)
     ecartes: list[dict] = field(default_factory=list)
     fusions: list[dict] = field(default_factory=list)
+    dependances: dict = field(default_factory=dict)   # faits npm audit (vulnérabilités, dépréciations)
     erreurs: list[str] = field(default_factory=list)
     duree_s: float = 0.0
 
@@ -221,7 +226,8 @@ def _liens(c: Constat, ressources: list[_Ressource]) -> list[int]:
     return out
 
 
-def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: list[dict]) -> tuple[list[Constat], list[dict]]:
+def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: list[dict],
+                       fusionner: bool = True) -> tuple[list[Constat], list[dict]]:
     """Fusionne les constats d'un même défaut vus depuis plusieurs fichiers.
 
     Deux constats du même axe sont le même défaut s'ils portent sur la même ressource : une image
@@ -230,6 +236,10 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
     les doublons d'un même fichier sont laissés au vérificateur, qui voit le code. Le constat gardé
     est placé sur la ligne de code qui cite l'image (ou sur la déclaration de la dépendance) et
     reçoit les autres emplacements dans `emplacements_lies`. Renvoie (constats, fusions).
+
+    Avec `fusionner=False`, rien n'est fusionné : chaque constat sur le poids d'une image reçoit
+    seulement le chemin de l'image dans `emplacements_lies` (avant la vérification, pour que le
+    vérificateur dispose du poids et des dimensions mesurés).
     """
     ressources = _ressources(fichiers, deps)
     if not ressources:
@@ -258,7 +268,7 @@ def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: l
     for membres in groupes.values():
         rs = [ressources[r] for i in membres for r in liens[i]]
         fichiers_asset = sorted({f for r in rs if r.asset for f in r.fichiers})
-        if len(membres) == 1 or len({constats[i].fichier for i in membres}) == 1:
+        if not fusionner or len(membres) == 1 or len({constats[i].fichier for i in membres}) == 1:
             for i in membres:  # pas de fusion ; un constat de poids sur une ligne qui cite une image nomme l'image
                 c = constats[i]
                 if c.fichier not in fichiers_asset:
@@ -329,6 +339,7 @@ class Auditeur:
             *[f"- {ind.masquer(p['description'])}" for p in pistes],
             "Indices automatiques (à confirmer en lisant le code : peuvent être des faux positifs) :" if indices else "",
             *[f"- {i}" for i in indices[:60]],
+            *(self._faits_dependances(f.chemin) if axe == "securite" else []),
             "",
             "Contenu (numéro | code) :",
             numeroter(texte, debut, fin),
@@ -342,14 +353,29 @@ class Auditeur:
             res.append(k)
         return res
 
+    def _faits_dependances(self, manifeste: str | None = None) -> list[str]:
+        """Faits npm audit sur les dépendances directes (de tout le dépôt, ou d'un manifeste)."""
+        d = self.dependances
+        if manifeste and not any(x["manifeste"] == manifeste for x in self.deps):
+            return []
+        if not d or d.get("statut") == "sans manifeste npm":
+            return []
+        if d.get("statut") != "ok":
+            return ["", f"Base de vulnérabilités : {vuln.resume(d)}"]
+        lignes = vuln.faits(d, manifeste)
+        entete = (f"Vulnérabilités connues et paquets dépréciés des dépendances directes, d'après {d['outil']} "
+                  f"(faits vérifiés ; les autres dépendances directes n'ont aucun avis de sécurité connu) :")
+        return ["", entete, *(lignes or ["- aucune dépendance directe vulnérable ni dépréciée"])]
+
     def _structure(self, res: Resultat) -> list[Constat]:
         deps = self.deps
-        confs =[f for f in res.fichiers if f.chemin.rsplit("/", 1)[-1] in {".gitignore", ".dockerignore"}]
+        confs = [f for f in res.fichiers if f.chemin.rsplit("/", 1)[-1] in {".gitignore", ".dockerignore"}]
         message = "\n".join([
             f"Dépôt : {self.nom}", f"Contexte : {self.carte_resume or 'non disponible'}", "",
             "Inventaire :", resume_inventaire(res.fichiers), "",
             "Dépendances déclarées (manifeste:ligne, nom, version, usages trouvés dans le code) :",
             *[f"- {d['manifeste']}:{d['ligne']} {d['nom']}@{d['version']} ({d['section']}) — {d['nb_usages']} usage(s) {', '.join(d['usages'])}" for d in deps],
+            *self._faits_dependances(),
             "", *[f"Contenu de `{f.chemin}` :\n{numeroter(lire_texte(self.racine / f.chemin))}" for f in confs],
         ])
         sortie = self.client.appeler(etape="structure", modele=self.cfg.modele_detection,
@@ -382,6 +408,8 @@ class Auditeur:
             fichier = "plusieurs fichiers non textuels ou non lus ligne à ligne (voir chaque constat)"
         elif f and f.texte and f.lu_par_agents:
             contexte = numeroter(lire_texte(self.racine / fichier))
+            if any(d["manifeste"] == fichier for d in self.deps):
+                contexte = "\n".join(self._faits_dependances(fichier)) + "\n\n" + contexte
         else:
             contexte = "(fichier non textuel : faits de l'inventaire)\n" + resume_inventaire([x for x in res.fichiers if x.chemin == fichier])
         propositions = "\n".join(
@@ -422,10 +450,23 @@ class Auditeur:
         lus = [f for f in res.fichiers if f.lu_par_agents]
         self.deps = dependances_package_json(self.racine, res.fichiers)
         self.log(f"[1/5] inventaire : {len(res.fichiers)} fichiers, {len(lus)} lus par les agents")
+        # npm audit (déterministe, quelques secondes) tourne pendant que le cartographe explore.
+        fond = ThreadPoolExecutor(1)
+        futur_npm = fond.submit(vuln.auditer_dependances, self.racine, self.deps, self.client.cache) \
+            if self.cfg.npm_audit and self.deps else None
 
         if self.cfg.cartographe:
             self.log("[2/5] cartographe : exploration du dépôt…")
             self.cartographier(res)
+        try:
+            self.dependances = futur_npm.result() if futur_npm else {
+                "outil": "npm audit", "statut": "désactivé" if self.deps else "sans manifeste npm", "paquets": []}
+        except Exception as e:  # npm audit ne doit jamais faire échouer l'audit
+            self.dependances = {"outil": "npm audit", "statut": "indisponible", "detail": str(e)[:300], "paquets": []}
+        fond.shutdown()
+        res.dependances = self.dependances
+        if futur_npm:
+            self.log(f"      {vuln.resume(self.dependances)}")
         self.carte_resume = ind.masquer(res.carte.get("resume", ""))
         self.carte_pistes = res.carte.get("pistes", [])
         self.roles = {_relatif(r["chemin"]): r["role"] for r in res.carte.get("roles", [])}
@@ -443,9 +484,10 @@ class Auditeur:
                 except ErreurLLM as e:
                     res.erreurs.append(str(e))
         # Les fichiers « morts » restent signalés comme tels par le cartographe.
-        nb = len(bruts)
-        bruts, res.fusions = fusionner_doublons(bruts, res.fichiers, self.deps)
-        self.log(f"      {nb} constats candidats ; doublons inter-fichiers fusionnés : {nb - len(bruts)}")
+        self.log(f"      {len(bruts)} constats candidats")
+        # Chaque constat est vérifié dans son propre fichier ; la fusion des doublons inter-fichiers vient
+        # après, sur les constats gardés : un constat écarté ne peut pas emporter avec lui un vrai défaut.
+        bruts, _ = fusionner_doublons(bruts, res.fichiers, self.deps, fusionner=False)
 
         if self.cfg.verification and bruts:
             par_fichier: dict[str, list[Constat]] = {}
@@ -463,6 +505,10 @@ class Auditeur:
                         res.constats.extend(cs)
         else:
             res.constats = bruts
+        nb = len(res.constats)
+        res.constats, res.fusions = fusionner_doublons(res.constats, res.fichiers, self.deps)
+        if nb != len(res.constats):
+            self.log(f"      doublons inter-fichiers fusionnés : {nb - len(res.constats)}")
 
         for c in res.constats:  # jamais de secret en clair dans nos rapports
             for champ in ("extrait", "titre", "probleme", "correction", "verification"):
