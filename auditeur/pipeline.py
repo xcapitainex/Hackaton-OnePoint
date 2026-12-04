@@ -33,7 +33,9 @@ PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 AXES = ("accessibilite", "securite", "green-it")
 LIBELLES = {"accessibilite": "Accessibilité", "securite": "Sécurité", "green-it": "Green IT"}
 SEVERITES = ("critique", "majeure", "mineure")
-NON_LUS = "(fichiers non lus ligne à ligne)"  # clé du lot de vérification des images, polices, dist/…
+NON_LUS = "(fichiers non lus ligne à ligne)"
+_CREATE_TABLE = re.compile(r"(?i)\bCREATE\s+TABLE\b")
+_REQUETE = re.compile(r"\b(WHERE|ORDER\s+BY|JOIN|GROUP\s+BY)\s+[\w.]+")  # mots-clés SQL en capitales
 
 _CONSTAT = {
     "type": "object",
@@ -48,8 +50,11 @@ _CONSTAT = {
     },
     "required": ["ligne", "extrait", "titre", "probleme", "severite", "correction", "reference"],
 }
-SCHEMA_DETECTION = {"type": "object", "properties": {"constats": {"type": "array", "items": _CONSTAT}},
-                    "required": ["constats"]}
+SCHEMA_DETECTION = {"type": "object", "properties": {
+    "revue": {"type": "array", "items": {"type": "object", "properties": {
+        "point": {"type": "integer"}, "verdict": {"type": "string"}}, "required": ["point", "verdict"]}},
+    "constats": {"type": "array", "items": _CONSTAT}},
+    "required": ["revue", "constats"]}
 SCHEMA_STRUCTURE = {"type": "object", "properties": {"constats": {"type": "array", "items": {
     **_CONSTAT, "properties": {**_CONSTAT["properties"], "fichier": {"type": "string"},
                                "axe": {"type": "string", "enum": ["securite", "green-it"]}},
@@ -313,6 +318,7 @@ class Auditeur:
     def __init__(self, racine: Path, nom: str, client: ClientClaude, config: Config, journal=print):
         self.racine, self.nom, self.client, self.cfg, self.log = racine, nom, client, config, journal
         self.faits_secrets: list[str] = []
+        self.fichiers_code: list[str] = []
         self.rejetes: list[tuple[Constat, dict]] = []
 
     # -- étape 2 ----------------------------------------------------------------------------
@@ -346,6 +352,11 @@ class Auditeur:
             "Indices automatiques (à confirmer en lisant le code : peuvent être des faux positifs) :" if indices else "",
             *[f"- {i}" for i in indices[:60]],
             *(self._faits_dependances(f.chemin) if axe == "securite" else []),
+            *(self._requetes_sql(f.chemin) if axe == "green-it" and _CREATE_TABLE.search(texte) else []),
+            "",
+            "Commence par `revue` : un élément par point de la checklist de l'axe, avec en quelques mots ce que tu "
+            "as vérifié et les lignes concernées (ou « sans objet »). Chaque défaut réel trouvé pendant la revue "
+            "devient un constat.",
             "",
             "Contenu (numéro | code) :",
             numeroter(texte, debut, fin),
@@ -358,6 +369,21 @@ class Auditeur:
             _ancrer(k, lignes)
             res.append(k)
         return res
+
+    def _requetes_sql(self, schema: str) -> list[str]:
+        """Requêtes du dépôt qui filtrent, trient ou joignent : un index se justifie par elles (fait déterministe)."""
+        trouvees = []
+        for g in self.fichiers_code:
+            if g == schema:
+                continue
+            for n, l in enumerate(lire_texte(self.racine / g).splitlines(), 1):
+                if _REQUETE.search(l):
+                    trouvees.append(f"- `{g}:{n}` : {l.strip()[:160]}")
+        if not trouvees:
+            return []
+        return ["", "Requêtes SQL du dépôt qui filtrent, trient ou joignent (faits). Une colonne "
+                    "filtrée, triée ou jointe ici sans index déclaré dans le schéma est un constat ; une clé "
+                    "primaire ou une colonne UNIQUE est déjà indexée :", *trouvees[:30]]
 
     def _faits_dependances(self, manifeste: str | None = None) -> list[str]:
         """Faits npm audit sur les dépendances directes (de tout le dépôt, ou d'un manifeste)."""
@@ -496,6 +522,7 @@ class Auditeur:
         t0 = time.time()
         res = Resultat(depot=self.nom, fichiers=inventorier(self.racine))
         lus = [f for f in res.fichiers if f.lu_par_agents]
+        self.fichiers_code = [f.chemin for f in lus if f.nature not in ("test", "doc")]
         self.deps = dependances_package_json(self.racine, res.fichiers)
         self.log(f"[1/5] inventaire : {len(res.fichiers)} fichiers, {len(lus)} lus par les agents")
         # npm audit (déterministe, quelques secondes) tourne pendant que le cartographe explore.
