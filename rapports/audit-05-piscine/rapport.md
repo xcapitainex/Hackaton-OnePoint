@@ -51,7 +51,7 @@ Application Node.js/Express (CommonJS, Node ≥ 20) de la piscine des Tilleuls :
 
 - **Extrait** : `<img src="img/plan.svg" width="480" height="300">`
 - **Problème** : Le plan est une image porteuse d'information (localisation de la piscine) mais n'a aucun attribut alt : les lecteurs d'écran annoncent un nom de fichier ou rien, et l'utilisateur n'a pas d'équivalent textuel du plan hors de la phrase de la ligne 67, qui ne décrit ni le cheminement ni le repère visuel.
-- **Correction** : <img src="img/plan.svg" alt="Plan d'accès : piscine au 12 avenue des Tilleuls, arrêt de bus « Piscine » des lignes 21 et 64" width="480" height="300">
+- **Correction** : &lt;img src="img/plan.svg" alt="Plan d'accès : piscine au 12 avenue des Tilleuls, arrêt de bus « Piscine » des lignes 21 et 64" width="480" height="300"&gt;
 - **Référence** : RGAA 4 1.1 / WCAG 2.2 1.1.1 Contenu non textuel
 
 ### 3. 🟡 [MINEURE] Message de résultat de réservation écrasé par le rafraîchissement automatique de l'affluence
@@ -147,7 +147,7 @@ Application Node.js/Express (CommonJS, Node ≥ 20) de la piscine des Tilleuls :
 
 - **Extrait** : `const creneaux = db`
 - **Problème** : La route de liste appelle db.prepare à chaque requête GET / ; la requête ne varie que par la colonne de tri (trois valeurs possibles dans TRI), donc elle pourrait être compilée une seule fois par colonne.
-- **Correction** : Au niveau du module, construire une fois les instructions par colonne : const REQUETES_LISTE = Object.fromEntries(Object.values(TRI).map(c => [c, db.prepare(`SELECT id, bassin, debut, fin, places_restantes FROM creneaux WHERE debut >= datetime('now') ORDER BY ${c} LIMIT ? OFFSET ?`)])); puis dans la route : const creneaux = REQUETES_LISTE[colonne].all(PAR_PAGE, page * PAR_PAGE);
+- **Correction** : Au niveau du module, construire une fois les instructions par colonne : const REQUETES_LISTE = Object.fromEntries(Object.values(TRI).map(c =&gt; [c, db.prepare(`SELECT id, bassin, debut, fin, places_restantes FROM creneaux WHERE debut >= datetime('now') ORDER BY ${c} LIMIT ? OFFSET ?`)])); puis dans la route : const creneaux = REQUETES_LISTE[colonne].all(PAR_PAGE, page * PAR_PAGE);
 - **Référence** : RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)
 
 ### 13. 🟡 [MINEURE] Requête d'affluence recompilée à chaque appel de la route
@@ -165,7 +165,7 @@ Application Node.js/Express (CommonJS, Node ≥ 20) de la piscine des Tilleuls :
 
 - **Extrait** : `const maj = db.prepare("UPDATE creneaux SET places_restantes`
 - **Problème** : La fonction transactionnelle reserver prépare à chaque exécution les deux requêtes UPDATE (ligne 27) et INSERT (ligne 30), alors que leur texte est constant ; chaque réservation paie donc deux compilations SQL inutiles.
-- **Correction** : Hors de la transaction, au niveau du module : const majPlaces = db.prepare("UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes > 0"); const ajoutResa = db.prepare("INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)"); puis dans reserver : const maj = majPlaces.run(creneauId); et ajoutResa.run(creneauId, nageurId);
+- **Correction** : Hors de la transaction, au niveau du module : const majPlaces = db.prepare("UPDATE creneaux SET places_restantes = places_restantes - 1 WHERE id = ? AND places_restantes &gt; 0"); const ajoutResa = db.prepare("INSERT INTO reservations (creneau_id, nageur_id) VALUES (?, ?)"); puis dans reserver : const maj = majPlaces.run(creneauId); et ajoutResa.run(creneauId, nageurId);
 - **Référence** : RGESN / CNUMR BP (traitements côté serveur : requêtes préparées une fois)
 
 ## Méthode et sobriété

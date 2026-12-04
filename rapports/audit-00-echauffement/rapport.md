@@ -48,7 +48,7 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 
 - **Extrait** : `<div class="bouton" onclick="ouvrirCommande()">`
 - **Problème** : Le bouton « Commander » est un div sans rôle, non focusable (pas de tabindex) et sans gestion des touches Entrée/Espace : il est inaccessible au clavier et aux lecteurs d'écran, alors que la commande est la fonction principale de cette section. Le panneau révélé (index.html:41) n'est annoncé par aucun état aria-expanded.
-- **Correction** : <button type="button" class="bouton" onclick="ouvrirCommande()" aria-expanded="false" aria-controls="panneau-commande">Commander</button>
+- **Correction** : &lt;button type="button" class="bouton" onclick="ouvrirCommande()" aria-expanded="false" aria-controls="panneau-commande"&gt;Commander&lt;/button&gt;
 - **Référence** : RGAA 4 7.1 / WCAG 2.1.1 Clavier et 4.1.2 Nom, rôle, valeur
 
 ### 2. 🟠 [MAJEURE] Langue de la page non déclarée
@@ -56,8 +56,8 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 - **Emplacement** : `index.html:2`
 
 - **Extrait** : `<html>`
-- **Problème** : L'élément <html> n'a pas d'attribut lang alors que le contenu est en français : les lecteurs d'écran ne savent pas quelle langue de synthèse utiliser ni comment prononcer le texte.
-- **Correction** : <html lang="fr">
+- **Problème** : L'élément &lt;html&gt; n'a pas d'attribut lang alors que le contenu est en français : les lecteurs d'écran ne savent pas quelle langue de synthèse utiliser ni comment prononcer le texte.
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 4 8.3 / WCAG 3.1.1 Langue de la page
 
 ### 3. 🟠 [MAJEURE] Logo sans attribut alt
@@ -66,7 +66,7 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 
 - **Extrait** : `<img src="img/logo.png" class="logo">`
 - **Problème** : Le logo n'a aucun attribut alt, donc les lecteurs d'écran annoncent le nom du fichier ou un libellé générique. Le nom de la boulangerie est déjà donné par le h1 juste en dessous (index.html:14), le logo est donc décoratif et doit être marqué comme tel.
-- **Correction** : <img src="img/logo.png" class="logo" alt="">
+- **Correction** : &lt;img src="img/logo.png" class="logo" alt=""&gt;
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 4. 🟠 [MAJEURE] Saut de niveau de titre (h1 vers h4)
@@ -75,7 +75,7 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 
 - **Extrait** : `<h4>Bienvenue</h4>`
 - **Problème** : Le titre « Bienvenue » suit directement le h1 (index.html:14) en sautant les niveaux h2 et h3. Les utilisateurs de lecteurs d'écran naviguant par titres perdent la structure de la page, alors que les autres sections utilisent h2.
-- **Correction** : <h2>Bienvenue</h2>
+- **Correction** : &lt;h2&gt;Bienvenue&lt;/h2&gt;
 - **Référence** : RGAA 4 9.1 / WCAG 1.3.1 Information et relations
 
 ### 5. 🟠 [MAJEURE] Champ e-mail de la newsletter sans étiquette
@@ -83,8 +83,8 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 - **Emplacement** : `index.html:49`
 
 - **Extrait** : `<input type="email" name="email" placeholder="Votre e-mail">`
-- **Problème** : Le champ n'a ni <label> associé ni aria-label ni aria-labelledby : le placeholder disparaît à la saisie et n'est pas un nom accessible fiable, donc un utilisateur de lecteur d'écran ne sait pas ce que le champ attend.
-- **Correction** : <input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre adresse e-mail">
+- **Problème** : Le champ n'a ni &lt;label&gt; associé ni aria-label ni aria-labelledby : le placeholder disparaît à la saisie et n'est pas un nom accessible fiable, donc un utilisateur de lecteur d'écran ne sait pas ce que le champ attend.
+- **Correction** : &lt;input type="email" name="email" placeholder="Votre e-mail" aria-label="Votre adresse e-mail"&gt;
 - **Référence** : RGAA 4 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 6. 🟠 [MAJEURE] Slogan en gris clair à contraste insuffisant sur le fond crème
@@ -119,8 +119,8 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 - **Emplacement** : `script.js:19`
 
 - **Extrait** : `liste.textContent = "";`
-- **Problème** : La liste #liste-horaires est vidée puis remplie uniquement par afficherHoraires() : sans JavaScript, ou si le script ne s'exécute pas, les horaires d'ouverture n'apparaissent nulle part dans la page (les <li> doivent être présents dans index.html:34).
-- **Correction** : Écrire les <li> des horaires directement dans index.html:34 (Mardi au samedi : 7h00 – 20h00, Dimanche : 7h00 – 13h30, Lundi : Fermé) et ne garder dans script.js que la régénération à partir de HORAIRES, ou supprimer le vidage et ne pas toucher au contenu statique.
+- **Problème** : La liste #liste-horaires est vidée puis remplie uniquement par afficherHoraires() : sans JavaScript, ou si le script ne s'exécute pas, les horaires d'ouverture n'apparaissent nulle part dans la page (les &lt;li&gt; doivent être présents dans index.html:34).
+- **Correction** : Écrire les &lt;li&gt; des horaires directement dans index.html:34 (Mardi au samedi : 7h00 – 20h00, Dimanche : 7h00 – 13h30, Lundi : Fermé) et ne garder dans script.js que la régénération à partir de HORAIRES, ou supprimer le vidage et ne pas toucher au contenu statique.
 - **Référence** : RGAA 4 13.1 / WCAG 1.3.1 Information et relations
 
 ### 10. 🟡 [MINEURE] Carte Google Maps sans nom accessible ni alternative textuelle
@@ -140,7 +140,7 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 - **Emplacement** : `script.js:13`
 
 - **Extrait** : `document.getElementById("message-accueil").innerHTML =`
-- **Problème** : Le paramètre prenom lu depuis l'URL (script.js:11) est concaténé sans échappement (script.js:14) puis inséré en HTML brut dans #message-accueil (index.html:25) ; une URL du type ?prenom=<img src=x onerror=...> exécute du JavaScript dans l'origine du site, et le lien peut être diffusé à des clients.
+- **Problème** : Le paramètre prenom lu depuis l'URL (script.js:11) est concaténé sans échappement (script.js:14) puis inséré en HTML brut dans #message-accueil (index.html:25) ; une URL du type ?prenom=&lt;img src=x onerror=...&gt; exécute du JavaScript dans l'origine du site, et le lien peut être diffusé à des clients.
 - **Correction** : document.getElementById("message-accueil").textContent = "Bonjour " + prenom + ", ravi de vous revoir !";
 - **Référence** : OWASP A03:2021 Injection / CWE-79 : Cross-site Scripting (DOM-based)
 
@@ -150,7 +150,7 @@ Site vitrine statique de la boulangerie « Au Fournil des Lilas » (Paris 19e) :
 
 - **Extrait** : `<script src="https://code.jquery.com/jquery-3.7.1.js"></script>`
 - **Problème** : Le script jQuery est chargé depuis code.jquery.com sans attribut integrity ni crossorigin : si le CDN ou le transport est compromis, un script arbitraire s'exécute dans le contexte de la page, avec accès au DOM et aux paramètres d'URL. Ce script étant tiers et versionné (jQuery 3.7.1), le hash SRI est connu et peut être ajouté.
-- **Correction** : <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="<hash SRI sha384 publié par jQuery pour jquery-3.7.1.js>" crossorigin="anonymous"></script>
+- **Correction** : &lt;script src="https://code.jquery.com/jquery-3.7.1.js" integrity="&lt;hash SRI sha384 publié par jQuery pour jquery-3.7.1.js&gt;" crossorigin="anonymous"&gt;&lt;/script&gt;
 - **Référence** : OWASP A08:2021 Software and Data Integrity Failures / MDN Subresource Integrity
 
 ### 13. 🟠 [MAJEURE] Clé API Google Maps écrite en dur dans le dépôt

@@ -97,7 +97,7 @@ Chaque `rapport.md` contient :
 4. **Constats par axe** : extrait du code, problème, correction applicable, référence (RGAA/WCAG, OWASP, RGESN).
 5. **Méthode et sobriété**, puis **Limites** : modèles, appels, tokens, coût et durée de chaque étape, et ce que l'audit n'a pas pu voir.
 
-`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire.
+`rapport.json` reprend les mêmes constats. Pour chacun, `source` indique l'étape qui l'a produit (détection d'un axe, ou tâche structure), `ancrage` dit comment la ligne a été établie (extrait exact, fait déterministe, recalée) et `verification` donne l'avis du vérificateur. Le fichier ajoute les constats **rejetés à la vérification** avec leur raison, les doublons fusionnés, la carte du dépôt et l'inventaire. `rapport.md` n'est qu'une vue de `rapport.json` : il se régénère sans appel au modèle avec `python3 -m auditeur.rapport rapports/<dépôt>/rapport.json`, en gardant les mêmes constats, métriques et date.
 
 ## Limites connues
 

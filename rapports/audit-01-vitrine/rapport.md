@@ -123,7 +123,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<div class="burger" onclick="basculerMenu()">☰</div>`
 - **Problème** : Le bouton qui ouvre la navigation est un div à onclick : il n'est pas focusable, n'a ni rôle ni nom accessible et n'annonce pas l'état ouvert/fermé (aria-expanded absent), donc le menu est inaccessible au clavier et aux lecteurs d'écran.
-- **Correction** : <button type="button" class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="basculerMenu()">☰</button> (et basculerMenu() dans js/main.js doit mettre à jour aria-expanded)
+- **Correction** : &lt;button type="button" class="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="basculerMenu()"&gt;☰&lt;/button&gt; (et basculerMenu() dans js/main.js doit mettre à jour aria-expanded)
 - **Référence** : RGAA 7.1 / WCAG 2.1.1
 
 ### 2. 🟠 [MAJEURE] Iframe de la carte sans attribut title
@@ -132,7 +132,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<iframe class="carte"`
 - **Problème** : L'iframe Google Maps n'a ni attribut title ni autre nom accessible : un lecteur d'écran annonce un cadre anonyme, et l'utilisateur ne sait pas ce qu'il contient avant d'y entrer.
-- **Correction** : <iframe class="carte" title="Plan d'accès au gymnase du Club Omnisport des Tilleuls, Montreuil"
+- **Correction** : &lt;iframe class="carte" title="Plan d'accès au gymnase du Club Omnisport des Tilleuls, Montreuil"
 - **Référence** : RGAA 4 2.1 / WCAG 4.1.2
 
 ### 3. 🟠 [MAJEURE] Indicateur de focus supprimé sur tous les éléments
@@ -213,7 +213,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<img src="img/galerie-1.png">`
 - **Problème** : Les quatre photos de la galerie sont le contenu principal de la page « La saison en images » et n'ont aucun alt : un lecteur d'écran annonce le nom de fichier ou rien, et les utilisateurs non voyants n'accèdent à aucune information de la page.
-- **Correction** : <img src="img/galerie-1.png" alt="Temps fort de la saison passée, photo 1 sur 4">  (remplacer par la description réelle de la photo)
+- **Correction** : &lt;img src="img/galerie-1.png" alt="Temps fort de la saison passée, photo 1 sur 4"&gt;  (remplacer par la description réelle de la photo)
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 12. 🟠 [MAJEURE] Deuxième photo de la galerie sans attribut alt
@@ -222,7 +222,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<img src="img/galerie-2.png">`
 - **Problème** : Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 30 et 31 pour les autres photos.
-- **Correction** : <img src="img/galerie-2.png" alt="Temps fort de la saison passée, photo 2 sur 4">  (remplacer par la description réelle de la photo)
+- **Correction** : &lt;img src="img/galerie-2.png" alt="Temps fort de la saison passée, photo 2 sur 4"&gt;  (remplacer par la description réelle de la photo)
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 13. 🟠 [MAJEURE] Troisième photo de la galerie sans attribut alt
@@ -231,7 +231,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<img src="img/galerie-3.png">`
 - **Problème** : Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 28, 29 et 31 pour les autres photos.
-- **Correction** : <img src="img/galerie-3.png" alt="Temps fort de la saison passée, photo 3 sur 4">  (remplacer par la description réelle de la photo)
+- **Correction** : &lt;img src="img/galerie-3.png" alt="Temps fort de la saison passée, photo 3 sur 4"&gt;  (remplacer par la description réelle de la photo)
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 14. 🟠 [MAJEURE] Quatrième photo de la galerie sans attribut alt
@@ -240,7 +240,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<img src="img/galerie-4.png">`
 - **Problème** : Photo informative de la galerie sans alternative textuelle : son contenu est inaccessible aux lecteurs d'écran. Mêmes lignes 28 à 30 pour les autres photos.
-- **Correction** : <img src="img/galerie-4.png" alt="Temps fort de la saison passée, photo 4 sur 4">  (remplacer par la description réelle de la photo)
+- **Correction** : &lt;img src="img/galerie-4.png" alt="Temps fort de la saison passée, photo 4 sur 4"&gt;  (remplacer par la description réelle de la photo)
 - **Référence** : RGAA 4 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 15. 🟠 [MAJEURE] Page sans déclaration de langue
@@ -249,7 +249,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<html>`
 - **Problème** : L'élément racine n'a pas d'attribut lang : les lecteurs d'écran ne peuvent pas choisir la bonne prononciation du contenu français.
-- **Correction** : <html lang="fr">
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 8.3 / WCAG 3.1.1
 
 ### 16. 🟠 [MAJEURE] Zoom de la page bloqué
@@ -258,7 +258,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `maximum-scale=1, user-scalable=no`
 - **Problème** : La balise viewport interdit le zoom (user-scalable=no, maximum-scale=1) : les malvoyants ne peuvent pas agrandir le texte du site d'accueil.
-- **Correction** : <meta name="viewport" content="width=device-width, initial-scale=1">
+- **Correction** : &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
 - **Référence** : RGAA 10.4 / WCAG 1.4.4
 
 ### 17. 🟠 [MAJEURE] Logo sans alt dans un lien vers l'accueil
@@ -267,7 +267,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<img src="img/logo.png" class="logo">`
 - **Problème** : Le seul contenu du lien vers l'accueil est une image sans alt : le lien n'a aucun nom accessible et son intitulé est vide pour les lecteurs d'écran.
-- **Correction** : <img src="img/logo.png" class="logo" alt="Club Omnisport des Tilleuls, retour à l'accueil">
+- **Correction** : &lt;img src="img/logo.png" class="logo" alt="Club Omnisport des Tilleuls, retour à l'accueil"&gt;
 - **Référence** : RGAA 1.1 / WCAG 1.1.1
 
 ### 18. 🟠 [MAJEURE] Vidéo en lecture automatique et en boucle sans contrôle de pause
@@ -276,7 +276,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `autoplay loop muted playsinline`
 - **Problème** : La vidéo démarre seule, tourne en boucle et n'offre aucun moyen de l'arrêter : une personne sensible au mouvement ou lisant le texte du bandeau ne peut pas figer ce contenu.
-- **Correction** : <video src="..." autoplay loop muted playsinline controls aria-label="Présentation de la saison"></video>
+- **Correction** : &lt;video src="..." autoplay loop muted playsinline controls aria-label="Présentation de la saison"&gt;&lt;/video&gt;
 - **Référence** : RGAA 13.8 / WCAG 2.2.2
 
 ### 19. 🟠 [MAJEURE] Flèche précédente du carrousel inaccessible au clavier
@@ -285,7 +285,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<div class="fleche gauche" onclick="carrouselPrecedent()">‹</div>`
 - **Problème** : La commande précédent est un div à onclick sans tabindex, sans rôle ni nom accessible : le carrousel d'actualités ne peut être parcouru qu'à la souris.
-- **Correction** : <button type="button" class="fleche gauche" aria-label="Actualité précédente" onclick="carrouselPrecedent()">‹</button>
+- **Correction** : &lt;button type="button" class="fleche gauche" aria-label="Actualité précédente" onclick="carrouselPrecedent()"&gt;‹&lt;/button&gt;
 - **Référence** : RGAA 7.1 / WCAG 2.1.1
 
 ### 20. 🟠 [MAJEURE] Flèche suivante du carrousel inaccessible au clavier
@@ -294,7 +294,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<div class="fleche droite" onclick="carrouselSuivant()">›</div>`
 - **Problème** : La commande suivant est un div à onclick sans tabindex, sans rôle ni nom accessible : impossible de passer à l'actualité suivante au clavier ou avec un lecteur d'écran.
-- **Correction** : <button type="button" class="fleche droite" aria-label="Actualité suivante" onclick="carrouselSuivant()">›</button>
+- **Correction** : &lt;button type="button" class="fleche droite" aria-label="Actualité suivante" onclick="carrouselSuivant()"&gt;›&lt;/button&gt;
 - **Référence** : RGAA 7.1 / WCAG 2.1.1
 
 ### 21. 🟠 [MAJEURE] En-têtes de tableau simulés en cellules gras
@@ -303,7 +303,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<td><b>Date</b></td>`
 - **Problème** : Le tableau des matchs n'a aucun th ni scope ni caption : les en-têtes sont de simples td en gras, donc les lecteurs d'écran ne lient pas les cellules à leur colonne (idem lignes 61 à 63).
-- **Correction** : <thead><tr><th scope="col">Date</th><th scope="col">Section</th><th scope="col">Adversaire</th><th scope="col">Lieu</th></tr></thead> avec <caption>Prochains matchs</caption> dans <table class="matchs">
+- **Correction** : &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Date&lt;/th&gt;&lt;th scope="col"&gt;Section&lt;/th&gt;&lt;th scope="col"&gt;Adversaire&lt;/th&gt;&lt;th scope="col"&gt;Lieu&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt; avec &lt;caption&gt;Prochains matchs&lt;/caption&gt; dans &lt;table class="matchs"&gt;
 - **Référence** : WCAG 1.3.1 / RGAA 5
 
 ### 22. 🟠 [MAJEURE] Langue de la page déclarée en anglais sur un contenu français
@@ -312,7 +312,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<html lang="en">`
 - **Problème** : Le lecteur d'écran applique la prononciation anglaise à tout le texte français de la page (titres, libellés, message de confirmation), ce qui rend la lecture incompréhensible pour les utilisateurs de synthèses vocales.
-- **Correction** : <html lang="fr">
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 8.3 / WCAG 3.1.1 Langue de la page
 
 ### 23. 🟠 [MAJEURE] Champs obligatoires signalés par la seule couleur
@@ -321,7 +321,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<p>Les champs en <span class="rouge">rouge</span> sont obligatoires.</p>`
 - **Problème** : L'information « champ obligatoire » n'est donnée que par la couleur rouge, invisible pour les personnes daltoniennes ou aveugles, et les champs ne sont pas marqués comme requis dans le code (aucun attribut required ni aria-required).
-- **Correction** : <p>Les champs suivis d'un astérisque (*) sont obligatoires.</p> — et ajouter « (obligatoire) » ou « * » dans chaque <label> associé, avec required sur l'input.
+- **Correction** : &lt;p&gt;Les champs suivis d'un astérisque (*) sont obligatoires.&lt;/p&gt; — et ajouter « (obligatoire) » ou « * » dans chaque &lt;label&gt; associé, avec required sur l'input.
 - **Référence** : RGAA 3.1 / WCAG 1.4.1 Utilisation de la couleur
 
 ### 24. 🟠 [MAJEURE] Champ Nom sans étiquette
@@ -330,7 +330,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="text" name="nom" placeholder="Nom"`
 - **Problème** : Le champ n'a qu'un placeholder, qui disparaît à la saisie et n'est pas un nom accessible ; le lecteur d'écran annonce un champ sans nom et l'utilisateur ne sait pas quoi saisir.
-- **Correction** : <label for="nom">Nom</label> puis <input type="text" id="nom" name="nom" class="obligatoire">
+- **Correction** : &lt;label for="nom"&gt;Nom&lt;/label&gt; puis &lt;input type="text" id="nom" name="nom" class="obligatoire"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 25. 🟠 [MAJEURE] Champ Prénom sans étiquette
@@ -339,7 +339,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="text" name="prenom" placeholder="Prénom"`
 - **Problème** : Le champ n'a qu'un placeholder : sans étiquette associée, il n'a pas de nom accessible et disparaît dès la saisie.
-- **Correction** : <label for="prenom">Prénom</label> puis <input type="text" id="prenom" name="prenom" class="obligatoire">
+- **Correction** : &lt;label for="prenom"&gt;Prénom&lt;/label&gt; puis &lt;input type="text" id="prenom" name="prenom" class="obligatoire"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 26. 🟠 [MAJEURE] Champ Date de naissance sans étiquette
@@ -348,7 +348,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="text" name="naissance" placeholder="Date de naissance`
 - **Problème** : Le format attendu (JJ/MM/AAAA) n'est porté que par le placeholder ; sans label, le champ n'a pas de nom accessible et le format disparaît à la saisie.
-- **Correction** : <label for="naissance">Date de naissance (JJ/MM/AAAA)</label> puis <input type="text" id="naissance" name="naissance" class="obligatoire">
+- **Correction** : &lt;label for="naissance"&gt;Date de naissance (JJ/MM/AAAA)&lt;/label&gt; puis &lt;input type="text" id="naissance" name="naissance" class="obligatoire"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 27. 🟠 [MAJEURE] Champ E-mail sans étiquette
@@ -357,7 +357,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="email" name="email" placeholder="E-mail"`
 - **Problème** : Le champ n'a qu'un placeholder, sans étiquette associée : pas de nom accessible pour le lecteur d'écran, et l'intitulé disparaît à la saisie.
-- **Correction** : <label for="email">E-mail</label> puis <input type="email" id="email" name="email" class="obligatoire">
+- **Correction** : &lt;label for="email"&gt;E-mail&lt;/label&gt; puis &lt;input type="email" id="email" name="email" class="obligatoire"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 28. 🟠 [MAJEURE] Champ Téléphone sans étiquette
@@ -366,7 +366,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="tel" name="telephone" placeholder="Téléphone">`
 - **Problème** : Le champ n'a qu'un placeholder, sans étiquette associée : il n'a pas de nom accessible et son intitulé disparaît à la saisie.
-- **Correction** : <label for="telephone">Téléphone</label> puis <input type="tel" id="telephone" name="telephone">
+- **Correction** : &lt;label for="telephone"&gt;Téléphone&lt;/label&gt; puis &lt;input type="tel" id="telephone" name="telephone"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 29. 🟠 [MAJEURE] Champ Adresse postale sans étiquette
@@ -375,7 +375,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<input type="text" name="adresse" placeholder="Adresse postale">`
 - **Problème** : Le champ n'a qu'un placeholder, sans étiquette associée : il n'a pas de nom accessible et son intitulé disparaît à la saisie.
-- **Correction** : <label for="adresse">Adresse postale</label> puis <input type="text" id="adresse" name="adresse">
+- **Correction** : &lt;label for="adresse"&gt;Adresse postale&lt;/label&gt; puis &lt;input type="text" id="adresse" name="adresse"&gt;
 - **Référence** : RGAA 11.1 / WCAG 3.3.2 Étiquettes ou instructions et 1.3.1
 
 ### 30. 🟠 [MAJEURE] Erreur de champ obligatoire signalée uniquement par la couleur de bordure
@@ -401,8 +401,8 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Emplacement** : `galerie.html:11`
 
 - **Extrait** : `<header class="entete">`
-- **Problème** : L'en-tête précède directement <main> sans lien « Aller au contenu » : un utilisateur clavier ou lecteur d'écran doit parcourir les cinq liens de navigation à chaque page avant d'atteindre le contenu.
-- **Correction** : <a href="#contenu" class="evitement">Aller au contenu principal</a> puis <main id="contenu" class="container">
+- **Problème** : L'en-tête précède directement &lt;main&gt; sans lien « Aller au contenu » : un utilisateur clavier ou lecteur d'écran doit parcourir les cinq liens de navigation à chaque page avant d'atteindre le contenu.
+- **Correction** : &lt;a href="#contenu" class="evitement"&gt;Aller au contenu principal&lt;/a&gt; puis &lt;main id="contenu" class="container"&gt;
 - **Référence** : RGAA 4 12.7 / WCAG 2.4.1 Contournement de blocs
 
 ### 33. 🟡 [MINEURE] Deuxième titre de niveau 1 sur la page
@@ -411,7 +411,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<h1>Actualités du club</h1>`
 - **Problème** : La page comporte deux h1 (bandeau ligne 33 et ce titre) : la structure du document est ambiguë pour la navigation par titres.
-- **Correction** : <h2>Actualités du club</h2> (fermer par </h2>)
+- **Correction** : &lt;h2&gt;Actualités du club&lt;/h2&gt; (fermer par &lt;/h2&gt;)
 - **Référence** : RGAA 9.2 / WCAG 1.3.1
 
 ### 34. 🟡 [MINEURE] Titre de niveau 3 directement sous le h1
@@ -420,7 +420,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<h3>Prochains matchs</h3>`
 - **Problème** : Le titre « Prochains matchs » est un h3 placé après le h1 sans aucun h2 : la hiérarchie saute un niveau et le même défaut touche « Nos sections » (ligne 71).
-- **Correction** : <h2>Prochains matchs</h2> (et de même pour « Nos sections », ligne 71)
+- **Correction** : &lt;h2&gt;Prochains matchs&lt;/h2&gt; (et de même pour « Nos sections », ligne 71)
 - **Référence** : RGAA 9.2 / WCAG 1.3.1
 
 ### 35. 🟡 [MINEURE] Titres des cartes de section : saut de niveau h3 vers h5
@@ -429,7 +429,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<h5>Basket</h5>`
 - **Problème** : Les titres des cartes sections sont des h5 placés après le h3 « Nos sections » : le niveau h4 est sauté et la structure devient incohérente (idem lignes 79 et 84).
-- **Correction** : <h3>Basket</h3> (idem « Handball » et « Volley-ball », lignes 79 et 84)
+- **Correction** : &lt;h3&gt;Basket&lt;/h3&gt; (idem « Handball » et « Volley-ball », lignes 79 et 84)
 - **Référence** : RGAA 9.2 / WCAG 1.3.1
 
 ### 36. 🟡 [MINEURE] Message de résultat du formulaire non annoncé
@@ -438,7 +438,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<p id="message-formulaire"></p>`
 - **Problème** : La zone destinée au message de retour de l'envoi n'a ni role="status" ni aria-live : le lecteur d'écran ne signale ni la confirmation ni l'erreur après la soumission.
-- **Correction** : <p id="message-formulaire" role="status"></p>
+- **Correction** : &lt;p id="message-formulaire" role="status"&gt;&lt;/p&gt;
 - **Référence** : WCAG 4.1.3 Messages de statut / RGAA 7.5
 
 ### 37. 🟡 [MINEURE] Titres des actualités en h4 directement sous le h1 de la page
@@ -521,7 +521,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Emplacement** : `js/main.js:28`
 
 - **Extrait** : `trouvees.length + " résultat(s) pour <strong>" + q + "</strong>";`
-- **Problème** : Le paramètre q, lu depuis l'URL (js/main.js:21), est concaténé brut dans une chaîne HTML puis affecté à innerHTML (js/main.js:27). Un lien piégé du type index.html?q=<img src=x onerror=...> exécute du script dans le navigateur de la victime.
+- **Problème** : Le paramètre q, lu depuis l'URL (js/main.js:21), est concaténé brut dans une chaîne HTML puis affecté à innerHTML (js/main.js:27). Un lien piégé du type index.html?q=&lt;img src=x onerror=...&gt; exécute du script dans le navigateur de la victime.
 - **Correction** : Construire le résultat sans HTML : var r = document.getElementById("resultat-recherche"); r.textContent = trouvees.length + " résultat(s) pour "; var s = document.createElement("strong"); s.textContent = q; r.appendChild(s);
 - **Référence** : OWASP A03:2021 Injection (XSS, CWE-79)
 
@@ -531,7 +531,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `'<img src="' + a.image + '" alt="">' +`
 - **Problème** : a.image provient de l'API des actualités (chargerActualites, js/main.js:34-37) et est concaténé sans échappement dans l'attribut src d'une chaîne passée à jQuery .html() (js/main.js:67). Une valeur contenant un guillemet ferme l'attribut et injecte un gestionnaire d'événement exécuté chez chaque visiteur de la page d'accueil, alors que afficherActualites (js/main.js:54-58) affiche les mêmes données avec textContent.
-- **Correction** : Créer l'image par l'API DOM au lieu du HTML : var img = $("<img>").attr({ src: a.image, alt: "" }); puis $("#carrousel-contenu").empty().append(img, p);
+- **Correction** : Créer l'image par l'API DOM au lieu du HTML : var img = $("&lt;img&gt;").attr({ src: a.image, alt: "" }); puis $("#carrousel-contenu").empty().append(img, p);
 - **Référence** : OWASP A03:2021 Injection (XSS stockée, CWE-79)
 
 ### 47. 🔴 [CRITIQUE] XSS stockée : titre d'actualité inséré brut dans le carrousel
@@ -540,7 +540,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `"<p>" + a.titre + " — " + formaterDate(a.date) + "</p>"`
 - **Problème** : a.titre, issu de l'API, est concaténé sans échappement dans la chaîne passée à .html() (js/main.js:67-70). Un titre contenant du balisage HTML est interprété et exécuté, alors que le même titre est affiché en textContent dans afficherActualites (js/main.js:54).
-- **Correction** : Remplacer la chaîne HTML par un nœud texte : var p = $("<p>").text(a.titre + " — " + formaterDate(a.date)); puis .empty().append(img, p) sur #carrousel-contenu.
+- **Correction** : Remplacer la chaîne HTML par un nœud texte : var p = $("&lt;p&gt;").text(a.titre + " — " + formaterDate(a.date)); puis .empty().append(img, p) sur #carrousel-contenu.
 - **Référence** : OWASP A03:2021 Injection (XSS stockée, CWE-79)
 
 ### 48. 🟠 [MAJEURE] Clé d'API Google Maps écrite en dur dans l'iframe
@@ -558,7 +558,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<form id="form-contact" action="http://api.club-tilleuls.example/contact"`
 - **Problème** : Le formulaire transmet en clair le nom, l'adresse e-mail et le message de la personne via une URL http://, interceptables sur le réseau (Wi-Fi public, réseau intermédiaire) ; ces données personnelles ne sont protégées ni en confidentialité ni en intégrité.
-- **Correction** : <form id="form-contact" action="https://api.club-tilleuls.example/contact" method="post">
+- **Correction** : &lt;form id="form-contact" action="https://api.club-tilleuls.example/contact" method="post"&gt;
 - **Référence** : OWASP A02:2021 Cryptographic Failures / RGPD art. 32 (sécurité du traitement)
 
 ### 50. 🟠 [MAJEURE] jQuery 3.4.1 affecté par des XSS connues
@@ -567,7 +567,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js"`
 - **Problème** : jQuery 3.4.1 est antérieur à 3.5 et est touché par CVE-2020-11022 et CVE-2020-11023 (XSS via htmlPrefilter lors d'un appel à .html() avec du HTML non fiable) ; le site appelle .html() sur des données d'API (js/main.js:67).
-- **Correction** : Remplacer par jQuery 3.5.0 ou supérieur : <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js" integrity="sha384-…" crossorigin="anonymous"></script>, avec le hash SRI du fichier 3.5.0.
+- **Correction** : Remplacer par jQuery 3.5.0 ou supérieur : &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js" integrity="sha384-…" crossorigin="anonymous"&gt;&lt;/script&gt;, avec le hash SRI du fichier 3.5.0.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components (CVE-2020-11022, CVE-2020-11023)
 
 ### 51. 🟠 [MAJEURE] Script jQuery chargé depuis le CDN sans SRI
@@ -594,7 +594,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `/ajax/libs/lodash.js/4.17.15/lodash.js`
 - **Problème** : Lodash 4.17.15 est antérieur à 4.17.21 et est touché par les CVE-2020-8203 (pollution de prototype via zipObjectDeep) et CVE-2021-23337 (injection de commande via template).
-- **Correction** : Remplacer par lodash 4.17.21 : <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha384-…" crossorigin="anonymous"></script>.
+- **Correction** : Remplacer par lodash 4.17.21 : &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js" integrity="sha384-…" crossorigin="anonymous"&gt;&lt;/script&gt;.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
 ### 54. 🟠 [MAJEURE] Script Lodash chargé depuis le CDN sans SRI
@@ -621,7 +621,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js"`
 - **Problème** : La page charge jQuery 3.4.1 depuis cdnjs sans attribut integrity, alors que cette version est antérieure à 3.5 et concernée par la CVE-2020-11022 (XSS via des appels à html()/append() sur du contenu non fiable). Si le CDN était compromis ou si le script était remplacé, le code s'exécuterait sur la page d'inscription où sont saisies des données de santé.
-- **Correction** : Passer à jQuery 3.5.0 ou supérieure et ajouter le hash SRI de cette version : <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js" integrity="sha384-<hash SRI de la version retenue>" crossorigin="anonymous"></script>
+- **Correction** : Passer à jQuery 3.5.0 ou supérieure et ajouter le hash SRI de cette version : &lt;script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.0/jquery.min.js" integrity="sha384-&lt;hash SRI de la version retenue&gt;" crossorigin="anonymous"&gt;&lt;/script&gt;
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components / OWASP A08:2021 Software and Data Integrity Failures (SRI)
 
 ### 57. 🟠 [MAJEURE] Adresse de l'API en HTTP non chiffré
@@ -701,7 +701,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Emplacement** : `package.json:10`
 
 - **Extrait** : `"jquery": "3.4.1",`
-- **Problème** : jQuery 3.4.1 est visé par les avis GHSA-jpcq-cgw6-v4j6 et GHSA-gxr4-xjj5-5px2 (XSS potentielle, versions touchées <3.5.0), et le paquet est marqué déprécié par son auteur ; la même version est chargée depuis cdnjs par les pages du site.
+- **Problème** : jQuery 3.4.1 est visé par les avis GHSA-jpcq-cgw6-v4j6 et GHSA-gxr4-xjj5-5px2 (XSS potentielle, versions touchées &lt;3.5.0), et le paquet est marqué déprécié par son auteur ; la même version est chargée depuis cdnjs par les pages du site.
 - **Correction** : "jquery": "3.5.0" au minimum (première version non visée par GHSA-jpcq-cgw6-v4j6), idéalement la dernière 3.x ; mettre à jour aussi l'URL cdnjs correspondante.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components ; OWASP A03:2021 Injection (XSS)
 
@@ -710,7 +710,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Emplacement** : `package.json:11`
 
 - **Extrait** : `"lodash": "4.17.15",`
-- **Problème** : La version figée 4.17.15 est visée par cinq avis, dont trois de gravité haute : injection de commande (GHSA-35jh-r3h4-6jhm, <4.17.21), pollution de prototype (GHSA-p6mc-m468-83gw, <4.17.19) et injection de code via _.template (GHSA-r5fr-rjxr-66jc, jusqu'à 4.17.23 inclus), ainsi que ReDoS et pollution de prototype sur _.unset/_.omit/_.pullAt.
+- **Problème** : La version figée 4.17.15 est visée par cinq avis, dont trois de gravité haute : injection de commande (GHSA-35jh-r3h4-6jhm, &lt;4.17.21), pollution de prototype (GHSA-p6mc-m468-83gw, &lt;4.17.19) et injection de code via _.template (GHSA-r5fr-rjxr-66jc, jusqu'à 4.17.23 inclus), ainsi que ReDoS et pollution de prototype sur _.unset/_.omit/_.pullAt.
 - **Correction** : Mettre à jour vers une version au-delà de 4.17.23 (première version non visée par GHSA-r5fr-rjxr-66jc), par exemple "lodash": "4.17.21" ne suffit pas : utiliser "lodash": "^4.18.0" ou la dernière 4.x, puis relancer npm audit.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components ; OWASP A03:2021 Injection
 
@@ -738,7 +738,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/`
 - **Problème** : Le script moment-with-locales.js est chargé depuis cdnjs sans SRI, donc son contenu n'est pas vérifié par le navigateur. Une altération du fichier sur le CDN s'exécuterait dans la page qui recueille les données d'adhérents.
-- **Correction** : Ajouter integrity="sha384-<hash SRI de moment-with-locales.js 2.29.1>" et crossorigin="anonymous" à la balise script.
+- **Correction** : Ajouter integrity="sha384-&lt;hash SRI de moment-with-locales.js 2.29.1&gt;" et crossorigin="anonymous" à la balise script.
 - **Référence** : OWASP A08:2021 Software and Data Integrity Failures / OWASP Cheat Sheet Subresource Integrity
 
 ### 70. 🟡 [MINEURE] Champ de certificat médical sans restriction de type de fichier
@@ -777,7 +777,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Même défaut, vu aussi depuis** : `img/galerie-1.png` (2.1 Mo, 1200×900)
 - **Extrait** : `<img src="img/galerie-1.png">`
 - **Problème** : Cette image est affichée en vignette mais pèse entre 2,1 et 2,8 Mo en PNG, comme les trois autres de la galerie (lignes 29 à 31). Avec nginx.conf:16 qui pose `Cache-Control "no-store"` sur /img/, elle est retéléchargée à chaque visite de la page.
-- **Correction** : Exporter la photo en WebP à la taille d'affichage de la vignette, puis écrire : <img src="img/galerie-1.webp" width="<largeur affichée>" height="<hauteur affichée>" loading="lazy">
+- **Correction** : Exporter la photo en WebP à la taille d'affichage de la vignette, puis écrire : &lt;img src="img/galerie-1.webp" width="&lt;largeur affichée&gt;" height="&lt;hauteur affichée&gt;" loading="lazy"&gt;
 - **Référence** : RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)
 
 ### 74. 🔴 [CRITIQUE] Vignette de galerie en PNG de 2 à 3 Mo
@@ -786,7 +786,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Même défaut, vu aussi depuis** : `img/galerie-2.png` (2.8 Mo, 1200×900)
 - **Extrait** : `<img src="img/galerie-2.png">`
 - **Problème** : Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16).
-- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : <img src="img/galerie-2.webp" width="<largeur affichée>" height="<hauteur affichée>" loading="lazy">
+- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : &lt;img src="img/galerie-2.webp" width="&lt;largeur affichée&gt;" height="&lt;hauteur affichée&gt;" loading="lazy"&gt;
 - **Référence** : RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)
 
 ### 75. 🔴 [CRITIQUE] Vignette de galerie en PNG de 2 à 3 Mo
@@ -795,7 +795,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Même défaut, vu aussi depuis** : `img/galerie-3.png` (2.8 Mo, 1200×900)
 - **Extrait** : `<img src="img/galerie-3.png">`
 - **Problème** : Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16).
-- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : <img src="img/galerie-3.webp" width="<largeur affichée>" height="<hauteur affichée>" loading="lazy">
+- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : &lt;img src="img/galerie-3.webp" width="&lt;largeur affichée&gt;" height="&lt;hauteur affichée&gt;" loading="lazy"&gt;
 - **Référence** : RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)
 
 ### 76. 🔴 [CRITIQUE] Vignette de galerie en PNG de 2 à 3 Mo
@@ -804,7 +804,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Même défaut, vu aussi depuis** : `img/galerie-4.png` (2.4 Mo, 1200×900)
 - **Extrait** : `<img src="img/galerie-4.png">`
 - **Problème** : Image affichée en vignette, en PNG de 2,1 à 2,8 Mo, alors qu'un format compressé et redimensionné suffit. Elle est retéléchargée à chaque visite à cause de `no-store` (nginx.conf:16).
-- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : <img src="img/galerie-4.webp" width="<largeur affichée>" height="<hauteur affichée>" loading="lazy">
+- **Correction** : Exporter la photo en WebP à la taille d'affichage, avec width, height et loading="lazy" : &lt;img src="img/galerie-4.webp" width="&lt;largeur affichée&gt;" height="&lt;hauteur affichée&gt;" loading="lazy"&gt;
 - **Référence** : RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)
 
 ### 77. 🔴 [CRITIQUE] Vidéo 4K en lecture automatique chargée à chaque visite de l'accueil
@@ -813,7 +813,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<video src="https://media.club-tilleuls.example/video/presentation-saison-4k.mp4" autoplay`
 - **Problème** : La vidéo de présentation en 4K démarre en autoplay dès l'arrivée sur la page d'accueil, sans preload ni poster : un média de plusieurs Mo est téléchargé à chaque visite, y compris sur mobile où il consomme le forfait data sans être vu en totalité.
-- **Correction** : Proposer une version compressée (720p ou 1080p, bitrate réduit) et différer le chargement : <video ... preload="none" poster="img/accueil-poster.webp"> sans autoplay, ou lancer la vidéo seulement après interaction de l'utilisateur.
+- **Correction** : Proposer une version compressée (720p ou 1080p, bitrate réduit) et différer le chargement : &lt;video ... preload="none" poster="img/accueil-poster.webp"&gt; sans autoplay, ou lancer la vidéo seulement après interaction de l'utilisateur.
 - **Référence** : RGESN / CNUMR BP : médias (vidéo et poids des ressources)
 
 ### 78. 🟠 [MAJEURE] Logo de 858 Ko affiché à 56 px
@@ -822,7 +822,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 - **Même défaut, vu aussi depuis** : `img/logo.png` (857.9 Ko, 800×800) · `index.html:18`
 - **Extrait** : `<img src="img/logo.png" alt="Club Omnisport des Tilleuls, accueil"`
 - **Problème** : Le fichier img/logo.png pèse 857,9 Ko pour 800×800 px, alors que css/style.css:45 l'affiche à 56 px : plus de 99 % des octets sont inutiles. Le logo est chargé à chaque visite de la page.
-- **Correction** : Remplacer img/logo.png par une version WebP de 112 px (2× la taille affichée) et écrire : <img src="img/logo.webp" alt="Club Omnisport des Tilleuls, accueil" class="logo" width="56" height="56">
+- **Correction** : Remplacer img/logo.png par une version WebP de 112 px (2× la taille affichée) et écrire : &lt;img src="img/logo.webp" alt="Club Omnisport des Tilleuls, accueil" class="logo" width="56" height="56"&gt;
 - **Référence** : RGESN (CNUMR) : images dimensionnées à leur affichage et au format adapté (WebP/AVIF)
 
 ### 79. 🟠 [MAJEURE] Quatre scripts CDN bloquants chargés dans le head sans defer
@@ -831,7 +831,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js"></script>`
 - **Problème** : jQuery, Bootstrap, lodash et moment (lignes 11 à 14) sont des scripts synchrones dans le head : le rendu de la page attend le téléchargement et l'exécution des quatre fichiers, ce qui retarde l'affichage du contenu sur chaque page.
-- **Correction** : Ajouter defer aux quatre balises, en conservant l'ordre : <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js"></script> (idem pour bootstrap.js, lodash.js et moment-with-locales.js).
+- **Correction** : Ajouter defer aux quatre balises, en conservant l'ordre : &lt;script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.js"&gt;&lt;/script&gt; (idem pour bootstrap.js, lodash.js et moment-with-locales.js).
 - **Référence** : RGESN / CNUMR BP : performance, scripts bloquants (chargement différé des scripts)
 
 ### 80. 🟠 [MAJEURE] jQuery non minifié chargé en bloquant dans le head
@@ -840,7 +840,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `jquery/3.4.1/jquery.js`
 - **Problème** : La version complète jquery.js est servie en production au lieu de jquery.min.js, et la balise sans defer ni async bloque l'analyse du HTML jusqu'au téléchargement complet. Le surcoût de transfert et de parsing s'ajoute à chaque affichage de la page d'inscription.
-- **Correction** : <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+- **Correction** : &lt;script defer src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"&gt;&lt;/script&gt;
 - **Référence** : RGESN 4.x / CNUMR BP « différer le chargement des scripts non critiques » et « minifier les fichiers JavaScript »
 
 ### 81. 🟠 [MAJEURE] Moment.js avec toutes les locales chargé en bloquant dans le head
@@ -849,7 +849,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `moment.js/2.29.1/moment-with-locales.js`
 - **Problème** : moment-with-locales.js embarque l'ensemble des locales, non minifié, et est chargé sans defer dans le head : il bloque le rendu de la page d'inscription. Le fichier est servi en entier alors que le formulaire ne contrôle qu'une date au format JJ/MM/AAAA (champ naissance, ligne 35).
-- **Correction** : <script defer src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>, ou supprimer la balise si js/inscription.js valide la date sans moment
+- **Correction** : &lt;script defer src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"&gt;&lt;/script&gt;, ou supprimer la balise si js/inscription.js valide la date sans moment
 - **Référence** : RGESN 4.x / CNUMR BP « différer le chargement des scripts non critiques » ; « ne charger que le nécessaire »
 
 ### 82. 🟠 [MAJEURE] Scores interrogés toutes les 2 secondes, onglet masqué compris
@@ -885,8 +885,8 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `    gzip off;`
 - **Problème** : Avec gzip off, les fichiers texte (HTML, CSS, JavaScript) sont servis non compressés, ce qui alourdit chaque chargement de page, y compris les bibliothèques jQuery et Bootstrap chargées par la page d'accueil.
-- **Correction** :     gzip on;
-    gzip_types text/css application/javascript application/json image/svg+xml;
+- **Correction** : gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
 - **Référence** : RGESN 4.x / CNUMR BP (compression des ressources transférées)
 
 ### 86. 🟡 [MINEURE] Quatre familles de polices web chargées pour une page de contact
@@ -895,7 +895,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900`
 - **Problème** : La feuille de style charge quatre familles (Montserrat sur toute la plage 100 à 900, Open Sans 300 à 800, Bebas Neue, Pacifico) depuis un serveur tiers, ce qui ajoute des requêtes et des fichiers de polices sur une page au contenu très simple.
-- **Correction** : Ne garder que les familles réellement appliquées dans css/style.css et les seules graisses utilisées, par exemple : href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap".
+- **Correction** : Ne garder que les familles réellement appliquées dans css/style.css et les seules graisses utilisées, par exemple : href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&amp;display=swap".
 - **Référence** : RGESN 4.x / CNUMR BP (polices web : limiter familles et graisses)
 
 ### 87. 🟡 [MINEURE] Carte Google Maps chargée à chaque visite sans chargement différé
@@ -904,7 +904,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<iframe class="carte"`
 - **Problème** : L'iframe Google Maps est servie en contenu tiers et se charge dès l'ouverture de la page, sans attribut loading="lazy" ni déclenchement à la demande, alors que la carte n'est qu'un repère géographique secondaire. Chaque visiteur télécharge les ressources de Google même s'il ne consulte que le formulaire.
-- **Correction** : Ajouter loading="lazy" sur l'iframe (<iframe class="carte" loading="lazy" ...>) ou remplacer la carte par un bouton « Afficher la carte » qui n'injecte l'iframe qu'au clic.
+- **Correction** : Ajouter loading="lazy" sur l'iframe (&lt;iframe class="carte" loading="lazy" ...&gt;) ou remplacer la carte par un bouton « Afficher la carte » qui n'injecte l'iframe qu'au clic.
 - **Référence** : RGESN 4.x / CNUMR BP (scripts et widgets tiers)
 
 ### 88. 🟡 [MINEURE] Quatre familles de polices web chargées pour une page de texte simple
@@ -913,7 +913,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900`
 - **Problème** : La feuille Google Fonts charge quatre familles, dont Montserrat sur toute la plage 100 à 900 et Open Sans sur 300 à 800, pour une page qui ne contient qu'un titre et deux paragraphes. Chaque graisse supplémentaire ajoute une requête tierce et des octets bloquants au rendu.
-- **Correction** : Ne garder que les familles et graisses réellement utilisées sur cette page, par exemple : <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap">
+- **Correction** : Ne garder que les familles et graisses réellement utilisées sur cette page, par exemple : &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&amp;display=swap"&gt;
 - **Référence** : RGESN (CNUMR) : limiter le nombre de polices web et de graisses chargées
 
 ### 89. 🟡 [MINEURE] Quatre familles de polices Google avec plage de graisses complète
@@ -931,7 +931,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `family=Montserrat:wght@100..900&family=Open+Sans:wght@300..800`
 - **Problème** : La feuille Google Fonts demande quatre familles, dont deux en axe variable complet (Montserrat 100..900, Open Sans 300..800), et elle est bloquante dans le head. Le navigateur télécharge ces fichiers même si la page n'utilise qu'une partie des graisses.
-- **Correction** : Ne garder que les familles et graisses réellement appliquées dans css/style.css, par exemple : <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
+- **Correction** : Ne garder que les familles et graisses réellement appliquées dans css/style.css, par exemple : &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&amp;display=swap"&gt;
 - **Référence** : RGESN 4.x / CNUMR BP « limiter le nombre de polices et de graisses »
 
 ### 91. 🟡 [MINEURE] Feuille Bootstrap servie dans sa version non minifiée
@@ -940,7 +940,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `twitter-bootstrap/3.3.7/css/bootstrap.css`
 - **Problème** : Le fichier bootstrap.css (et non bootstrap.min.css) est servi en production : la feuille complète de Bootstrap 3.3.7 est transférée avec espaces, commentaires et retours à la ligne inutiles, alors qu'une variante minifiée existe sur le même CDN.
-- **Correction** : <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css">
+- **Correction** : &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"&gt;
 - **Référence** : RGESN 4.x / CNUMR BP « minifier les fichiers CSS et JavaScript »
 
 ### 92. 🟡 [MINEURE] Script de carrousel mort chargé à chaque visite de l'accueil
@@ -949,7 +949,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `var CarrouselEquipes = (function () {`
 - **Problème** : Le module CarrouselEquipes (demarrer/arreter) n'est appelé nulle part, mais index.html:97 charge ce fichier sur chaque visite de la page d'accueil. Le téléchargement et l'analyse de ce code sont inutiles pour l'utilisateur.
-- **Correction** : Supprimer js/ancien-carrousel.js du dépôt et retirer la balise <script src="js/ancien-carrousel.js"> de index.html:97 ; si le carrousel doit revenir, le réintégrer avec son appel d'initialisation.
+- **Correction** : Supprimer js/ancien-carrousel.js du dépôt et retirer la balise &lt;script src="js/ancien-carrousel.js"&gt; de index.html:97 ; si le carrousel doit revenir, le réintégrer avec son appel d'initialisation.
 - **Référence** : RGESN 5.x / CNUMR BP code mort (éco-conception : supprimer le code inutilisé)
 
 ### 93. 🟡 [MINEURE] Bibliothèque moment.js chargée pour une seule date à formater
@@ -958,7 +958,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `moment(donnees.get("naissance"), "DD/MM/YYYY")`
 - **Problème** : moment.js n'est utilisé ici que pour lire une date JJ/MM/AAAA et la reformater une fois (ligne 34). Cette bibliothèque complète, chargée par la page pour ce seul usage, alourdit inutilement le téléchargement et l'analyse JavaScript à chaque visite de la page d'inscription.
-- **Correction** : var [j, m, a] = donnees.get("naissance").split("/"); var dateNaissance = new Date(+a, +m - 1, +j).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });  puis remplacer naissance.format("D MMMM YYYY") par dateNaissance à la ligne 34, et retirer la balise <script> de moment sur la page si aucun autre script ne s'en sert.
+- **Correction** : var [j, m, a] = donnees.get("naissance").split("/"); var dateNaissance = new Date(+a, +m - 1, +j).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });  puis remplacer naissance.format("D MMMM YYYY") par dateNaissance à la ligne 34, et retirer la balise &lt;script&gt; de moment sur la page si aucun autre script ne s'en sert.
 - **Référence** : RGESN 4.x / CNUMR BP « Limiter le poids des bibliothèques JavaScript »
 
 ### 94. 🟡 [MINEURE] Recalcul de la position de toutes les cartes à chaque événement de défilement
@@ -967,7 +967,7 @@ Site vitrine statique du Club Omnisport des Tilleuls (Montreuil) : cinq pages HT
 
 - **Extrait** : `window.addEventListener("scroll", function () {`
 - **Problème** : Le gestionnaire scroll n'est pas limité en débit : à chaque événement, il relit querySelectorAll puis getBoundingClientRect puis écrit le style de chaque carte, ce qui force des recalculs de mise en page répétés pendant le défilement. Un requestAnimationFrame ou un throttle réduirait ce coût à un calcul par image.
-- **Correction** : Limiter la fréquence avec requestAnimationFrame : var attente = false; window.addEventListener("scroll", function () { if (attente) return; attente = true; requestAnimationFrame(function () { attente = false; document.querySelectorAll(".section-carte").forEach(function (carte) { var rect = carte.getBoundingClientRect(); carte.style.opacity = rect.top < window.innerHeight ? 1 : 0.3; }); }); });
+- **Correction** : Limiter la fréquence avec requestAnimationFrame : var attente = false; window.addEventListener("scroll", function () { if (attente) return; attente = true; requestAnimationFrame(function () { attente = false; document.querySelectorAll(".section-carte").forEach(function (carte) { var rect = carte.getBoundingClientRect(); carte.style.opacity = rect.top &lt; window.innerHeight ? 1 : 0.3; }); }); });
 - **Référence** : RGESN / CNUMR BP : éviter les traitements coûteux déclenchés à chaque événement
 
 ### 95. 🟡 [MINEURE] Dépendances runtime lodash et moment installées sans usage depuis node_modules

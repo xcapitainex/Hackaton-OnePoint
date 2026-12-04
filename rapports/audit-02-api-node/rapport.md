@@ -98,7 +98,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<html>`
 - **Problème** : Le document n'indique pas sa langue, alors que le contenu est en français : les lecteurs d'écran risquent de le prononcer avec une mauvaise langue.
-- **Correction** : <html lang="fr">
+- **Correction** : &lt;html lang="fr"&gt;
 - **Référence** : RGAA 8.3 / WCAG 3.1.1 Langue de la page
 
 ### 2. 🟠 [MAJEURE] Logo de la mairie sans attribut alt
@@ -107,7 +107,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<img src="https://reservsalles.villebrune.example/img/logo-mairie.png"`
 - **Problème** : Le logo, qui identifie l'expéditeur du message, n'a pas d'alternative textuelle : le lecteur d'écran annonce le nom du fichier ou rien.
-- **Correction** : <img src="https://reservsalles.villebrune.example/img/logo-mairie.png" alt="Mairie de Villebrune" width="180">
+- **Correction** : &lt;img src="https://reservsalles.villebrune.example/img/logo-mairie.png" alt="Mairie de Villebrune" width="180"&gt;
 - **Référence** : RGAA 1.1 / WCAG 1.1.1 Contenu non textuel
 
 ### 3. 🟠 [MAJEURE] Statut indiqué uniquement par une pastille de couleur
@@ -125,7 +125,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<td style="padding:16px 24px;color:#bbbbbb;font-size:10px;">`
 - **Problème** : Le gris #bbbbbb sur fond blanc donne un contraste d'environ 1,9:1 pour un texte courant, très en deçà du seuil de 4,5:1 : le texte de la mention légale est difficilement lisible.
-- **Correction** : <td style="padding:16px 24px;color:#767676;font-size:12px;">
+- **Correction** : &lt;td style="padding:16px 24px;color:#767676;font-size:12px;"&gt;
 - **Référence** : RGAA 3.2 / WCAG 1.4.3 Contraste (minimum)
 
 ### 5. 🟡 [MINEURE] Balise title absente du gabarit
@@ -133,8 +133,8 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `src/templates/confirmation.html:3`
 
 - **Extrait** : `<head>`
-- **Problème** : Le head ne contient aucun <title> (seul meta charset est présent), donc le message n'a pas de titre de page identifiable pour les technologies d'assistance.
-- **Correction** : <title>Réservation n°{{numero}} – ReservSalles</title>
+- **Problème** : Le head ne contient aucun &lt;title&gt; (seul meta charset est présent), donc le message n'a pas de titre de page identifiable pour les technologies d'assistance.
+- **Correction** : &lt;title&gt;Réservation n°{{numero}} – ReservSalles&lt;/title&gt;
 - **Référence** : RGAA 8.5 / WCAG 2.4.2 Titre de page
 
 ### 6. 🟡 [MINEURE] Table de mise en page sans role presentation
@@ -143,7 +143,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<table width="600" cellpadding="0" cellspacing="0" align="center"`
 - **Problème** : Ce tableau sert uniquement à la mise en page mais n'est pas marqué comme présentationnel, si bien que les lecteurs d'écran l'annoncent comme tableau de données.
-- **Correction** : <table role="presentation" width="600" cellpadding="0" cellspacing="0" align="center">
+- **Correction** : &lt;table role="presentation" width="600" cellpadding="0" cellspacing="0" align="center"&gt;
 - **Référence** : RGAA 5.6 / WCAG 1.3.1 Information et relations
 
 ### 7. 🟡 [MINEURE] Titre principal stylé en paragraphe
@@ -152,7 +152,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<p style="font-size:20px;font-weight:bold;">Réservation n°{{numero}}</p>`
 - **Problème** : Le titre « Réservation n°… » est un simple paragraphe mis en forme : aucun niveau de titre n'est déclaré, donc la structure du message n'est pas accessible par navigation de titres.
-- **Correction** : <h1 style="font-size:20px;font-weight:bold;margin:0 0 12px;">Réservation n°{{numero}}</h1>
+- **Correction** : &lt;h1 style="font-size:20px;font-weight:bold;margin:0 0 12px;"&gt;Réservation n°{{numero}}&lt;/h1&gt;
 - **Référence** : RGAA 9.1 / WCAG 1.3.1 Information et relations
 
 ### 8. 🟡 [MINEURE] Lien au libellé peu explicite
@@ -161,7 +161,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<a href="https://reservsalles.villebrune.example/mes-reservations"`
 - **Problème** : Le lien « cliquez ici » ne décrit pas sa destination ni son action ; il ne se comprend qu'à partir de la phrase qui le précède, et il est isolé dans la liste des liens du message.
-- **Correction** : <a href="https://reservsalles.villebrune.example/mes-reservations">Suivre ou annuler ma demande de réservation</a>
+- **Correction** : &lt;a href="https://reservsalles.villebrune.example/mes-reservations"&gt;Suivre ou annuler ma demande de réservation&lt;/a&gt;
 - **Référence** : RGAA 6.1 / WCAG 2.4.4 Finalité des liens
 
 ### 9. 🟡 [MINEURE] Taille de police fixe très petite
@@ -170,7 +170,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `<td style="padding:16px 24px;color:#bbbbbb;font-size:10px;">`
 - **Problème** : Le pied de page est fixé à 10px, taille qui rend le texte difficile à lire et limite l'agrandissement confortable par l'utilisateur.
-- **Correction** : <td style="padding:16px 24px;color:#767676;font-size:12px;">
+- **Correction** : &lt;td style="padding:16px 24px;color:#767676;font-size:12px;"&gt;
 - **Référence** : WCAG 1.4.4 Redimensionnement du texte
 
 
@@ -343,7 +343,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:12`
 
 - **Extrait** : `"body-parser": "1.18.2",`
-- **Problème** : La version 1.18.2 est touchée par GHSA-qwcr-r2fm-qrc7 (DoS avec encodage URL, <1.20.3) et GHSA-27r3-jxmh-p828 (DoS par octets après un corps compressé, <1.20.9), ce qui permet d'immobiliser le serveur avec des requêtes malveillantes.
+- **Problème** : La version 1.18.2 est touchée par GHSA-qwcr-r2fm-qrc7 (DoS avec encodage URL, &lt;1.20.3) et GHSA-27r3-jxmh-p828 (DoS par octets après un corps compressé, &lt;1.20.9), ce qui permet d'immobiliser le serveur avec des requêtes malveillantes.
 - **Correction** : Passer à `"body-parser": "1.20.9"` au minimum.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -352,7 +352,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:15`
 
 - **Extrait** : `"express": "4.16.0",`
-- **Problème** : Express 4.16.0 est touché par GHSA-rv95-896h-c2vc (redirection ouverte sur URL malformées, <4.19.2) et GHSA-qw6h-vgh9-j6wx (XSS via response.redirect(), <4.20.0), avec de nombreuses dépendances transitives anciennes.
+- **Problème** : Express 4.16.0 est touché par GHSA-rv95-896h-c2vc (redirection ouverte sur URL malformées, &lt;4.19.2) et GHSA-qw6h-vgh9-j6wx (XSS via response.redirect(), &lt;4.20.0), avec de nombreuses dépendances transitives anciennes.
 - **Correction** : Passer à `"express": "4.20.0"` au minimum, puis valider les URL passées à `res.redirect()`.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components / OWASP A03:2021 Injection
 
@@ -361,7 +361,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:16`
 - **Même défaut, vu aussi depuis** : `src/middleware/authentification.js:1`
 - **Extrait** : `"jsonwebtoken": "8.5.0",`
-- **Problème** : La version 8.5.0 est touchée par GHSA-qwph-4952-7xr6 (contournement de la validation de signature via l'algorithme par défaut de jwt.verify, versions <9.0.0) et par GHSA-8cf7-32gw-wr33 (type de clé non restreint, versions <=8.5.1), ce qui permet de forger des jetons d'authentification.
+- **Problème** : La version 8.5.0 est touchée par GHSA-qwph-4952-7xr6 (contournement de la validation de signature via l'algorithme par défaut de jwt.verify, versions &lt;9.0.0) et par GHSA-8cf7-32gw-wr33 (type de clé non restreint, versions &lt;=8.5.1), ce qui permet de forger des jetons d'authentification.
 - **Correction** : Passer à `"jsonwebtoken": "9.0.0"` au minimum et imposer l'algorithme dans chaque appel : `jwt.verify(token, secret, { algorithms: ["HS256"] })`.
 - **Référence** : OWASP A07:2021 Identification and Authentication Failures / OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -370,7 +370,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:17`
 
 - **Extrait** : `"lodash": "4.17.11",`
-- **Problème** : La version 4.17.11 est touchée par GHSA-jf85-cpcp-j695 (pollution de prototype critique, <4.17.12), GHSA-35jh-r3h4-6jhm (injection de commande, <4.17.21) et GHSA-r5fr-rjxr-66jc (injection de code via _.template, <=4.17.23).
+- **Problème** : La version 4.17.11 est touchée par GHSA-jf85-cpcp-j695 (pollution de prototype critique, &lt;4.17.12), GHSA-35jh-r3h4-6jhm (injection de commande, &lt;4.17.21) et GHSA-r5fr-rjxr-66jc (injection de code via _.template, &lt;=4.17.23).
 - **Correction** : Passer à `"lodash": "4.17.21"` au minimum, puis à la première version non visée par l'avis GHSA-r5fr-rjxr-66jc.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -379,7 +379,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:18`
 
 - **Extrait** : `"moment": "2.24.0",`
-- **Problème** : La version 2.24.0 est touchée par GHSA-8hfj-j24r-96c4 (parcours de répertoire via moment.locale, <2.29.2) et GHSA-wc69-rhjr-hc9g (expression régulière inefficace, <2.29.4).
+- **Problème** : La version 2.24.0 est touchée par GHSA-8hfj-j24r-96c4 (parcours de répertoire via moment.locale, &lt;2.29.2) et GHSA-wc69-rhjr-hc9g (expression régulière inefficace, &lt;2.29.4).
 - **Correction** : Passer à `"moment": "2.29.4"` au minimum.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -388,7 +388,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:19`
 
 - **Extrait** : `"morgan": "1.9.0",`
-- **Problème** : La version 1.9.0 est touchée par GHSA-gwg9-rgvj-4h5j (injection de code, critique, <1.9.1) et par plusieurs avis de falsification de journaux (GHSA-9f6g-j8ch-79g4, <1.12.1), exploitables via les en-têtes et l'utilisateur distant.
+- **Problème** : La version 1.9.0 est touchée par GHSA-gwg9-rgvj-4h5j (injection de code, critique, &lt;1.9.1) et par plusieurs avis de falsification de journaux (GHSA-9f6g-j8ch-79g4, &lt;1.12.1), exploitables via les en-têtes et l'utilisateur distant.
 - **Correction** : Passer à `"morgan": "1.12.1"` au minimum.
 - **Référence** : OWASP A06:2021 Vulnerable and Outdated Components / OWASP A09:2021 Security Logging and Monitoring Failures
 
@@ -397,7 +397,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:21`
 - **Même défaut, vu aussi depuis** : `src/utils/mail.js:3`
 - **Extrait** : `"nodemailer": "6.4.2",`
-- **Problème** : La version 6.4.2 est touchée par GHSA-48ww-j4fc-435p (injection de commande, <6.4.16), GHSA-v53p-9fqp-m79j (backtracking quadratique dans addressparser, <=10.0.5) et plusieurs autres avis de gravité haute, dont une lecture de fichiers arbitraires via l'option raw.
+- **Problème** : La version 6.4.2 est touchée par GHSA-48ww-j4fc-435p (injection de commande, &lt;6.4.16), GHSA-v53p-9fqp-m79j (backtracking quadratique dans addressparser, &lt;=10.0.5) et plusieurs autres avis de gravité haute, dont une lecture de fichiers arbitraires via l'option raw.
 - **Correction** : Passer à `"nodemailer": "10.0.6"` au minimum, soit la première version non visée par GHSA-v53p-9fqp-m79j, puis valider les adresses e-mail saisies.
 - **Référence** : OWASP A03:2021 Injection / OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -406,7 +406,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 - **Emplacement** : `package.json:23`
 
 - **Extrait** : `"request": "2.88.0",`
-- **Problème** : request 2.88.0 est touché par GHSA-p8p7-x288-28g6 (Server-Side Request Forgery, <=2.88.2), et son auteur l'a déclaré déprécié ; aucune correction n'est publiée sur cette branche.
+- **Problème** : request 2.88.0 est touché par GHSA-p8p7-x288-28g6 (Server-Side Request Forgery, &lt;=2.88.2), et son auteur l'a déclaré déprécié ; aucune correction n'est publiée sur cette branche.
 - **Correction** : Supprimer `request` et utiliser le client HTTP natif (`fetch`) ou un client maintenu, avec une liste blanche d'hôtes pour toute URL construite à partir de données.
 - **Référence** : OWASP A10:2021 Server-Side Request Forgery / OWASP A06:2021 Vulnerable and Outdated Components
 
@@ -560,7 +560,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `FROM node:latest`
 - **Problème** : Le tag latest change à chaque nouvelle version de Node, ce qui rend le build non reproductible et peut introduire silencieusement une version majeure non testée, sans aucune version fixe pour l'audit.
-- **Correction** : Remplacer par une version précise et de préférence épinglée par digest, par exemple « FROM node:<version LTS fixée>-alpine@sha256:<digest> ».
+- **Correction** : Remplacer par une version précise et de préférence épinglée par digest, par exemple « FROM node:&lt;version LTS fixée&gt;-alpine@sha256:&lt;digest&gt; ».
 - **Référence** : CIS Docker Benchmark 4.7 (images de base épinglées) / OWASP Docker Security Cheat Sheet
 
 ### 53. 🟡 [MINEURE] Conteneur lancé avec la commande de développement (nodemon)
@@ -653,7 +653,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `db.all("SELECT * FROM reservations WHERE salle_id = " + salle.id, function`
 - **Problème** : La route ouvre une requête SQL par salle dans une boucle (lignes 13 à 19) : une liste de N salles coûte N+1 allers-retours vers SQLite, et chaque requête ramène tout l'historique des réservations sans filtre de date ni LIMIT. Le coût croît avec le nombre de salles et de réservations à chaque appel de GET /api/salles.
-- **Correction** : Charger les salles et leurs réservations en une seule requête puis regrouper en mémoire : db.all("SELECT * FROM reservations", function (err, toutes) { if (err) return next(err); const parSalle = {}; toutes.forEach(r => (parSalle[r.salle_id] = parSalle[r.salle_id] || []).push(r)); salles.forEach(s => s.reservations = parSalle[s.id] || []); res.json(salles.slice().sort((a, b) => a.nom.localeCompare(b.nom))); }); en imbriquant ce bloc dans la requête sur salles. Ajouter aussi CREATE INDEX idx_reservations_salle ON reservations(salle_id) si la table n'en a pas.
+- **Correction** : Charger les salles et leurs réservations en une seule requête puis regrouper en mémoire : db.all("SELECT * FROM reservations", function (err, toutes) { if (err) return next(err); const parSalle = {}; toutes.forEach(r =&gt; (parSalle[r.salle_id] = parSalle[r.salle_id] || []).push(r)); salles.forEach(s =&gt; s.reservations = parSalle[s.id] || []); res.json(salles.slice().sort((a, b) =&gt; a.nom.localeCompare(b.nom))); }); en imbriquant ce bloc dans la requête sur salles. Ajouter aussi CREATE INDEX idx_reservations_salle ON reservations(salle_id) si la table n'en a pas.
 - **Référence** : RGESN / CNUMR BP (traitements serveur : requêtes en boucle, N+1)
 
 ### 63. 🟠 [MAJEURE] Compression HTTP (gzip/brotli) absente de l'application
@@ -707,7 +707,7 @@ L'application « ReservSalles » est une API Node.js/Express (v2.3.1) de réserv
 
 - **Extrait** : `const _ = require("lodash");`
 - **Problème** : lodash n'est utilisé qu'à la ligne 17 pour un unique _.sortBy(salles, "nom") ; la dépendance entière est chargée et installée pour un besoin couvert nativement par JavaScript.
-- **Correction** : Supprimer la ligne 2 et remplacer la ligne 17 par : res.json(salles.slice().sort((a, b) => a.nom.localeCompare(b.nom)));
+- **Correction** : Supprimer la ligne 2 et remplacer la ligne 17 par : res.json(salles.slice().sort((a, b) =&gt; a.nom.localeCompare(b.nom)));
 - **Référence** : RGESN / CNUMR BP (dépendances superflues)
 
 ### 69. 🟡 [MINEURE] Cache HTTP désactivé sur le dossier statique /exports
