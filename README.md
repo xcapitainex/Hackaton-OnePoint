@@ -55,8 +55,11 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
             ┌──────────────────────────────────────────────────────────────────┐
             │ 4. ancrage (déterministe) : l'extrait cité est recherché dans le │
             │    fichier pour corriger le numéro de ligne                      │
-            │ 5. vérification (agent sonnet, 1 appel par fichier) : élimine    │
-            │    pièges et doublons, recalibre la sévérité                     │
+            │    fusion (déterministe) : un même défaut vu depuis deux fichiers│
+            │    (image + ligne qui la cite, manifeste + import) → 1 constat   │
+            │ 5. vérification (agent sonnet, 1 appel par fichier lu + 1 pour   │
+            │    tous les fichiers non lus) : élimine pièges et doublons,      │
+            │    recalibre la sévérité                                         │
             └──────────────┬───────────────────────────────────────────────────┘
                            ▼
               6. rapport.md + rapport.json (secrets masqués partout)
@@ -68,7 +71,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 | [`auditeur/__main__.py`](auditeur/__main__.py) | CLI : clonage, options, écriture du rapport |
 | [`auditeur/inventaire.py`](auditeur/inventaire.py) | Étape 1 : tri des fichiers, découpage en tranches, dépendances du `package.json` |
 | [`auditeur/indices.py`](auditeur/indices.py) | Détecteurs regex (pistes pour les agents, pas des constats) + **masquage des secrets** |
-| [`auditeur/pipeline.py`](auditeur/pipeline.py) | Orchestration des étapes 2 à 5, schémas JSON des sorties, choix des axes par fichier |
+| [`auditeur/pipeline.py`](auditeur/pipeline.py) | Orchestration des étapes 2 à 5, schémas JSON des sorties, choix des axes par fichier, fusion des doublons inter-fichiers |
 | [`auditeur/llm.py`](auditeur/llm.py) | Appel de `claude -p` (prompt système dédié, sortie JSON validée par schéma, cache, métriques) |
 | [`auditeur/rapport.py`](auditeur/rapport.py) | Rendu Markdown + JSON |
 | [`prompts/`](prompts/) | **Tous les prompts, versionnés** : `commun.md` (format, barème de sévérité, pièges), une checklist par axe, `structure.md`, `cartographe.md`, `verificateur.md` |
@@ -87,7 +90,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 
 - Audit **statique** : contrastes estimés depuis le code, sans rendu ; pas d'exécution de l'application.
 - Les CVE des dépendances viennent des connaissances du modèle, sans base de vulnérabilités (pas de `npm audit`).
-- Un défaut peut sortir en double s'il est vu depuis deux fichiers (image lourde vue dans le HTML et dans l'inventaire).
+- Les doublons inter-fichiers ne sont fusionnés que s'ils portent sur une ressource identifiable (une image et les lignes qui la citent, une dépendance et ses imports). Un même défaut décrit depuis deux fichiers sans ressource commune (ex. un jeton codé en dur puis utilisé ailleurs) peut encore sortir deux fois.
 - Les flux entre fichiers ne sont vus qu'à travers les pistes du cartographe.
 
 ## Contribuer (équipe)
@@ -115,7 +118,7 @@ dépôt ───▶  │ 1. inventaire (Python, déterministe)                 
 ## Feuille de route pour l'équipe
 
 - [ ] Itérer sur `audit-01-vitrine` (accessibilité), `audit-02-api-node` (sécurité serveur), `audit-04-spa-react` (`dist/` et gros volumes).
-- [ ] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML).
+- [x] Dédupliquer les constats d'un même défaut vus depuis deux fichiers (asset + HTML, manifeste + import).
 - [ ] Ajouter `npm audit --package-lock-only` (ou osv) pour les dépendances vulnérables.
 - [ ] Évaluer `--modele-detection sonnet` contre haiku (qualité vs sobriété), et noter le choix ici.
 - [ ] Facultatif : un backend Ollama `qwen3.5:4b` dans `auditeur/llm.py` (stack de l'orga).

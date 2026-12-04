@@ -25,6 +25,7 @@ def ecrire(res: Resultat, sortie: Path, cfg: Config, stats: dict, meta: dict) ->
         "depot": res.depot, **meta, "genere_le": datetime.now().isoformat(timespec="seconds"),
         "configuration": asdict(cfg), "sobriete": stats | {"duree_totale_s": res.duree_s},
         "constats": [asdict(c) for c in res.constats], "ecartes_par_le_verificateur": res.ecartes,
+        "doublons_fusionnes": res.fusions,
         "carte": res.carte, "erreurs": res.erreurs, "inventaire": en_dict(res.fichiers),
     }), ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -40,7 +41,21 @@ def _masquer_tout(x):
     return x
 
 
+def _lies(c, par_chemin: dict) -> str:
+    """Autres emplacements du même défaut, avec les faits mesurés pour un asset (poids, dimensions)."""
+    out = []
+    for e in c.emplacements_lies:
+        f, faits = par_chemin.get(e), []
+        if f:
+            faits.append(taille_lisible(f.octets))
+            if f.dimensions:
+                faits.append(f"{f.dimensions[0]}×{f.dimensions[1]}")
+        out.append(f"`{e}`" + (f" ({', '.join(faits)})" if faits else ""))
+    return " · ".join(out)
+
+
 def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
+    par_chemin = {f.chemin: f for f in res.fichiers}
     compte = Counter((c.axe, c.severite) for c in res.constats)
     L = [f"# Rapport d'audit : `{res.depot}`", "",
          f"Dépôt audité : {meta.get('source', res.depot)} · commit `{meta.get('commit', '?')}` · "
@@ -55,7 +70,8 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
              f"{sum(compte[(a, 'mineure')] for a in AXES)} | **{len(res.constats)}** |")
     L += ["", "## Index des constats", "", "| # | Axe | Sévérité | Emplacement | Constat |", "|---|---|---|---|---|"]
     for i, c in enumerate(res.constats, 1):
-        L.append(f"| {i} | {LIBELLES[c.axe]} | {ICONES[c.severite]} {c.severite} | `{c.fichier}:{c.ligne}` | {c.titre.replace('|', '/')} |")
+        lies = "".join(f" · `{e}`" for e in c.emplacements_lies)
+        L.append(f"| {i} | {LIBELLES[c.axe]} | {ICONES[c.severite]} {c.severite} | `{c.fichier}:{c.ligne}`{lies} | {c.titre.replace('|', '/')} |")
     num = 0
     for axe in AXES:
         L += ["", f"## {LIBELLES[axe]}", ""]
@@ -66,6 +82,7 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
             num += 1
             L += [f"### {num}. {ICONES[c.severite]} [{c.severite.upper()}] {c.titre}", "",
                   f"- **Emplacement** : `{c.fichier}:{c.ligne}`",
+                  f"- **Même défaut, vu aussi depuis** : {_lies(c, par_chemin)}" if c.emplacements_lies else "",
                   f"- **Extrait** : `{c.extrait.replace('`', '´')}`" if c.extrait else "",
                   f"- **Problème** : {c.probleme}",
                   f"- **Correction** : {c.correction}",
@@ -80,6 +97,8 @@ def markdown(res: Resultat, cfg: Config, stats: dict, meta: dict) -> str:
           f"- Appels au modèle : {s['appels_modele']} (+ {s['appels_servis_par_cache']} servis par le cache), "
           f"tokens : {s['tokens_entree']} en entrée / {s['tokens_sortie']} en sortie, coût estimé : {s['cout_estime_usd']} $.",
           f"- Durée totale : {res.duree_s} s.",
+          f"- Doublons inter-fichiers fusionnés par le code (même défaut vu depuis un asset et depuis la ligne qui le "
+          f"cite, ou depuis le manifeste et l'import d'une dépendance) : {sum(len(f['fusionnes']) for f in res.fusions)}.",
           f"- Constats candidats écartés par le vérificateur (faux positifs probables, doublons) : {len(res.ecartes)}.", ""]
     exclus = [f for f in res.fichiers if not f.lu_par_agents]
     if exclus:

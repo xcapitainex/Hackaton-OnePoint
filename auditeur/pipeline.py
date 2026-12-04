@@ -6,6 +6,9 @@
      + structure  (agent) : assets lourds, artefacts commités, dépendances
   4. ancrage      (déterministe) : l'extrait cité est recherché dans le fichier
                   pour corriger le numéro de ligne ; secrets masqués
+     fusion       (déterministe) : un même défaut vu depuis deux fichiers (image lourde
+                  vue depuis l'asset et depuis la ligne qui la cite, dépendance vue depuis
+                  le manifeste et depuis son import) devient un seul constat
   5. vérification (agent) : 1 appel par fichier, élimine faux positifs et doublons,
                   recalibre la sévérité
   6. rapport      (déterministe) : Markdown + JSON
@@ -15,18 +18,19 @@ from __future__ import annotations
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from . import indices as ind
-from .inventaire import (Fichier, dependances_package_json, inventorier, lire_texte, numeroter,
-                         resume_inventaire, tranches)
+from .inventaire import (EXT_IMAGES, EXT_MEDIAS, EXT_POLICES, Fichier, dependances_package_json, inventorier,
+                         lire_texte, numeroter, resume_inventaire, tranches)
 from .llm import ClientClaude, ErreurLLM
 
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 AXES = ("accessibilite", "securite", "green-it")
 LIBELLES = {"accessibilite": "Accessibilité", "securite": "Sécurité", "green-it": "Green IT"}
 SEVERITES = ("critique", "majeure", "mineure")
+NON_LUS = "(fichiers non lus ligne à ligne)"  # clé du lot de vérification des images, polices, dist/…
 
 _CONSTAT = {
     "type": "object",
@@ -86,6 +90,8 @@ class Constat:
     source: str = ""            # tâche qui l'a produit
     ancrage: str = "exact"      # exact | corrigé | approximatif
     verification: str = ""      # raison donnée par le vérificateur
+    # Autres emplacements du même défaut : « chemin » (asset) ou « chemin:ligne » (vu depuis un autre fichier)
+    emplacements_lies: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -95,8 +101,18 @@ class Resultat:
     carte: dict = field(default_factory=dict)
     constats: list[Constat] = field(default_factory=list)
     ecartes: list[dict] = field(default_factory=list)
+    fusions: list[dict] = field(default_factory=list)
     erreurs: list[str] = field(default_factory=list)
     duree_s: float = 0.0
+
+
+def _relatif(chemin: str) -> str:
+    """Chemin relatif à la racine du dépôt, tel que l'inventaire l'écrit (« ./src/a.js » → « src/a.js »).
+    Ne pas utiliser lstrip("./") : il retirerait aussi le point de « .gitignore » ou de « .github/ »."""
+    chemin = chemin.strip().replace("\\", "/")
+    while chemin.startswith(("./", "/")):
+        chemin = chemin[2:] if chemin.startswith("./") else chemin[1:]
+    return chemin
 
 
 def _prompt(*noms: str) -> str:
@@ -138,6 +154,145 @@ def _ancrer(c: Constat, lignes: list[str]) -> None:
             return
     c.ligne = min(max(c.ligne, 1), len(lignes))
     c.ancrage = "approximatif"
+
+
+# -- fusion des doublons inter-fichiers (déterministe) ------------------------------------------
+# Le vérificateur travaille fichier par fichier : il ne peut pas voir qu'une image lourde signalée
+# sur `img/logo.png` (tâche structure) et sur `index.html:13` (tâche index.html × green IT) est
+# un seul et même défaut. Ce regroupement-là est fait ici, par le code, avant la vérification.
+
+NATURES_ASSET = {"image", "svg", "police", "media"}
+EXT_ASSET = EXT_IMAGES | EXT_POLICES | EXT_MEDIAS | {".svg"}
+# Un constat sur le poids d'un asset parle de poids, de format ou de dimensions…
+_SUJET_POIDS = re.compile(r"\d\s*(?:[kKmM][oObB]|octets)\b|\bpoids\b|\blourd|volumineu|compress|\bwebp\b|\bavif\b|"
+                          r"redimension|dimension|résolution|\d+\s*[x×]\s*\d+|srcset|optimis", re.I)
+# … et non d'artefact de build commité (un autre défaut, même s'il cite la même image).
+_SUJET_ARTEFACT = re.compile(r"artefact|commit|versionn|source ?maps?|\.map\b|\bbuild\b", re.I)
+
+
+@dataclass
+class _Ressource:
+    nom: str                    # nom recherché dans le texte des constats (fichier ou paquet)
+    fichiers: set[str]          # fichiers qui SONT la ressource (l'asset et ses copies identiques)
+    lignes: set[str]            # « chemin:ligne » qui la citent (asset) ou la déclarent / l'importent (paquet)
+    preferees: set[str]         # emplacements préférés pour le constat fusionné
+    asset: bool
+
+
+def _ressources(fichiers: list[Fichier], deps: list[dict]) -> list[_Ressource]:
+    res: list[_Ressource] = []
+    assets = [f for f in fichiers if f.nature in NATURES_ASSET
+              or (f.nature == "genere" and Path(f.chemin).suffix.lower() in EXT_ASSET)]
+    copies: dict[tuple[str, int], list[Fichier]] = {}
+    for f in assets:  # même nom et même poids : la même image (ex. public/img/x.png et sa copie dist/img/x.png)
+        copies.setdefault((f.chemin.rsplit("/", 1)[-1], f.octets), []).append(f)
+    for (nom, _), fs in copies.items():
+        refs = {r for f in fs for r in f.references}
+        res.append(_Ressource(nom, {f.chemin for f in fs}, refs, refs, asset=True))
+    for d in deps:
+        if d["ligne"]:
+            decl = f"{d['manifeste']}:{d['ligne']}"
+            res.append(_Ressource(d["nom"], set(), {decl, *d["usages"]}, {decl}, asset=False))
+    return res
+
+
+def _mentionne(texte: str, nom: str) -> bool:
+    return re.search(r"(?<![\w.-])" + re.escape(nom) + r"(?![\w-])", texte, re.I) is not None
+
+
+def _liens(c: Constat, ressources: list[_Ressource]) -> list[int]:
+    """Ressources dont le constat parle, à partir de faits vérifiables (fichier ou ligne qui la cite)."""
+    loc = f"{c.fichier}:{c.ligne}"
+    texte = f"{c.titre} {c.probleme} {c.extrait}"
+    sujet = f"{c.titre} {c.probleme}"
+    poids = c.axe == "green-it" and bool(_SUJET_POIDS.search(sujet)) and not _SUJET_ARTEFACT.search(sujet)
+    out = []
+    for i, r in enumerate(ressources):
+        if r.asset:
+            if poids and (c.fichier in r.fichiers or loc in r.lignes):
+                out.append(i)
+        elif loc in r.preferees or (loc in r.lignes and _mentionne(texte, r.nom)):
+            out.append(i)
+    if poids and not any(ressources[i].asset for i in out):
+        # Constat placé ailleurs (ex. la feuille de style) mais qui nomme une seule image : même défaut.
+        nommees = [i for i, r in enumerate(ressources) if r.asset and _mentionne(texte, r.nom)]
+        if len(nommees) == 1:
+            out += nommees
+    return out
+
+
+def fusionner_doublons(constats: list[Constat], fichiers: list[Fichier], deps: list[dict]) -> tuple[list[Constat], list[dict]]:
+    """Fusionne les constats d'un même défaut vus depuis plusieurs fichiers.
+
+    Deux constats du même axe sont le même défaut s'ils portent sur la même ressource : une image
+    (le fichier lui-même, ou une ligne qui le cite) ou une dépendance (sa ligne dans le manifeste,
+    ou une ligne qui l'importe). Seuls les groupes qui couvrent plusieurs fichiers sont fusionnés :
+    les doublons d'un même fichier sont laissés au vérificateur, qui voit le code. Le constat gardé
+    est placé sur la ligne de code qui cite l'image (ou sur la déclaration de la dépendance) et
+    reçoit les autres emplacements dans `emplacements_lies`. Renvoie (constats, fusions).
+    """
+    ressources = _ressources(fichiers, deps)
+    if not ressources:
+        return constats, []
+    lus = {f.chemin for f in fichiers if f.texte and f.lu_par_agents}
+    parent = list(range(len(constats)))
+
+    def racine(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    liens = [_liens(c, ressources) for c in constats]
+    premier: dict[tuple[int, str], int] = {}
+    for i, (c, rs) in enumerate(zip(constats, liens)):
+        for r in rs:
+            j = premier.setdefault((r, c.axe), i)
+            parent[racine(i)] = racine(j)
+    groupes: dict[int, list[int]] = {}
+    for i in range(len(constats)):
+        groupes.setdefault(racine(i), []).append(i)
+
+    ordre = {s: k for k, s in enumerate(SEVERITES)}
+    sortie, fusions = [], []
+    for membres in groupes.values():
+        rs = [ressources[r] for i in membres for r in liens[i]]
+        fichiers_asset = sorted({f for r in rs if r.asset for f in r.fichiers})
+        if len(membres) == 1 or len({constats[i].fichier for i in membres}) == 1:
+            for i in membres:  # pas de fusion ; un constat de poids sur une ligne qui cite une image nomme l'image
+                c = constats[i]
+                if c.fichier not in fichiers_asset:
+                    c.emplacements_lies = sorted(set(c.emplacements_lies) | set(fichiers_asset))
+                sortie.append(c)
+            continue
+        preferees = {l for r in rs for l in r.preferees}
+        cles = lambda i: (  # noqa: E731 — ligne qui cite l'image / déclare le paquet > l'asset lui-même > le reste
+            0 if f"{constats[i].fichier}:{constats[i].ligne}" in preferees and constats[i].fichier in lus
+            else 1 if constats[i].fichier in fichiers_asset else 2,
+            ordre[constats[i].severite], 0 if constats[i].source.startswith("detection") else 1,
+            constats[i].fichier, constats[i].ligne)
+        membres.sort(key=cles)
+        garde = replace(constats[membres[0]])
+        garde.severite = min((constats[i].severite for i in membres), key=ordre.get)
+        factuels = set(fichiers_asset)  # emplacements vérifiables : l'asset, les lignes qui le citent / l'importent
+        for i in membres[1:]:
+            c, loc = constats[i], f"{constats[i].fichier}:{constats[i].ligne}"
+            if c.fichier in fichiers_asset:
+                continue
+            if any(loc in r.lignes for r in rs):
+                factuels.add(loc)
+        factuels.discard(garde.fichier)
+        factuels.discard(f"{garde.fichier}:{garde.ligne}")
+        garde.emplacements_lies = sorted(factuels, key=lambda e: (":" in e, e))
+        garde.source = f"{garde.source} + fusion"
+        sortie.append(garde)
+        fusions.append({
+            "garde": f"{garde.fichier}:{garde.ligne}", "axe": garde.axe, "titre": garde.titre,
+            "ressources": sorted({r.nom for r in rs}),
+            "fusionnes": [{"fichier": constats[i].fichier, "ligne": constats[i].ligne, "source": constats[i].source,
+                           "severite": constats[i].severite, "titre": constats[i].titre} for i in membres[1:]],
+        })
+    return sortie, fusions
 
 
 class Auditeur:
@@ -188,8 +343,8 @@ class Auditeur:
         return res
 
     def _structure(self, res: Resultat) -> list[Constat]:
-        deps = dependances_package_json(self.racine, res.fichiers)
-        confs = [f for f in res.fichiers if f.chemin.rsplit("/", 1)[-1] in {".gitignore", ".dockerignore"}]
+        deps = self.deps
+        confs =[f for f in res.fichiers if f.chemin.rsplit("/", 1)[-1] in {".gitignore", ".dockerignore"}]
         message = "\n".join([
             f"Dépôt : {self.nom}", f"Contexte : {self.carte_resume or 'non disponible'}", "",
             "Inventaire :", resume_inventaire(res.fichiers), "",
@@ -202,7 +357,7 @@ class Auditeur:
         chemins = {f.chemin: f for f in res.fichiers}
         out = []
         for c in sortie.get("constats", []):
-            fichier = c["fichier"].lstrip("./")
+            fichier = _relatif(c["fichier"])
             k = Constat(fichier=fichier, source="structure", **{x: c[x] for x in _CONSTAT["required"] + ["axe"] if x != "fichier"})
             f = chemins.get(fichier)
             if f and f.texte and f.lu_par_agents:
@@ -216,14 +371,30 @@ class Auditeur:
 
     # -- étape 5 ----------------------------------------------------------------------------
     def _verifier(self, fichier: str, constats: list[Constat], res: Resultat) -> list[Constat]:
+        """Vérifie les constats d'un fichier lu par les agents, ou (fichier == NON_LUS) ceux de
+        tous les fichiers non lus ligne à ligne (images, polices, dist/…) en un seul appel : le
+        vérificateur juge alors sur les faits de l'inventaire et calibre ces constats entre eux."""
         f = next((x for x in res.fichiers if x.chemin == fichier), None)
-        if f and f.texte and f.lu_par_agents:
+        if fichier == NON_LUS:
+            chemins = {c.fichier for c in constats}
+            contexte = "(fichiers non lus ligne à ligne : faits de l'inventaire)\n" + \
+                resume_inventaire([x for x in res.fichiers if x.chemin in chemins])
+            fichier = "plusieurs fichiers non textuels ou non lus ligne à ligne (voir chaque constat)"
+        elif f and f.texte and f.lu_par_agents:
             contexte = numeroter(lire_texte(self.racine / fichier))
         else:
             contexte = "(fichier non textuel : faits de l'inventaire)\n" + resume_inventaire([x for x in res.fichiers if x.chemin == fichier])
         propositions = "\n".join(
-            f"- id {i} | axe {c.axe} | ligne {c.ligne} | {c.severite} | {c.titre} — {c.probleme} | extrait : `{c.extrait}`"
+            f"- id {i} |" + (f" fichier `{c.fichier}` |" if f is None else "")
+            + f" axe {c.axe} | ligne {c.ligne} | {c.severite} | {c.titre} — {c.probleme} | extrait : `{c.extrait}`"
+            + (f" | même défaut vu aussi depuis : {', '.join(c.emplacements_lies)}" if c.emplacements_lies else "")
             for i, c in enumerate(constats))
+        # Faits mesurés sur les fichiers liés (poids et dimensions d'une image citée par ce fichier…),
+        # que le contenu du fichier seul ne montre pas.
+        lies = {e for c in constats for e in c.emplacements_lies if ":" not in e} - {fichier}
+        faits = [x for x in res.fichiers if x.chemin in lies]
+        if faits:
+            contexte = f"Faits de l'inventaire sur les fichiers liés :\n{resume_inventaire(faits)}\n\n{contexte}"
         message = f"Dépôt : {self.nom}\nFichier : `{fichier}`\n\nConstats proposés :\n{propositions}\n\nContenu :\n{contexte}"
         sortie = self.client.appeler(etape="verification", modele=self.cfg.modele_verification,
                                      systeme=_prompt("verificateur"), message=message, schema=SCHEMA_VERIF)
@@ -240,7 +411,7 @@ class Auditeur:
                     c.ligne, c.ancrage = d["ligne"], "corrigé par le vérificateur"
                 gardes.append(c)
             else:
-                res.ecartes.append({"fichier": fichier, "ligne": c.ligne, "axe": c.axe, "titre": c.titre,
+                res.ecartes.append({"fichier": c.fichier, "ligne": c.ligne, "axe": c.axe, "titre": c.titre,
                                     "raison": d["raison"], "doublon_de": d.get("doublon_de")})
         return gardes
 
@@ -249,6 +420,7 @@ class Auditeur:
         t0 = time.time()
         res = Resultat(depot=self.nom, fichiers=inventorier(self.racine))
         lus = [f for f in res.fichiers if f.lu_par_agents]
+        self.deps = dependances_package_json(self.racine, res.fichiers)
         self.log(f"[1/5] inventaire : {len(res.fichiers)} fichiers, {len(lus)} lus par les agents")
 
         if self.cfg.cartographe:
@@ -256,7 +428,7 @@ class Auditeur:
             self.cartographier(res)
         self.carte_resume = ind.masquer(res.carte.get("resume", ""))
         self.carte_pistes = res.carte.get("pistes", [])
-        self.roles = {r["chemin"].lstrip("./"): r["role"] for r in res.carte.get("roles", [])}
+        self.roles = {_relatif(r["chemin"]): r["role"] for r in res.carte.get("roles", [])}
 
         taches = [(f, axe, d, fn) for f in lus if self.roles.get(f.chemin) != "mort"
                   for axe in axes_pour(f, self.roles.get(f.chemin, "front" if f.nature == "script" and not re.search(r"(server|routes?|api|db|middleware|jobs?|src/utils)", f.chemin) else "back"))
@@ -271,13 +443,16 @@ class Auditeur:
                 except ErreurLLM as e:
                     res.erreurs.append(str(e))
         # Les fichiers « morts » restent signalés comme tels par le cartographe.
-        self.log(f"      {len(bruts)} constats candidats")
+        nb = len(bruts)
+        bruts, res.fusions = fusionner_doublons(bruts, res.fichiers, self.deps)
+        self.log(f"      {nb} constats candidats ; doublons inter-fichiers fusionnés : {nb - len(bruts)}")
 
         if self.cfg.verification and bruts:
             par_fichier: dict[str, list[Constat]] = {}
-            for c in bruts:
-                par_fichier.setdefault(c.fichier, []).append(c)
-            self.log(f"[4/5] vérification : {len(par_fichier)} fichiers")
+            lisibles = {f.chemin for f in res.fichiers if f.texte and f.lu_par_agents}
+            for c in bruts:  # 1 appel par fichier lu ; 1 seul appel pour tous les fichiers non lus (images, dist/…)
+                par_fichier.setdefault(c.fichier if c.fichier in lisibles else NON_LUS, []).append(c)
+            self.log(f"[4/5] vérification : {len(par_fichier)} appels (1 par fichier lu, 1 pour les fichiers non lus)")
             with ThreadPoolExecutor(self.cfg.paralleles) as pool:
                 futurs = {pool.submit(self._verifier, fi, cs, res): cs for fi, cs in par_fichier.items()}
                 for fu, cs in futurs.items():

@@ -224,8 +224,12 @@ def dependances_package_json(racine: Path, fichiers: list[Fichier]) -> list[dict
             continue
         lignes = brut.splitlines()
         for section in ("dependencies", "devDependencies"):
+            debut = next((i for i, l in enumerate(lignes, 1) if re.search(rf'"{section}"\s*:', l)), 1)
             for nom, version in (data.get(section) or {}).items():
-                ligne = next((i for i, l in enumerate(lignes, 1) if f'"{nom}"' in l), 0)
+                # La clé « "nom": » dans sa section (et non la première mention, ex. "dev": "vite").
+                cle = re.compile('"' + re.escape(nom) + r'"\s*:')
+                ligne = next((i for i, l in enumerate(lignes, 1) if i > debut and cle.search(l)), 0) \
+                    or next((i for i, l in enumerate(lignes, 1) if cle.search(l)), 0)
                 motif = re.compile(r"""(?:require\(\s*|from\s+|import\s+|import\(\s*)['"]""" + re.escape(nom) + r"""(?:/[^'"]*)?['"]""")
                 usages = [f"{c}:{i}" for c, t in textes.items() for i, l in enumerate(t.splitlines(), 1) if motif.search(l)]
                 res.append({"manifeste": pj.chemin, "section": section, "nom": nom, "version": version,
